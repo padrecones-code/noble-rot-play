@@ -1,0 +1,1177 @@
+{
+ "schema": 1,
+ "title": "The cup at the rowing club",
+ "premise": "The regatta cup is gone from its shelf on the night of the club supper.",
+ "intro": "You have just joined the rowing club’s committee. The regatta cup was not there for the toast. Ana, the captain, asks you to find out what became of it before the morning.",
+ "start": {
+  "place": "clubhouse",
+  "items": [
+   "order",
+   "report",
+   "dale",
+   "moira",
+   "ted",
+   "ana",
+   "joss",
+   "kit",
+   "six",
+   "seven",
+   "eight"
+  ]
+ },
+ "places": [
+  {
+   "id": "clubhouse",
+   "kind": "flat",
+   "title": "The clubhouse",
+   "where": "in the clubhouse",
+   "picW": 1440,
+   "picH": 2160,
+   "map": {
+    "x": 120,
+    "y": 150,
+    "hd": 180,
+    "label": "Clubhouse",
+    "labelAt": [
+     0,
+     -26,
+     "middle"
+    ]
+   },
+   "arrive": "The supper is over, the plates are cleared, and the cup’s shelf is empty.",
+   "objects": [
+    {
+     "id": "shelf",
+     "name": "The cup’s shelf",
+     "at": {
+      "kind": "rect",
+      "x": 8,
+      "y": 10,
+      "w": 40,
+      "h": 13
+     },
+     "ring": [
+      28.0,
+      16.5
+     ],
+     "text": "The cup’s shelf, empty. A clean ring in the dust where it stood.",
+     "need": true
+    },
+    {
+     "id": "noticeboard",
+     "name": "The noticeboard",
+     "at": {
+      "kind": "rect",
+      "x": 52,
+      "y": 10,
+      "w": 40,
+      "h": 13
+     },
+     "ring": [
+      72.0,
+      16.5
+     ],
+     "text": "Notices, a tide table, and the coaching rota for tonight.",
+     "need": true,
+     "take": "rota"
+    },
+    {
+     "id": "book",
+     "name": "The visitors’ book",
+     "at": {
+      "kind": "rect",
+      "x": 8,
+      "y": 28,
+      "w": 40,
+      "h": 13
+     },
+     "ring": [
+      28.0,
+      34.5
+     ],
+     "text": "The visitors’ book. Ted signed in at six.",
+     "need": true
+    },
+    {
+     "id": "hatch",
+     "name": "The kitchen hatch",
+     "at": {
+      "kind": "rect",
+      "x": 52,
+      "y": 28,
+      "w": 40,
+      "h": 13
+     },
+     "ring": [
+      72.0,
+      34.5
+     ],
+     "text": "An order slip on the hatch, stamped seven, in Moira’s hand.",
+     "need": true
+    },
+    {
+     "id": "table",
+     "name": "The top table",
+     "at": {
+      "kind": "rect",
+      "x": 8,
+      "y": 46,
+      "w": 40,
+      "h": 13
+     },
+     "ring": [
+      28.0,
+      52.5
+     ],
+     "text": "Place cards, and a note: Mr Dale gave the toast at eight.",
+     "need": true
+    },
+    {
+     "id": "oven",
+     "name": "The oven",
+     "at": {
+      "kind": "rect",
+      "x": 52,
+      "y": 46,
+      "w": 40,
+      "h": 13
+     },
+     "ring": [
+      72.0,
+      52.5
+     ],
+     "text": "The oven timer, set by Moira for eight.",
+     "need": true
+    },
+    {
+     "id": "photo",
+     "name": "The club photograph",
+     "at": {
+      "kind": "rect",
+      "x": 22,
+      "y": 64,
+      "w": 56,
+      "h": 13
+     },
+     "ring": [
+      50.0,
+      70.5
+     ],
+     "text": "Last year’s crews outside the clubhouse. Nobody has named them.",
+     "need": true,
+     "module": "photo"
+    },
+    {
+     "id": "window",
+     "name": "The window",
+     "at": {
+      "kind": "rect",
+      "x": 6,
+      "y": 84,
+      "w": 30,
+      "h": 10
+     },
+     "ring": [
+      21.0,
+      89.0
+     ],
+     "text": "A gull’s feather tucked into the window frame.",
+     "egg": "feather"
+    }
+   ]
+  },
+  {
+   "id": "slipway",
+   "kind": "flat",
+   "title": "The slipway",
+   "where": "on the slipway",
+   "picW": 1440,
+   "picH": 2160,
+   "map": {
+    "x": 230,
+    "y": 300,
+    "hd": 90,
+    "label": "Slipway",
+    "labelAt": [
+     0,
+     -26,
+     "middle"
+    ]
+   },
+   "arrive": "The tide is in. Mr Dale is coiling ropes by the water.",
+   "objects": [
+    {
+     "id": "ropes",
+     "name": "Mr Dale, coiling ropes",
+     "at": {
+      "kind": "rect",
+      "x": 24,
+      "y": 24,
+      "w": 52,
+      "h": 18
+     },
+     "ring": [
+      50.0,
+      33.0
+     ],
+     "text": "Mr Dale is coiling ropes. He’ll talk while he works.",
+     "need": true,
+     "module": "dale"
+    },
+    {
+     "id": "logbook",
+     "name": "The boat log",
+     "at": {
+      "kind": "rect",
+      "x": 8,
+      "y": 56,
+      "w": 40,
+      "h": 13
+     },
+     "ring": [
+      28.0,
+      62.5
+     ],
+     "text": "The boat log. Ted logged the last boat in at seven.",
+     "need": true
+    },
+    {
+     "id": "river",
+     "name": "The river",
+     "at": {
+      "kind": "rect",
+      "x": 52,
+      "y": 56,
+      "w": 40,
+      "h": 13
+     },
+     "ring": [
+      72.0,
+      62.5
+     ],
+     "text": "The river, flat and grey at dusk."
+    }
+   ]
+  },
+  {
+   "id": "boathouse",
+   "kind": "flat",
+   "title": "The boathouse",
+   "where": "in the boathouse",
+   "picW": 1440,
+   "picH": 2160,
+   "map": {
+    "x": 110,
+    "y": 330,
+    "hd": 0,
+    "label": "Boathouse",
+    "labelAt": [
+     0,
+     34,
+     "middle"
+    ]
+   },
+   "arrive": "Oars, lockers and a workbench. The air smells faintly of hot metal.",
+   "objects": [
+    {
+     "id": "locker",
+     "name": "Mr Dale’s locker",
+     "at": {
+      "kind": "rect",
+      "x": 8,
+      "y": 10,
+      "w": 40,
+      "h": 16
+     },
+     "ring": [
+      28.0,
+      18.0
+     ],
+     "text": "A tall locker with Mr Dale’s name on it. Its dial has no marks.",
+     "need": true,
+     "module": "locker",
+     "moreUntil": [
+      "done:locker"
+     ]
+    },
+    {
+     "id": "bench",
+     "name": "The workbench",
+     "at": {
+      "kind": "rect",
+      "x": 52,
+      "y": 10,
+      "w": 40,
+      "h": 16
+     },
+     "ring": [
+      72.0,
+      18.0
+     ],
+     "text": "The workbench, swept, but still warm under the lamp.",
+     "need": true,
+     "module": "bench",
+     "moreUntil": [
+      "done:bench"
+     ]
+    },
+    {
+     "id": "vice",
+     "name": "The bench vice",
+     "at": {
+      "kind": "rect",
+      "x": 8,
+      "y": 36,
+      "w": 40,
+      "h": 13
+     },
+     "ring": [
+      28.0,
+      42.5
+     ],
+     "text": "A vice padded with felt, just the width of a cup’s base.",
+     "need": true
+    },
+    {
+     "id": "iron",
+     "name": "The soldering iron",
+     "at": {
+      "kind": "rect",
+      "x": 52,
+      "y": 36,
+      "w": 40,
+      "h": 13
+     },
+     "ring": [
+      72.0,
+      42.5
+     ],
+     "text": "A soldering iron, cold now, its tip bright.",
+     "need": true
+    },
+    {
+     "id": "rag",
+     "name": "A polishing rag",
+     "at": {
+      "kind": "rect",
+      "x": 8,
+      "y": 54,
+      "w": 40,
+      "h": 13
+     },
+     "ring": [
+      28.0,
+      60.5
+     ],
+     "text": "A polishing rag, black with brass.",
+     "need": true
+    },
+    {
+     "id": "oars",
+     "name": "The oars",
+     "at": {
+      "kind": "rect",
+      "x": 52,
+      "y": 54,
+      "w": 40,
+      "h": 13
+     },
+     "ring": [
+      72.0,
+      60.5
+     ],
+     "text": "Oars racked, dry since the afternoon.",
+     "need": true
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "order",
+   "name": "The supper’s running order",
+   "kind": "doc",
+   "module": "timetable",
+   "text": "Six: boats in, crews change. Seven: supper is served. Eight: the toast and the cup. Use it to set out who was where, and when."
+  },
+  {
+   "id": "report",
+   "name": "Your note for the committee",
+   "kind": "doc",
+   "module": "report",
+   "text": "Ana wants a short note on what became of the cup. Fill it in once you know."
+  },
+  {
+   "id": "dale",
+   "name": "Mr Dale, the coach",
+   "kind": "thing",
+   "chip": "person",
+   "text": "Coaches the juniors and gives the toast at the supper."
+  },
+  {
+   "id": "moira",
+   "name": "Moira, the cook",
+   "kind": "thing",
+   "chip": "person",
+   "text": "Cooks the club supper every year."
+  },
+  {
+   "id": "ted",
+   "name": "Ted, the groundsman",
+   "kind": "thing",
+   "chip": "person",
+   "text": "Looks after the boats and the slipway."
+  },
+  {
+   "id": "ana",
+   "name": "Ana, the captain",
+   "kind": "thing",
+   "chip": "person",
+   "text": "Captain this year. She asked you to look into it."
+  },
+  {
+   "id": "joss",
+   "name": "Joss, the timekeeper",
+   "kind": "thing",
+   "chip": "person",
+   "text": "Times every race with a stopwatch."
+  },
+  {
+   "id": "kit",
+   "name": "Kit, who writes the programmes",
+   "kind": "thing",
+   "chip": "person",
+   "text": "Writes and prints the race programmes."
+  },
+  {
+   "id": "six",
+   "name": "Six o’clock",
+   "kind": "thing",
+   "chip": "time",
+   "text": "Boats in; the crews change."
+  },
+  {
+   "id": "seven",
+   "name": "Seven o’clock",
+   "kind": "thing",
+   "chip": "time",
+   "text": "Supper is served."
+  },
+  {
+   "id": "eight",
+   "name": "Eight o’clock",
+   "kind": "thing",
+   "chip": "time",
+   "text": "The toast, when the cup should have been shown."
+  },
+  {
+   "id": "rota",
+   "name": "The coaching rota",
+   "kind": "doc",
+   "text": "Coaching rota, supper night. Mr Dale: on the water with the juniors, five till six."
+  },
+  {
+   "id": "gap",
+   "name": "Nobody places Mr Dale at seven",
+   "kind": "doc",
+   "text": "Read across the grid: Mr Dale is seen at six and at eight, but by nobody at seven."
+  },
+  {
+   "id": "cup",
+   "name": "The regatta cup",
+   "kind": "thing",
+   "text": "Wrapped in a soft cloth. Its base has a fresh, bright seam of solder."
+  },
+  {
+   "id": "mend",
+   "name": "What happened at the bench",
+   "kind": "doc",
+   "text": "In order: clamped in the felt vice, soldered, then polished. The cup was mended here this evening."
+  },
+  {
+   "id": "habit",
+   "name": "Under the club photograph",
+   "kind": "doc",
+   "text": "Every face named. In each year’s photograph, Mr Dale is the one holding the cup."
+  }
+ ],
+ "runs": [],
+ "map": {
+  "w": 340,
+  "h": 460,
+  "label": "Map: the rowing club, north at the top",
+  "shapes": [
+   {
+    "cls": "land",
+    "d": "M0 0 H340 V460 H0 Z"
+   },
+   {
+    "cls": "sea",
+    "d": "M270 0 C250 120 290 240 262 340 C248 400 270 440 266 460 L340 460 L340 0 Z"
+   },
+   {
+    "cls": "lane",
+    "d": "M120 170 C140 240 180 290 228 300"
+   },
+   {
+    "cls": "lane",
+    "d": "M120 170 C114 240 110 290 110 318"
+   },
+   {
+    "cls": "bld",
+    "d": "M90 120 H150 V170 H90 Z"
+   },
+   {
+    "cls": "bld",
+    "d": "M86 318 H134 V356 H86 Z"
+   },
+   {
+    "cls": "cliff",
+    "d": "M232 286 H262 V314 H232 Z"
+   }
+  ],
+  "labels": [
+   {
+    "x": 22,
+    "y": 30,
+    "text": "N",
+    "cls": "small",
+    "anchor": "middle"
+   },
+   {
+    "x": 304,
+    "y": 206,
+    "text": "River",
+    "cls": "sea-label",
+    "anchor": "middle"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "who",
+   "text": "Who moved the cup?",
+   "right": "item/dale",
+   "after": [
+    "done:report"
+   ]
+  },
+  {
+   "id": "where",
+   "text": "Where is the cup now?",
+   "right": "item/cup",
+   "after": [
+    "done:report"
+   ]
+  }
+ ],
+ "hints": [
+  {
+   "id": "who",
+   "title": "Who moved the cup?",
+   "question": "who",
+   "needs": [
+    "item/gap",
+    "account"
+   ],
+   "levels": [
+    "You have what you need. Think about who was away at seven.",
+    "Who is missing from the grid at seven, and what did he tell you?",
+    "Mr Dale moved it: he was at the bench at seven, and said so himself."
+   ]
+  },
+  {
+   "id": "where",
+   "title": "Where is the cup now?",
+   "question": "where",
+   "needs": [
+    "boathouse/locker",
+    "item/cup"
+   ],
+   "levels": [
+    "You have what you need. Where did you find it?",
+    "It was locked away, wrapped in a cloth.",
+    "The cup itself, found in Mr Dale’s locker."
+   ]
+  }
+ ],
+ "words": {
+  "more": "There’s more to find here",
+  "done": "You’ve seen everything you need here",
+  "where": "There is something you haven’t looked at {where}.",
+  "whereMore": "There is more to do {where}.",
+  "wrongSet": "Something here doesn’t fit yet.",
+  "rightSet": "That fits.",
+  "newQuestion": "A new question is open.",
+  "panelHint": "Stuck? Tap Hint."
+ },
+ "end": {
+  "line": "The cup goes back on its shelf, mended, and Mr Dale buys the first round on Friday.",
+  "sound": "The supper bell",
+  "established": "What you established",
+  "open": "Still open: nothing. A good place to stop.",
+  "place": "clubhouse"
+ },
+ "eggs": [
+  {
+   "id": "feather",
+   "kind": "a small thing",
+   "found": "A gull’s feather in the window frame.",
+   "where": "The clubhouse window."
+  }
+ ],
+ "companion": {
+  "name": "Your notebook",
+  "intro": "Notes to yourself as you go.",
+  "lines": [
+   {
+    "if": [
+     "done:report"
+    ],
+    "text": "The note is done. Time to answer Ana’s questions."
+   },
+   {
+    "if": [
+     "item:cup",
+     "item:gap"
+    ],
+    "text": "The cup, and an hour nobody can account for. Mr Dale may want to explain."
+   },
+   {
+    "if": [
+     "item:cup"
+    ],
+    "text": "The cup was in a locker all along. Who put it there?"
+   },
+   {
+    "if": [
+     "item:rota"
+    ],
+    "text": "The running order and the rota together say a lot about the evening."
+   }
+  ],
+  "none": "Start with what’s around you.",
+  "nextLine": "Still open: {next}"
+ },
+ "verdict": {
+  "question": "who",
+  "name": "Name who moved the cup.",
+  "ask": "Which of your finds show it?",
+  "button": "Make your case",
+  "close": "Close the case",
+  "support": [
+   {
+    "find": "item/gap",
+    "shows": "Nobody places him at seven, the hour the cup went.",
+    "missing": "Nothing shows where he was at seven."
+   },
+   {
+    "find": "item/mend",
+    "shows": "The cup was mended at the bench this evening.",
+    "missing": "Nothing shows the cup was mended."
+   },
+   {
+    "find": "account",
+    "shows": "He says so himself, once shown the cup.",
+    "missing": "You never heard it from him."
+   },
+   {
+    "find": "item/habit",
+    "shows": "He is the one who always holds the cup.",
+    "missing": "Nothing shows the cup was his to care for."
+   }
+  ],
+  "tiers": [
+   {
+    "min": 0,
+    "title": "A guess",
+    "text": "You may be correct, but nothing you chose shows it."
+   },
+   {
+    "min": 2,
+    "title": "A fair case",
+    "text": "Enough for Ana, though a few gaps remain."
+   },
+   {
+    "min": 4,
+    "title": "A case that holds",
+    "text": "Every part of it is shown by something you found."
+   }
+  ],
+  "otherAnswer": "Your finds seem to point to someone else.",
+  "noHelp": "These don’t show it either way: {finds}."
+ },
+ "puzzles": [
+  {
+   "id": "timetable",
+   "module": "m11",
+   "title": "Who was where",
+   "on": "item/order",
+   "gives": "gap",
+   "solved": "Your grid is read. One hour has nobody in it for Mr Dale.",
+   "config": {
+    "id": "supper-night",
+    "title": "Supper night",
+    "intro": "Who was where, by your own finds. Each find goes in one square.",
+    "people": [
+     "item/dale",
+     "item/moira",
+     "item/ted"
+    ],
+    "times": [
+     {
+      "id": "t6",
+      "label": "6pm"
+     },
+     {
+      "id": "t7",
+      "label": "7pm"
+     },
+     {
+      "id": "t8",
+      "label": "8pm"
+     }
+    ],
+    "sightings": [
+     {
+      "find": "clubhouse/book",
+      "person": "item/ted",
+      "time": "t6",
+      "place": "clubhouse"
+     },
+     {
+      "find": "item/rota",
+      "person": "item/dale",
+      "time": "t6",
+      "place": "river"
+     },
+     {
+      "find": "clubhouse/hatch",
+      "person": "item/moira",
+      "time": "t7",
+      "place": "kitchen"
+     },
+     {
+      "find": "slipway/logbook",
+      "person": "item/ted",
+      "time": "t7",
+      "place": "slipway"
+     },
+     {
+      "find": "clubhouse/table",
+      "person": "item/dale",
+      "time": "t8",
+      "place": "top table"
+     },
+     {
+      "find": "clubhouse/oven",
+      "person": "item/moira",
+      "time": "t8",
+      "place": "kitchen"
+     }
+    ],
+    "misplaced": "That find doesn’t speak about {person} at {time}. Have another read of it.",
+    "closing": {
+     "id": "supper-closing",
+     "title": "What the grid says",
+     "questions": [
+      {
+       "id": "gap",
+       "text": "Who is seen at six and at eight, but by nobody at seven?",
+       "kinds": [
+        "person"
+       ],
+       "right": "item/dale"
+      }
+     ],
+     "wrongLine": "Fill in more of the grid, then read along each row.",
+     "rightLine": "That fits. Mr Dale was somewhere else at seven."
+    },
+    "hints": {
+     "place": "the clubhouse",
+     "levels": [
+      "Everything for the grid is in the clubhouse or on the slipway.",
+      "Put every find on the grid, then read along Mr Dale’s row.",
+      "Mr Dale is placed at six and at eight. Nobody places him at seven."
+     ]
+    }
+   },
+   "where": "in the clubhouse"
+  },
+  {
+   "id": "dale",
+   "module": "m8",
+   "title": "Talk to Mr Dale",
+   "on": "slipway/ropes",
+   "finds": [
+    {
+     "id": "account",
+     "kind": "thing",
+     "name": "Mr Dale’s account",
+     "text": "He dented the cup just after six, and mended it at the bench."
+    }
+   ],
+   "solved": "Mr Dale has told you all of it.",
+   "config": {
+    "id": "dale",
+    "character": {
+     "name": "Mr Dale, the coach",
+     "portrait": {
+      "label": "Mr Dale (placeholder portrait)"
+     },
+     "mood": "calm"
+    },
+    "place": "On the slipway, at dusk",
+    "intro": "Ask away. I’ve ropes to coil.",
+    "statements": [
+     {
+      "id": "water",
+      "says": "I was on the water with the juniors till six.",
+      "press": "Six sharp. They’re a keen lot this year."
+     },
+     {
+      "id": "after",
+      "says": "After that I was in the clubhouse all evening.",
+      "press": "Supper, then the toast. Where else would I be?",
+      "pressMood": "guarded"
+     },
+     {
+      "id": "cup",
+      "says": "I haven’t touched the cup since last year.",
+      "press": "It lives on the shelf. I only admire it."
+     },
+     {
+      "id": "locker",
+      "says": "My locker? Only old ropes in it.",
+      "press": "Nothing worth a look, I promise you."
+     }
+    ],
+    "contradictions": [
+     {
+      "statement": "after",
+      "finds": [
+       "item/gap"
+      ],
+      "reply": "Ah. Yes, I slipped out to the boathouse at seven. I meant to say.",
+      "mood": "uneasy"
+     },
+     {
+      "statement": "cup",
+      "finds": [
+       "item/cup",
+       "item/mend"
+      ],
+      "reply": "I knocked it off the shelf just after six and dented it. I mended it before the toast.",
+      "mood": "relieved",
+      "gives": {
+       "id": "account",
+       "kind": "thing",
+       "name": "Mr Dale’s account",
+       "text": "He dented the cup just after six, and mended it at the bench."
+      }
+     }
+    ],
+    "wrong": [
+     "I don’t see how that touches what I said.",
+     "Hm. I’m not sure that bears on it."
+    ],
+    "closing": "That’s all of it. I should have just said.",
+    "hints": {
+     "place": "the slipway",
+     "levels": [
+      "Mr Dale is on the slipway.",
+      "What he says about the evening, and about the cup, can be set against your finds.",
+      "Show him the gap in the grid when he says he never went out; show him the cup when he says he hasn’t touched it."
+     ]
+    }
+   }
+  },
+  {
+   "id": "locker",
+   "module": "m17",
+   "title": "Mr Dale’s locker",
+   "on": "boathouse/locker",
+   "gives": "cup",
+   "solved": "The locker door swings open.",
+   "config": {
+    "id": "locker",
+    "title": "Mr Dale’s locker",
+    "place": {
+     "id": "boathouse",
+     "name": "the boathouse",
+     "pic": "boathouse",
+     "caption": "A tall locker. Its dial has no marks."
+    },
+    "device": "Locker dial",
+    "stages": [
+     {
+      "at": 31
+     },
+     {
+      "at": 68
+     },
+     {
+      "at": 12
+     }
+    ],
+    "start": 0,
+    "sounds": {
+     "tone": "Dial tone",
+     "stage": "Tumbler",
+     "open": "Door"
+    },
+    "stageText": "Something inside the lock drops into place.",
+    "effect": {
+     "text": "The last tumbler drops; the door swings open.",
+     "result": {
+      "title": "A cloth bundle",
+      "text": "Something heavy, wrapped in a soft cloth."
+     }
+    },
+    "hints": {
+     "place": "boathouse",
+     "levels": [
+      "The locker in the boathouse opens by feel, not by any number.",
+      "Turn slowly and watch the glow round the dial; stop where it is brightest, and wait.",
+      "Three rests: about a third of a turn, then on to two-thirds, then back to an eighth."
+     ]
+    }
+   }
+  },
+  {
+   "id": "bench",
+   "module": "m14",
+   "title": "What happened at the bench",
+   "on": "boathouse/bench",
+   "gives": "mend",
+   "solved": "The bench tells its story in order.",
+   "config": {
+    "id": "bench",
+    "title": "At the workbench",
+    "intro": "Earliest at the top. Place each card in the gap it fits, then confirm the strip.",
+    "strip": [
+     {
+      "fixed": "Something dented is brought to the bench."
+     },
+     {
+      "gap": "g1"
+     },
+     {
+      "gap": "g2"
+     },
+     {
+      "gap": "g3"
+     },
+     {
+      "fixed": "It is put away somewhere safe."
+     }
+    ],
+    "cards": [
+     "boathouse/vice",
+     "boathouse/iron",
+     "boathouse/rag",
+     "boathouse/oars"
+    ],
+    "right": {
+     "g1": "boathouse/vice",
+     "g2": "boathouse/iron",
+     "g3": "boathouse/rag"
+    },
+    "wrongLine": "Think about what has to happen before metal can be joined.",
+    "rightLine": "That fits: held steady, soldered, then polished.",
+    "hints": {
+     "place": "the boathouse",
+     "levels": [
+      "Everything you need is in the boathouse.",
+      "What holds a thing still, what joins it, and what makes it shine?",
+      "The vice first, then the soldering iron, then the polishing rag. The oars are a stray."
+     ]
+    }
+   }
+  },
+  {
+   "id": "photo",
+   "module": "m7",
+   "title": "Name the crews",
+   "on": "clubhouse/photo",
+   "gives": "habit",
+   "solved": "Every face in the photograph has a name.",
+   "config": {
+    "id": "crews",
+    "title": "Last year’s crews",
+    "intro": "Tap a person to look closer, then name them.",
+    "picture": {
+     "label": "the club photograph (placeholder: no picture yet)"
+    },
+    "people": [
+     {
+      "id": "g-a",
+      "at": [
+       25,
+       35,
+       9
+      ],
+      "wears": "a blazer",
+      "carries": "the cup",
+      "beside": "the shelf",
+      "name": "item/dale"
+     },
+     {
+      "id": "g-b",
+      "at": [
+       50,
+       35,
+       9
+      ],
+      "wears": "an apron",
+      "carries": "a ladle",
+      "beside": "the hatch",
+      "name": "item/moira"
+     },
+     {
+      "id": "g-c",
+      "at": [
+       75,
+       35,
+       9
+      ],
+      "wears": "a flat cap",
+      "carries": "a boat hook",
+      "beside": "the door",
+      "name": "item/ted"
+     },
+     {
+      "id": "g-d",
+      "at": [
+       25,
+       62,
+       9
+      ],
+      "wears": "an armband",
+      "carries": "a megaphone",
+      "beside": "the oars",
+      "name": "item/ana"
+     },
+     {
+      "id": "g-e",
+      "at": [
+       50,
+       62,
+       9
+      ],
+      "wears": "a rowing vest",
+      "carries": "a stopwatch",
+      "beside": "the noticeboard",
+      "name": "item/joss"
+     },
+     {
+      "id": "g-f",
+      "at": [
+       75,
+       62,
+       9
+      ],
+      "wears": "a woolly hat",
+      "carries": "a programme",
+      "beside": "the window",
+      "name": "item/kit"
+     }
+    ],
+    "facts": [
+     {
+      "text": "Mr Dale holds the cup in every club photograph."
+     },
+     {
+      "text": "Moira never takes her apron off on a supper night."
+     },
+     {
+      "text": "Ted keeps a boat hook to hand."
+     },
+     {
+      "text": "The captain wears the armband."
+     },
+     {
+      "text": "Joss times every race."
+     },
+     {
+      "text": "Kit hands out the programmes."
+     }
+    ],
+    "wrongLine": "Look again at what each one carries.",
+    "rightLine": "That fits. Every face has a name.",
+    "hints": {
+     "place": "the clubhouse",
+     "levels": [
+      "The photograph hangs in the clubhouse.",
+      "Each fact names one thing a person carries or wears.",
+      "Cup: Mr Dale. Apron: Moira. Boat hook: Ted. Armband: Ana. Stopwatch: Joss. Programme: Kit."
+     ]
+    }
+   }
+  },
+  {
+   "id": "report",
+   "module": "m6",
+   "title": "Your note for the committee",
+   "on": "item/report",
+   "solved": "Your note is written. The questions are open.",
+   "config": {
+    "id": "report",
+    "title": "What became of the cup",
+    "intro": "Fill every gap from your case file. The note is checked as a whole.",
+    "sentences": [
+     "At {when}, {who} took the cup to {where} and mended it with {how}.",
+     "Then it was kept safe in {kept}."
+    ],
+    "gaps": {
+     "when": {
+      "say": "a time",
+      "kinds": [
+       "time"
+      ],
+      "right": "item/seven"
+     },
+     "who": {
+      "say": "someone",
+      "kinds": [
+       "person"
+      ],
+      "right": "item/dale"
+     },
+     "where": {
+      "say": "a thing",
+      "kinds": [
+       "thing"
+      ],
+      "right": "boathouse/bench"
+     },
+     "how": {
+      "say": "a thing",
+      "kinds": [
+       "thing"
+      ],
+      "right": "boathouse/iron"
+     },
+     "kept": {
+      "say": "a thing",
+      "kinds": [
+       "thing"
+      ],
+      "right": "boathouse/locker"
+     }
+    },
+    "wrongLine": "Have another look through your case file.",
+    "rightLine": "That fits. The cup was only mended, and kept safe.",
+    "hints": {
+     "place": "the boathouse",
+     "levels": [
+      "Look in the boathouse.",
+      "When was Mr Dale away from the clubhouse, and what did he use at the bench?",
+      "At seven, Mr Dale took the cup to the workbench, mended it with the soldering iron, and kept it in his locker."
+     ]
+    }
+   },
+   "where": "in the boathouse"
+  }
+ ]
+}

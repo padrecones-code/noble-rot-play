@@ -1,0 +1,1691 @@
+{
+ "schema": 1,
+ "title": "The keeper’s logbook",
+ "premise": "Station 7 opens again this spring. Someone went up after it shut.",
+ "intro": "You are Station 7’s new keeper, here for the spring. Ines kept the station for eleven years and lent you her cottage. Oda, who runs the stations, writes that the logbook is missing.",
+ "start": {
+  "place": "cottage",
+  "items": [
+   "letter",
+   "map",
+   "ines",
+   "bram",
+   "oda"
+  ]
+ },
+ "places": [
+  {
+   "id": "cottage",
+   "kind": "flat",
+   "title": "Ines’s kitchen",
+   "where": "in Ines’s kitchen",
+   "pic": "kitchen.jpg",
+   "picW": 1248,
+   "picH": 1872,
+   "sounds": [
+    {
+     "kind": "clock",
+     "pan": 0.3,
+     "level": 0.5
+    },
+    {
+     "kind": "simmer",
+     "pan": -0.2,
+     "level": 0.4
+    }
+   ],
+   "map": {
+    "x": 110,
+    "y": 380,
+    "hd": 0,
+    "label": "Cottage",
+    "labelAt": [
+     16,
+     5,
+     "start"
+    ]
+   },
+   "arrive": "Ines’s kitchen, warm and tidy, as she keeps it.",
+   "objects": [
+    {
+     "id": "daybook",
+     "name": "Ines’s daybook",
+     "at": {
+      "kind": "rect",
+      "x": 21,
+      "y": 67,
+      "w": 29,
+      "h": 8.5
+     },
+     "ring": [
+      24,
+      69
+     ],
+     "need": true,
+     "module": "daybook",
+     "moreUntil": [
+      "done:daybook"
+     ],
+     "text": "Ines’s daybook, open on the table. A page a day."
+    },
+    {
+     "id": "dresser",
+     "name": "The dresser",
+     "at": {
+      "kind": "rect",
+      "x": 80,
+      "y": 17,
+      "w": 20,
+      "h": 21
+     },
+     "ring": [
+      84,
+      18.5
+     ],
+     "need": true,
+     "take": "phone",
+     "text": "The dresser. In its drawer, Ines’s old phone."
+    },
+    {
+     "id": "clock",
+     "name": "The clock",
+     "at": {
+      "kind": "circle",
+      "x": 68.5,
+      "y": 25,
+      "r": 10
+     },
+     "ring": [
+      68.5,
+      18.6
+     ],
+     "text": "The kitchen clock, a few minutes fast."
+    },
+    {
+     "id": "photo",
+     "name": "A photograph",
+     "at": {
+      "kind": "rect",
+      "x": 60,
+      "y": 33.5,
+      "w": 18,
+      "h": 10
+     },
+     "ring": [
+      61.5,
+      35
+     ],
+     "text": "An old photograph of a boat and its crew."
+    },
+    {
+     "id": "pot",
+     "name": "The range",
+     "at": {
+      "kind": "rect",
+      "x": 30,
+      "y": 37,
+      "w": 15,
+      "h": 11
+     },
+     "ring": [
+      32,
+      43
+     ],
+     "text": "A pan of oats, soaked for the morning."
+    },
+    {
+     "id": "boots",
+     "name": "Boots",
+     "at": {
+      "kind": "rect",
+      "x": 2,
+      "y": 82,
+      "w": 32,
+      "h": 15
+     },
+     "ring": [
+      12,
+      83.5
+     ],
+     "text": "Ines’s boots, still muddy from the hill path."
+    },
+    {
+     "id": "cardigan",
+     "name": "Cardigan",
+     "at": {
+      "kind": "rect",
+      "x": 82,
+      "y": 61,
+      "w": 18,
+      "h": 28
+     },
+     "ring": [
+      85,
+      62.5
+     ],
+     "egg": "pink",
+     "text": "A thick cardigan. In its pocket, a pressed sea pink."
+    }
+   ]
+  },
+  {
+   "id": "station",
+   "kind": "flat",
+   "title": "Station 7",
+   "where": "at the station",
+   "pic": "station.jpg",
+   "picW": 1248,
+   "picH": 1872,
+   "sounds": [
+    {
+     "kind": "wind",
+     "pan": 0,
+     "level": 0.6
+    },
+    {
+     "kind": "cold",
+     "pan": 0.2,
+     "level": 0.4
+    }
+   ],
+   "map": {
+    "x": 204,
+    "y": 90,
+    "hd": 0,
+    "label": "Station 7",
+    "labelAt": [
+     16,
+     5,
+     "start"
+    ]
+   },
+   "needs": [
+    "done:walk"
+   ],
+   "closed": "You don’t know the way up yet. Ines’s map may help.",
+   "arrive": "Station 7, shut since October, under fresh snow.",
+   "times": {
+    "now": "Now",
+    "then": "Closing day",
+    "needs": [
+     "item:closing"
+    ],
+    "flag": "compared",
+    "line": "Closing day, in Ines’s photograph."
+   },
+   "objects": [
+    {
+     "id": "door",
+     "name": "The hut door",
+     "at": {
+      "kind": "rect",
+      "x": 57,
+      "y": 25,
+      "w": 13,
+      "h": 12
+     },
+     "ring": [
+      61,
+      28
+     ],
+     "need": true,
+     "module": "board",
+     "moreUntil": [
+      "done:board"
+     ],
+     "text": "The hut door, shut for winter. The weather board is inside."
+    },
+    {
+     "id": "pane",
+     "name": "The window",
+     "at": {
+      "kind": "rect",
+      "x": 40,
+      "y": 26,
+      "w": 13,
+      "h": 9
+     },
+     "ring": [
+      43,
+      28
+     ],
+     "text": "A cracked pane, taped from inside."
+    },
+    {
+     "id": "sign",
+     "name": "The signpost",
+     "at": {
+      "kind": "rect",
+      "x": 37,
+      "y": 65,
+      "w": 30,
+      "h": 27
+     },
+     "ring": [
+      50,
+      68
+     ],
+     "need": true,
+     "module": "marks",
+     "moreUntil": [
+      "done:marks"
+     ],
+     "text": "The signpost, crusted with frost."
+    },
+    {
+     "id": "drums",
+     "name": "Fuel drums",
+     "at": {
+      "kind": "rect",
+      "x": 0,
+      "y": 63,
+      "w": 33,
+      "h": 17
+     },
+     "ring": [
+      10,
+      64.5
+     ],
+     "need": true,
+     "text": "Fuel drums, stacked by the path."
+    },
+    {
+     "id": "sledge",
+     "name": "The sledge",
+     "at": {
+      "kind": "rect",
+      "x": 66,
+      "y": 75,
+      "w": 33,
+      "h": 17
+     },
+     "ring": [
+      82,
+      77.5
+     ],
+     "need": true,
+     "text": "A wooden sledge, its runners scraped bright."
+    },
+    {
+     "id": "shed",
+     "name": "The boat shed",
+     "at": {
+      "kind": "rect",
+      "x": 10,
+      "y": 37,
+      "w": 24,
+      "h": 12
+     },
+     "ring": [
+      14,
+      40
+     ],
+     "need": true,
+     "text": "The boat shed, with a new padlock on its door.",
+     "textIf": [
+      {
+       "if": [
+        "flag:shed-open"
+       ],
+       "text": "The boat shed, open. A bundle in oilcloth waits inside."
+      }
+     ],
+     "later": [
+      {
+       "if": [
+        "flag:compared"
+       ],
+       "text": "On closing day, this door had no padlock."
+      }
+     ],
+     "use": [
+      {
+       "find": "item/shedkey",
+       "flag": "shed-open",
+       "said": "The key turns, and the padlock drops open."
+      }
+     ],
+     "useWrong": "That won’t open the padlock.",
+     "take": "logbook",
+     "takeIf": [
+      "flag:shed-open"
+     ],
+     "moreUntil": [
+      "item:logbook"
+     ]
+    },
+    {
+     "id": "mast",
+     "name": "The radio mast",
+     "at": {
+      "kind": "rect",
+      "x": 80,
+      "y": 3,
+      "w": 12,
+      "h": 27
+     },
+     "ring": [
+      84,
+      12
+     ],
+     "text": "The radio mast, quiet for the winter."
+    }
+   ],
+   "overlays": [
+    {
+     "id": "padlock",
+     "time": "now",
+     "at": {
+      "x": 20.6,
+      "y": 43.2,
+      "w": 3.6,
+      "h": 3.2
+     },
+     "svg": "<svg viewBox=\"0 0 40 44\" preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\"><path d=\"M10 20 V13 a10 10 0 0 1 20 0 V20\" fill=\"none\" stroke=\"#c9c2b0\" stroke-width=\"4\"/><rect x=\"5\" y=\"19\" width=\"30\" height=\"23\" rx=\"3\" fill=\"#b8892f\" stroke=\"#3a2a12\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"29\" r=\"3.2\" fill=\"#3a2a12\"/><path d=\"M20 30 V36\" stroke=\"#3a2a12\" stroke-width=\"2.4\"/></svg>"
+    },
+    {
+     "id": "chalk-now",
+     "time": "now",
+     "at": {
+      "x": 15,
+      "y": 39.4,
+      "w": 14,
+      "h": 2.6
+     },
+     "svg": "<svg viewBox=\"0 0 100 30\" preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\"><text x=\"50\" y=\"23\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"24\" fill=\"#f1eee6\" stroke=\"#3a2a12\" stroke-width=\".6\" letter-spacing=\"2\">FOR YOU</text></svg>"
+    },
+    {
+     "id": "chalk-then",
+     "time": "then",
+     "at": {
+      "x": 15,
+      "y": 39.4,
+      "w": 14,
+      "h": 2.6
+     },
+     "svg": "<svg viewBox=\"0 0 100 30\" preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\"><text x=\"50\" y=\"23\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"24\" fill=\"#f1eee6\" stroke=\"#3a2a12\" stroke-width=\".6\" letter-spacing=\"2\">EMPTY</text></svg>"
+    },
+    {
+     "id": "flag",
+     "time": "then",
+     "at": {
+      "x": 55.6,
+      "y": 15.4,
+      "w": 6.4,
+      "h": 4.4
+     },
+     "svg": "<svg viewBox=\"0 0 60 36\" preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\"><path d=\"M6 2 V35\" stroke=\"#2a2a2a\" stroke-width=\"3\"/><path d=\"M7 3 C24 0 34 10 56 6 L56 22 C34 26 24 16 7 19 Z\" fill=\"#c8402e\" stroke=\"#5a1a10\" stroke-width=\"1.2\"/></svg>"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "letter",
+   "name": "Oda’s letter",
+   "kind": "doc",
+   "module": "card",
+   "text": "Welcome, keeper. Ines shut Station 7 on 2 October and has moved down to the village. When Bram looked in, the logbook was gone from the hut. Could you find it? Oda"
+  },
+  {
+   "id": "map",
+   "name": "Ines’s walking map",
+   "kind": "thing",
+   "module": "walk",
+   "text": "The hills between the village and the station. Ines walked them every week."
+  },
+  {
+   "id": "ines",
+   "name": "Ines Vale, the last keeper",
+   "kind": "thing",
+   "chip": "person",
+   "text": "Kept Station 7 for eleven years. Lent you her cottage."
+  },
+  {
+   "id": "bram",
+   "name": "Bram, the boatman",
+   "kind": "thing",
+   "chip": "person",
+   "text": "Takes the supply boat up the fjord."
+  },
+  {
+   "id": "oda",
+   "name": "Oda, who runs the stations",
+   "kind": "thing",
+   "chip": "person",
+   "text": "Sent you here for the spring."
+  },
+  {
+   "id": "phone",
+   "name": "Ines’s old phone",
+   "kind": "thing",
+   "module": "phone",
+   "text": "Found in the dresser drawer, still charged."
+  },
+  {
+   "id": "closing",
+   "name": "Closing-day photograph",
+   "kind": "thing",
+   "text": "The station on 2 October, as Ines shut it. At the station, you can see it as it was."
+  },
+  {
+   "id": "shedkey",
+   "name": "The boat shed key",
+   "kind": "thing",
+   "text": "A brass key on string, from the weather board’s drawer."
+  },
+  {
+   "id": "logbook",
+   "name": "The station’s logbook",
+   "kind": "doc",
+   "text": "Eleven years of weather in Ines’s hand. On the last page: “For the new keeper. Keep it going. I.”"
+  }
+ ],
+ "runs": [],
+ "map": {
+  "w": 340,
+  "h": 460,
+  "label": "Map: the village and Station 7, north at the top",
+  "shapes": [
+   {
+    "cls": "land",
+    "d": "M0 0 H340 V460 H0 Z"
+   },
+   {
+    "cls": "sea",
+    "d": "M290 0 C270 120 300 240 280 340 C270 400 290 440 286 460 L340 460 L340 0 Z"
+   },
+   {
+    "cls": "c3",
+    "d": "M40 260 C60 160 204 140 240 220 C260 280 204 330 120 320 C60 314 30 300 40 260 Z"
+   },
+   {
+    "cls": "c2",
+    "d": "M80 250 C90 204 180 190 204 230 C210 270 160 290 120 285 C90 282 74 270 80 250 Z"
+   },
+   {
+    "cls": "lane",
+    "d": "M110 380 C120 320 150 280 160 230 C170 180 190 130 204 96"
+   },
+   {
+    "cls": "bld",
+    "d": "M98 368 H122 V392 H98 Z"
+   },
+   {
+    "cls": "bld",
+    "d": "M192 78 H216 V102 H192 Z"
+   },
+   {
+    "cls": "arrow",
+    "d": "M22 52 L22 22 M16 31 L22 20 L28 31"
+   }
+  ],
+  "labels": [
+   {
+    "x": 22,
+    "y": 68,
+    "text": "N",
+    "cls": "small",
+    "anchor": "middle"
+   },
+   {
+    "x": 150,
+    "y": 250,
+    "text": "the hills",
+    "cls": "area",
+    "anchor": "middle"
+   },
+   {
+    "x": 318,
+    "y": 250,
+    "text": "fjord",
+    "cls": "sea-label",
+    "anchor": "middle",
+    "rotate": 90
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "where",
+   "text": "Where is the station’s logbook?",
+   "right": "station/shed"
+  },
+  {
+   "id": "who",
+   "text": "Who went up after the station shut?",
+   "right": "item/ines",
+   "after": [
+    "done:marks"
+   ]
+  },
+  {
+   "id": "when",
+   "text": "When did they go up?",
+   "right": "daybook/oct9",
+   "after": [
+    "done:marks"
+   ]
+  }
+ ],
+ "hints": [
+  {
+   "id": "where",
+   "title": "Where is the station’s logbook?",
+   "question": "where",
+   "needs": [
+    "station/shed",
+    "item/logbook"
+   ],
+   "levels": [
+    "You have what you need. Where did you find it?",
+    "Ines’s locked note says where the logbook went.",
+    "The boat shed: it was there, under a new padlock."
+   ]
+  },
+  {
+   "id": "who",
+   "title": "Who went up after the station shut?",
+   "question": "who",
+   "needs": [
+    "station/drums",
+    "station/sledge"
+   ],
+   "levels": [
+    "You have what you need. Whose initials were on the sledge?",
+    "Who has the initials I.V.?",
+    "Ines Vale: her initials on the sledge, her daybook, her note."
+   ]
+  },
+  {
+   "id": "when",
+   "title": "When did they go up?",
+   "question": "when",
+   "needs": [
+    "cottage/daybook"
+   ],
+   "levels": [
+    "You have what you need. Ines kept a page for every day.",
+    "Which page after closing day shows her at the station?",
+    "9 October: keep that page of her daybook and answer with it."
+   ]
+  }
+ ],
+ "words": {
+  "more": "There’s more to find here",
+  "done": "You’ve seen everything you need here",
+  "where": "There is something you haven’t looked at {where}.",
+  "whereMore": "There is more to do {where}.",
+  "wrongSet": "Something here doesn’t fit yet.",
+  "rightSet": "That fits.",
+  "newQuestion": "A new question is open.",
+  "panelHint": "Stuck? Tap Hint.",
+  "useWrong": "It doesn’t fit there.",
+  "useNone": "Nothing to use it on there.",
+  "useLook": "Have a look at it first.",
+  "useHeld": "Now tap the thing to use it on."
+ },
+ "end": {
+  "line": "You open the logbook at the first blank page and write today’s weather.",
+  "sound": "The hut bell",
+  "established": "What you established",
+  "open": "Still open: nothing. A good place to stop.",
+  "place": "station"
+ },
+ "eggs": [
+  {
+   "id": "pink",
+   "kind": "a small thing",
+   "found": "A pressed sea pink in a cardigan pocket.",
+   "where": "The cardigan in Ines’s kitchen."
+  }
+ ],
+ "companion": {
+  "name": "Your notebook",
+  "intro": "Notes to yourself as you go.",
+  "lines": [
+   {
+    "if": [
+     "item:logbook"
+    ],
+    "text": "The logbook is found. Time to answer Oda’s questions."
+   },
+   {
+    "if": [
+     "done:marks"
+    ],
+    "text": "Someone was up here after it shut. Ines kept a daybook."
+   },
+   {
+    "if": [
+     "done:walk"
+    ],
+    "text": "The way up is clear now. The station is waiting."
+   },
+   {
+    "if": [
+     "item:phone"
+    ],
+    "text": "Ines’s phone may say what she did after closing day."
+   }
+  ],
+  "none": "Start with what’s around you in the kitchen.",
+  "nextLine": "Still open: {next}"
+ },
+ "verdict": {
+  "question": "who",
+  "name": "Name who went up after it shut.",
+  "ask": "Which of your finds show it?",
+  "button": "Make your case",
+  "close": "Close the case",
+  "support": [
+   {
+    "find": "marks/initials",
+    "shows": "Her initials, cut fresh into the sledge.",
+    "missing": "Nothing marks her at the station."
+   },
+   {
+    "find": "daybook/oct9",
+    "shows": "Her own daybook puts her at the hut on the 9th.",
+    "missing": "Nothing dates her visit."
+   },
+   {
+    "find": "phone/boat",
+    "shows": "Her note says what she took up, and where it went.",
+    "missing": "You never read her plans."
+   },
+   {
+    "find": "item/logbook",
+    "shows": "Her last page, written for the new keeper.",
+    "missing": "You never saw her last page."
+   }
+  ],
+  "tiers": [
+   {
+    "min": 0,
+    "title": "A guess",
+    "text": "You may well be correct, but nothing you chose shows it."
+   },
+   {
+    "min": 2,
+    "title": "A fair case",
+    "text": "Enough for Oda, though a gap or two remains."
+   },
+   {
+    "min": 4,
+    "title": "A case that holds",
+    "text": "Every part of it is shown by something you found."
+   }
+  ],
+  "otherAnswer": "Your finds seem to point to someone else.",
+  "noHelp": "These don’t show it either way: {finds}.",
+  "choice": {
+   "ask": "How will you put it to Oda?",
+   "note": "Your own words: every choice is true, and none changes the case.",
+   "options": [
+    {
+     "id": "plain",
+     "label": "Plainly",
+     "line": "You write: “Ines went up on the 9th and put the logbook in the boat shed.”"
+    },
+    {
+     "id": "warm",
+     "label": "Warmly",
+     "line": "You write: “Ines couldn’t go without handing on eleven years. The logbook is safe.”"
+    },
+    {
+     "id": "brief",
+     "label": "Briefly",
+     "line": "You write: “Logbook found. All is well at Station 7.”"
+    }
+   ]
+  }
+ },
+ "puzzles": [
+  {
+   "id": "card",
+   "module": "chips",
+   "title": "Oda’s check-in card",
+   "on": "item/letter",
+   "where": "in Oda’s letter",
+   "solved": "The card is filled in, ready for Oda.",
+   "config": {
+    "id": "card",
+    "title": "Oda’s check-in card",
+    "intro": "Oda asks two things of every new keeper.",
+    "questions": [
+     {
+      "id": "home",
+      "text": "Who lent you a home?",
+      "kinds": [
+       "person"
+      ],
+      "right": "item/ines"
+     },
+     {
+      "id": "boat",
+      "text": "Who takes the boat up the fjord?",
+      "kinds": [
+       "person"
+      ],
+      "right": "item/bram"
+     }
+    ],
+    "hints": {
+     "place": "Oda’s letter",
+     "levels": [
+      "Read Oda’s letter again: it names two people besides her.",
+      "Whose cottage are you in? Whose boat goes up the fjord?",
+      "Ines lent you her cottage; Bram takes the boat."
+     ]
+    },
+    "wrongLine": "Look again at who is who.",
+    "rightLine": "That’s the card done."
+   }
+  },
+  {
+   "id": "walk",
+   "module": "m21",
+   "title": "The way up",
+   "on": "item/map",
+   "where": "on the hill path",
+   "solved": "Now you know the way up to the station.",
+   "pics": {
+    "hilltop": "hilltop-sphere.jpg"
+   },
+   "picAspect": {
+    "hilltop": 2
+   },
+   "config": {
+    "id": "walk",
+    "title": "The way up",
+    "intro": "Dusk on the hills, and mist in the valley. Where on Ines’s map are you?",
+    "views": [
+     {
+      "id": "spire",
+      "name": "The spire",
+      "pic": "hilltop",
+      "crop": {
+       "x": 0,
+       "y": 39,
+       "w": 16.7,
+       "h": 22
+      },
+      "caption": "A spire across a dip, level with you.",
+      "shows": [
+       "chapel"
+      ]
+     },
+     {
+      "id": "barn",
+      "name": "The barn",
+      "pic": "hilltop",
+      "crop": {
+       "x": 20.6,
+       "y": 39,
+       "w": 16.7,
+       "h": 22
+      },
+      "caption": "A long barn just below you, past the vines.",
+      "shows": [
+       "barn"
+      ]
+     },
+     {
+      "id": "mist",
+      "name": "The mist",
+      "pic": "hilltop",
+      "crop": {
+       "x": 42.8,
+       "y": 39,
+       "w": 16.7,
+       "h": 22
+      },
+      "caption": "Straight downhill, a valley full of mist.",
+      "shows": [
+       "stream"
+      ]
+     },
+     {
+      "id": "farm",
+      "name": "The farm",
+      "pic": "hilltop",
+      "crop": {
+       "x": 60.6,
+       "y": 39,
+       "w": 16.7,
+       "h": 22
+      },
+      "caption": "Far below, beyond the vines, a farmhouse.",
+      "shows": [
+       "farm"
+      ]
+     },
+     {
+      "id": "lookout",
+      "name": "The shelter",
+      "pic": "hilltop",
+      "crop": {
+       "x": 74.7,
+       "y": 39,
+       "w": 16.7,
+       "h": 22
+      },
+      "caption": "A lookout shelter beside you on the crest.",
+      "shows": [
+       "lookout"
+      ]
+     }
+    ],
+    "map": {
+     "w": 340,
+     "h": 460,
+     "rings": [
+      {
+       "cx": 180,
+       "cy": 55,
+       "rx": 130,
+       "ry": 38,
+       "h": 120
+      },
+      {
+       "cx": 180,
+       "cy": 55,
+       "rx": 80,
+       "ry": 18,
+       "h": 160
+      },
+      {
+       "cx": 150,
+       "cy": 230,
+       "rx": 140,
+       "ry": 80,
+       "h": 100
+      },
+      {
+       "cx": 150,
+       "cy": 230,
+       "rx": 105,
+       "ry": 55,
+       "h": 140
+      },
+      {
+       "cx": 150,
+       "cy": 230,
+       "rx": 70,
+       "ry": 26,
+       "h": 180
+      }
+     ],
+     "lines": [
+      {
+       "kind": "stream",
+       "d": "M0 392 C70 380 120 404 180 396 C240 388 290 402 340 386"
+      },
+      {
+       "kind": "track",
+       "d": "M40 330 C70 300 110 260 150 252 C200 244 240 270 262 292"
+      },
+      {
+       "kind": "wall",
+       "d": "M60 140 C120 150 220 150 300 138"
+      }
+     ],
+     "landmarks": [
+      {
+       "id": "chapel",
+       "name": "Chapel",
+       "x": 190,
+       "y": 52,
+       "glyph": "chapel"
+      },
+      {
+       "id": "barn",
+       "name": "Long barn",
+       "x": 262,
+       "y": 292,
+       "glyph": "barn",
+       "labelAt": "below"
+      },
+      {
+       "id": "farm",
+       "name": "Hollin Farm",
+       "x": 40,
+       "y": 330,
+       "glyph": "farm"
+      },
+      {
+       "id": "lookout",
+       "name": "Lookout",
+       "x": 96,
+       "y": 228,
+       "glyph": "shelter"
+      },
+      {
+       "id": "stream",
+       "name": "Sedge Beck",
+       "x": 120,
+       "y": 397,
+       "glyph": "dot",
+       "labelAt": "below"
+      }
+     ],
+     "areas": [
+      {
+       "name": "Rook Ridge",
+       "x": 150,
+       "y": 198
+      },
+      {
+       "name": "Kirk Ridge",
+       "x": 110,
+       "y": 112
+      },
+      {
+       "name": "Low Meadows",
+       "x": 230,
+       "y": 440
+      }
+     ],
+     "uphill": {
+      "x": 305,
+      "y": 178,
+      "tx": 272,
+      "ty": 202
+     }
+    },
+    "truth": {
+     "x": 205,
+     "y": 232,
+     "r": 30
+    },
+    "wrong": [
+     {
+      "x": 96,
+      "y": 228,
+      "r": 28,
+      "why": "At the lookout, it would be at your feet, not along the crest from you."
+     },
+     {
+      "x": 180,
+      "y": 55,
+      "r": 70,
+      "why": "From Kirk Ridge, the spire would be beside you, not across a dip."
+     },
+     {
+      "x": 262,
+      "y": 292,
+      "r": 35,
+      "why": "By the barn, it would be beside you, and the crest would be uphill."
+     },
+     {
+      "x": 40,
+      "y": 330,
+      "r": 40,
+      "why": "From the farm, the vines and the ridge would all be uphill of you."
+     },
+     {
+      "x": 175,
+      "y": 405,
+      "r": 50,
+      "why": "Down in the valley you’d be in the mist, not looking down on it."
+     }
+    ],
+    "wrongElse": "Not quite: from there the views wouldn’t fit. Nothing you see is uphill of you.",
+    "rightText": "That fits: the end of Rook Ridge, the barn below. The station path starts there.",
+    "sound": "Found your place",
+    "hints": {
+     "place": "Rook Ridge",
+     "levels": [
+      "You are somewhere on Rook Ridge.",
+      "Is anything uphill of you? Where on the ridge is the lookout level with you, and the barn just below?",
+      "At the east end of Rook Ridge, above the long barn."
+     ]
+    }
+   }
+  },
+  {
+   "id": "phone",
+   "module": "m5",
+   "title": "Ines’s old phone",
+   "on": "item/phone",
+   "gives": "closing",
+   "solved": "The note opens. You keep her closing-day photograph.",
+   "pics": {
+    "station": "station.jpg"
+   },
+   "finds": [
+    {
+     "id": "phone/boat",
+     "kind": "thing",
+     "name": "For the crossing"
+    }
+   ],
+   "config": {
+    "id": "phone",
+    "title": "Ines’s old phone",
+    "device": {
+     "kind": "phone",
+     "name": "Old phone",
+     "owner": "Ines"
+    },
+    "intro": "In the dresser drawer. One note is locked.",
+    "threads": [
+     {
+      "id": "bram",
+      "with": "Bram",
+      "need": true,
+      "messages": [
+       {
+        "from": "owner",
+        "text": "Bram, could you take me up to Station 7 once more? There’s something still to do.",
+        "at": "2026-10-06T18:40"
+       },
+       {
+        "from": "them",
+        "text": "Friday the 9th suits me. I sail at half past ten, from the jetty.",
+        "at": "2026-10-06T18:55"
+       },
+       {
+        "from": "owner",
+        "text": "Perfect. I’ll bring a flask for the crossing.",
+        "at": "2026-10-06T18:57"
+       }
+      ]
+     },
+     {
+      "id": "oda",
+      "with": "Oda",
+      "messages": [
+       {
+        "from": "them",
+        "text": "Thank you for eleven good years, Ines. The new keeper starts in spring.",
+        "at": "2026-09-28T09:10"
+       },
+       {
+        "from": "owner",
+        "text": "I’ll leave everything shipshape for them.",
+        "at": "2026-09-28T09:30"
+       }
+      ]
+     }
+    ],
+    "photos": [
+     {
+      "id": "closing",
+      "need": true,
+      "label": "The station on closing day",
+      "pic": "station",
+      "crop": {
+       "x": 0,
+       "y": 12,
+       "w": 100,
+       "h": 44
+      },
+      "at": "2026-10-02T15:10",
+      "caption": "Shut for the winter."
+     },
+     {
+      "id": "jetty",
+      "label": "A small boat at the jetty, ready to sail",
+      "at": "2026-10-09T10:25"
+     },
+     {
+      "id": "bundle",
+      "label": "A bundle in oilcloth on a sledge",
+      "at": "2026-10-09T13:05"
+     }
+    ],
+    "notes": [
+     {
+      "id": "list",
+      "title": "To take up",
+      "text": "Flask, oilcloth, the logbook, chalk, a new padlock.",
+      "at": "2026-10-08T21:00"
+     }
+    ],
+    "lock": {
+     "id": "boat",
+     "title": "For the crossing",
+     "in": "notes",
+     "kind": "time",
+     "answer": [
+      10,
+      30
+     ],
+     "minuteStep": 15,
+     "prompt": "Opens with the time Bram sails.",
+     "open": {
+      "text": "Logbook to the boat shed, under a new padlock. The key in the board’s drawer; set the board as in my sketch."
+     },
+     "sound": "Note opens"
+    },
+    "hints": {
+     "place": "messages",
+     "levels": [
+      "Look in the Messages: one thread says when the boat sails.",
+      "What time did Bram say he sails, in figures?",
+      "Half past ten: set the wheels to 10 and 30."
+     ]
+    }
+   }
+  },
+  {
+   "id": "daybook",
+   "module": "m28",
+   "title": "Ines’s daybook",
+   "on": "cottage/daybook",
+   "solved": "Two pages that matter, kept.",
+   "pics": {
+    "kitchen": "kitchen.jpg"
+   },
+   "finds": [
+    {
+     "id": "daybook/oct2",
+     "kind": "time",
+     "name": "Daybook: 2 Oct"
+    },
+    {
+     "id": "daybook/oct9",
+     "kind": "time",
+     "name": "Daybook: 9 Oct"
+    }
+   ],
+   "config": {
+    "id": "daybook",
+    "title": "Ines’s daybook",
+    "find": {
+     "name": "Ines’s daybook",
+     "pic": "kitchen",
+     "aspect": 0.6667,
+     "crop": {
+      "x": 21,
+      "y": 66.5,
+      "w": 30,
+      "h": 12.5
+     },
+     "caption": "A page a day, with two small drawings."
+    },
+    "areas": [
+     {
+      "id": "where",
+      "x": 8,
+      "y": 20,
+      "w": 32,
+      "h": 46,
+      "tilt": -3
+     },
+     {
+      "id": "sky",
+      "x": 55,
+      "y": 14,
+      "w": 32,
+      "h": 46,
+      "tilt": -5
+     }
+    ],
+    "states": [
+     {
+      "id": "sep30",
+      "label": "30 Sep",
+      "draw": [
+       {
+        "glyph": "hut",
+        "area": "where"
+       },
+       {
+        "glyph": "sun",
+        "area": "sky"
+       }
+      ],
+      "note": "At the station, in sun."
+     },
+     {
+      "id": "oct1",
+      "label": "1 Oct",
+      "draw": [
+       {
+        "glyph": "hut",
+        "area": "where"
+       },
+       {
+        "glyph": "cloud",
+        "area": "sky"
+       }
+      ],
+      "note": "At the station, under grey skies."
+     },
+     {
+      "id": "oct2",
+      "label": "2 Oct",
+      "draw": [
+       {
+        "glyph": "shut",
+        "area": "where"
+       },
+       {
+        "glyph": "snow",
+        "area": "sky"
+       }
+      ],
+      "note": "The station shut, in snow."
+     },
+     {
+      "id": "oct4",
+      "label": "4 Oct",
+      "draw": [
+       {
+        "glyph": "house",
+        "area": "where"
+       },
+       {
+        "glyph": "snow",
+        "area": "sky"
+       }
+      ],
+      "note": "At home in the village, snow."
+     },
+     {
+      "id": "oct6",
+      "label": "6 Oct",
+      "draw": [
+       {
+        "glyph": "house",
+        "area": "where"
+       },
+       {
+        "glyph": "cloud",
+        "area": "sky"
+       }
+      ],
+      "note": "At home, grey skies."
+     },
+     {
+      "id": "oct9",
+      "label": "9 Oct",
+      "draw": [
+       {
+        "glyph": "hut",
+        "area": "where"
+       },
+       {
+        "glyph": "sun",
+        "area": "sky"
+       }
+      ],
+      "note": "At the station again, in sun."
+     },
+     {
+      "id": "oct12",
+      "label": "12 Oct",
+      "draw": [
+       {
+        "glyph": "house",
+        "area": "where"
+       },
+       {
+        "glyph": "rain",
+        "area": "sky"
+       }
+      ],
+      "note": "At home, rain all day."
+     },
+     {
+      "id": "oct15",
+      "label": "15 Oct",
+      "draw": [
+       {
+        "glyph": "house",
+        "area": "where"
+       },
+       {
+        "glyph": "wind",
+        "area": "sky"
+       }
+      ],
+      "note": "At home, a windy day."
+     }
+    ],
+    "keep": {
+     "kind": "time",
+     "name": "Daybook: {label}"
+    },
+    "need": [
+     "oct2",
+     "oct9"
+    ],
+    "doneText": "Shut on the 2nd; back at the station on the 9th.",
+    "hints": {
+     "place": "Ines’s daybook",
+     "levels": [
+      "Step through Ines’s daybook: two pages matter more than the rest.",
+      "Which day did she shut the station, and which later day shows her there again?",
+      "Keep 2 Oct (the station shut) and 9 Oct (at the station again), and compare them."
+     ]
+    }
+   }
+  },
+  {
+   "id": "marks",
+   "module": "m3",
+   "title": "Frost and lens",
+   "on": "station/sign",
+   "solved": "Someone has been up here since it shut.",
+   "pics": {
+    "station": "station.jpg"
+   },
+   "finds": [
+    {
+     "id": "marks/initials",
+     "kind": "thing",
+     "name": "Carved initials"
+    }
+   ],
+   "config": {
+    "id": "marks",
+    "title": "Frost and lens",
+    "place": {
+     "id": "station",
+     "name": "the station",
+     "pic": "station",
+     "caption": "Station 7 under snow, shut since October."
+    },
+    "tools": [
+     {
+      "id": "lens",
+      "name": "Hand lens",
+      "look": "glass"
+     },
+     {
+      "id": "brush",
+      "name": "Frost brush",
+      "look": "brush"
+     }
+    ],
+    "spots": [
+     {
+      "id": "sign",
+      "name": "the signpost",
+      "x": 51,
+      "y": 76,
+      "r": 14,
+      "marks": [
+       {
+        "id": "arrow",
+        "tool": "lens",
+        "x": 51,
+        "y": 85,
+        "kind": "arrow",
+        "angle": 180,
+        "size": 6,
+        "name": "Scratched arrow",
+        "note": "Cut into the post, pointing down at its foot."
+       }
+      ]
+     },
+     {
+      "id": "drums",
+      "name": "the fuel drums",
+      "x": 16,
+      "y": 72,
+      "r": 15,
+      "marks": [
+       {
+        "id": "gloves",
+        "tool": "brush",
+        "x": 14,
+        "y": 66,
+        "kind": "print",
+        "size": 6,
+        "need": true,
+        "name": "Glove prints",
+        "note": "Glove marks under the frost: drums moved."
+       },
+       {
+        "id": "scratches",
+        "tool": "lens",
+        "x": 20,
+        "y": 77,
+        "kind": "scratches",
+        "size": 7,
+        "name": "Bright scratches",
+        "note": "Fresh scratches on a drum’s rim."
+       }
+      ]
+     },
+     {
+      "id": "sledge",
+      "name": "the sledge",
+      "x": 84,
+      "y": 86,
+      "r": 13,
+      "marks": [
+       {
+        "id": "initials",
+        "tool": "lens",
+        "x": 85,
+        "y": 85,
+        "kind": "words",
+        "words": "I.V.",
+        "size": 9,
+        "need": true,
+        "name": "Carved initials",
+        "note": "I.V., cut fresh into a slat of the sledge."
+       }
+      ]
+     },
+     {
+      "id": "door",
+      "name": "the door",
+      "x": 64.5,
+      "y": 33,
+      "r": 7,
+      "marks": [
+       {
+        "id": "mitten",
+        "tool": "brush",
+        "x": 64,
+        "y": 34,
+        "kind": "print",
+        "size": 4,
+        "name": "A mitten print",
+        "note": "A mitten pressed flat on the door."
+       }
+      ]
+     }
+    ],
+    "doneText": "Someone came up here after the station shut.",
+    "sound": "Found a mark",
+    "hints": {
+     "place": "station",
+     "levels": [
+      "At the station, the fuel drums and the sledge are worth a closer look.",
+      "Have you passed both tools over the drums and the sledge? Each shows something different.",
+      "The frost brush shows glove prints on the drums; the hand lens shows initials on the sledge."
+     ]
+    }
+   }
+  },
+  {
+   "id": "board",
+   "module": "m13",
+   "title": "The weather board",
+   "on": "station/door",
+   "gives": "shedkey",
+   "solved": "A drawer slides open: the boat shed key.",
+   "pics": {
+    "kitchen": "kitchen.jpg",
+    "station": "station.jpg"
+   },
+   "config": {
+    "id": "board",
+    "title": "The weather board",
+    "device": "Weather board",
+    "places": [
+     {
+      "id": "kitchen",
+      "name": "Ines’s kitchen",
+      "pic": "kitchen",
+      "caption": "Ines’s kitchen, down in the village.",
+      "things": [
+       {
+        "id": "clock",
+        "name": "Clock",
+        "at": {
+         "x": 58.5,
+         "y": 18.3,
+         "w": 20,
+         "h": 13.4
+        },
+        "clue": "clockcard"
+       },
+       {
+        "id": "frame",
+        "name": "Photograph",
+        "at": {
+         "x": 60,
+         "y": 33.5,
+         "w": 18,
+         "h": 10
+        },
+        "clue": "sketch"
+       },
+       {
+        "id": "pot",
+        "name": "Pan on the range",
+        "at": {
+         "x": 30,
+         "y": 37,
+         "w": 15,
+         "h": 11
+        },
+        "text": "A pan of oats, soaked for the morning."
+       }
+      ]
+     },
+     {
+      "id": "hut",
+      "name": "the hut",
+      "pic": "station",
+      "controls": true,
+      "crop": {
+       "x": 36,
+       "y": 18,
+       "w": 52,
+       "h": 24
+      },
+      "caption": "The weather board, inside the hut."
+     }
+    ],
+    "clues": [
+     {
+      "id": "clockcard",
+      "title": "Card behind the clock",
+      "text": "In Ines’s hand: “The board clock reads nine whenever the station sleeps.”",
+      "points": [
+       "clock"
+      ]
+     },
+     {
+      "id": "sketch",
+      "title": "Sketch behind the photograph",
+      "text": "A pencil sketch of the weather board as Ines leaves it, signed with a small bird.",
+      "sketch": {
+       "disc": 1,
+       "lever": 2
+      },
+      "points": [
+       "disc",
+       "lever"
+      ]
+     }
+    ],
+    "controls": [
+     {
+      "id": "clock",
+      "kind": "clock",
+      "name": "Board clock",
+      "stops": [
+       {
+        "label": "7"
+       },
+       {
+        "label": "8"
+       },
+       {
+        "label": "9"
+       },
+       {
+        "label": "10"
+       },
+       {
+        "label": "11"
+       }
+      ],
+      "right": 2,
+      "start": 0
+     },
+     {
+      "id": "disc",
+      "kind": "lens",
+      "name": "Colour disc",
+      "stops": [
+       {
+        "label": "red",
+        "colour": "#c4513f"
+       },
+       {
+        "label": "blue",
+        "colour": "#3f6fc4"
+       },
+       {
+        "label": "green",
+        "colour": "#4f9a52"
+       },
+       {
+        "label": "yellow",
+        "colour": "#d8b440"
+       }
+      ],
+      "right": 1,
+      "start": 0
+     },
+     {
+      "id": "lever",
+      "kind": "lever",
+      "name": "Brass lever",
+      "stops": [
+       {
+        "label": "up"
+       },
+       {
+        "label": "middle"
+       },
+       {
+        "label": "down"
+       }
+      ],
+      "right": 2,
+      "start": 0
+     }
+    ],
+    "effect": {
+     "text": "A drawer under the board slides open.",
+     "sound": "Board drawer",
+     "result": {
+      "title": "From the board’s drawer",
+      "text": "A brass key on a loop of string, tagged for the boat shed."
+     }
+    },
+    "hints": {
+     "place": "kitchen",
+     "levels": [
+      "Look round Ines’s kitchen: two things there say how the board should be set.",
+      "Have you set the board by the sketch behind the photograph, and its clock by the card?",
+      "Clock to nine, the disc to blue, the lever down."
+     ]
+    }
+   }
+  }
+ ]
+}

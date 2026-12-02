@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "title": "The tin on Barrow Hill",
+  "premise": "Two brothers buried a tin on Barrow Hill in 1938. Tonight they have asked you to find it.",
+  "intro": "Ned has gone to fetch his brother Tom off the night ship. Before they are back, they would like their old tin dug up. It is somewhere on Barrow Hill, and neither of them can remember where. You start on the cliff path below Ned’s cottage.",
+  "start": { "place": "path", "items": ["card", "letter", "photo", "board"] },
+
+  "places": [
+    {
+      "id": "path", "kind": "flat", "title": "Cliff path", "where": "on the cliff path",
+      "pic": "cliff-path.jpg", "picW": 736, "picH": 1104,
+      "map": { "x": 300, "y": 392, "hd": 0, "label": "Cliff path", "labelAt": [-12, 5, "end"] },
+      "sounds": [{ "kind": "sea", "pan": 0.6, "level": 0.9 }, { "kind": "wind", "pan": 0, "level": 0.6 }],
+      "objects": [
+        { "id": "hut", "name": "Coastguard hut", "at": { "kind": "rect", "x": 0, "y": 11, "w": 33, "h": 18 }, "ring": [17, 12],
+          "text": "The coastguard hut, its door open and nobody inside. Two barrels stand by the step.",
+          "spots": [{ "id": "chalk", "at": { "kind": "rect", "x": 20, "y": 17, "w": 8, "h": 12 }, "egg": "chalk",
+            "text": "Chalked low inside the door frame: a little boat, and the letters T and N." }] },
+        { "id": "buoy", "name": "Lifebuoy", "at": { "kind": "circle", "x": 36, "y": 22.5, "r": 5.7 }, "ring": [36, 17.6],
+          "text": "Red and white, on its post by the fence. Nobody has needed it today." },
+        { "id": "sheep", "name": "Sheep", "at": { "kind": "rect", "x": 2, "y": 27, "w": 25, "h": 15 }, "ring": [13, 28],
+          "text": "Sheep grazing by the hut. They don’t look up as I go by." },
+        { "id": "sign", "name": "Signpost", "at": { "kind": "rect", "x": 17, "y": 45, "w": 38, "h": 31 }, "ring": [31, 46.5],
+          "text": "COVE one way, LIGHTHOUSE the other. Ned’s cottage is on the lighthouse side, at the top of the path.",
+          "later": [{ "if": [], "text": "I could walk the rest of this with my eyes shut." }] },
+        { "id": "landing", "name": "Landing below", "at": { "kind": "rect", "x": 81, "y": 50, "w": 18, "h": 11.5 }, "ring": [84, 52],
+          "text": "A rowing boat drawn up on the landing below, lobster pots beside it. Caught in the netting: half a torn ticket.",
+          "take": "ticketA", "egg": "ticket#0" },
+        { "id": "satchel", "name": "My satchel", "need": true, "at": { "kind": "rect", "x": 80, "y": 70, "w": 19, "h": 27 }, "ring": [84, 74],
+          "text": "My satchel, hung on the post while I got my breath back. Ned’s note is in the front pocket.",
+          "take": "note" },
+        { "id": "track", "name": "The path", "at": { "kind": "rect", "x": 40, "y": 62, "w": 30, "h": 24 }, "ring": [56, 64],
+          "text": "The path climbs on round the cliff towards Ned’s cottage." }
+      ]
+    },
+    {
+      "id": "kitchen", "kind": "flat", "title": "Ned’s kitchen", "where": "in Ned’s kitchen",
+      "pic": "kitchen.jpg", "picW": 1248, "picH": 1872,
+      "map": { "x": 292, "y": 150, "hd": 0, "label": "Ned’s cottage", "labelAt": [-16, -10, "end"] },
+      "needs": ["item:note"], "closed": "The door is locked. Ned said he would leave me a note about the key.",
+      "arrive": "The key was under the boot scraper, as Ned said.",
+      "sounds": [{ "kind": "clock", "pan": 0.35, "level": 0.5 }, { "kind": "simmer", "pan": -0.2, "level": 0.6 }, { "kind": "sea", "pan": -0.7, "level": 0.22 }],
+      "overlays": [
+        { "id": "sloe", "at": { "x": 5.85, "y": 61.75, "w": 4.6, "h": 1.85 }, "text": "1951",
+          "alt": [{ "if": ["changed:kitchen/bottles"], "text": "1915" }] },
+        { "id": "chest", "at": { "x": 36.5, "y": 84.6, "w": 19, "h": 7.4 },
+          "svg": "<svg viewBox=\"0 0 100 40\" preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\"><ellipse cx=\"50\" cy=\"38\" rx=\"48\" ry=\"3\" fill=\"rgba(8,5,3,.6)\"/><rect x=\"4\" y=\"10\" width=\"92\" height=\"27\" rx=\"2\" fill=\"#4a2e1c\" stroke=\"#24150b\" stroke-width=\"1.2\"/><path d=\"M4 10 Q50 2 96 10\" fill=\"#5a3824\" stroke=\"#24150b\" stroke-width=\"1.2\"/><path d=\"M4 17 H96 M20 8 V37 M80 8 V37\" stroke=\"#7a5a32\" stroke-width=\"2.2\" fill=\"none\"/><g fill=\"#a5803f\" stroke=\"#3a2a12\" stroke-width=\".8\"><circle cx=\"38\" cy=\"23\" r=\"2.4\"/><circle cx=\"50\" cy=\"21\" r=\"2.4\"/><circle cx=\"62\" cy=\"23\" r=\"2.4\"/><circle cx=\"62\" cy=\"31\" r=\"2.4\"/><circle cx=\"50\" cy=\"33\" r=\"2.4\"/><circle cx=\"38\" cy=\"31\" r=\"2.4\"/></g></svg>",
+          "alt": [{ "if": ["flag:chest-open"], "svg": "<svg viewBox=\"0 0 100 40\" preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\"><ellipse cx=\"50\" cy=\"38\" rx=\"48\" ry=\"3\" fill=\"rgba(8,5,3,.6)\"/><path d=\"M6 12 L14 0 H86 L94 12 Z\" fill=\"#5a3824\" stroke=\"#24150b\" stroke-width=\"1.2\"/><rect x=\"4\" y=\"14\" width=\"92\" height=\"23\" rx=\"2\" fill=\"#4a2e1c\" stroke=\"#24150b\" stroke-width=\"1.2\"/><rect x=\"10\" y=\"14\" width=\"80\" height=\"5\" fill=\"#1a0f08\"/><path d=\"M20 14 V37 M80 14 V37\" stroke=\"#7a5a32\" stroke-width=\"2.2\" fill=\"none\"/></svg>" }] },
+        { "id": "tin", "at": { "x": 49.9, "y": 68.1, "w": 8.4, "h": 5.6 }, "show": ["flag:ended"], "end": true,
+          "svg": "<svg viewBox=\"0 0 80 60\" preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\"><ellipse cx=\"40\" cy=\"52\" rx=\"36\" ry=\"7\" fill=\"rgba(10,6,4,.55)\"/><path d=\"M6 20 V46 A34 9 0 0 0 74 46 V20 Z\" fill=\"#7a4a2c\"/><path d=\"M6 30 A34 9 0 0 0 74 30\" fill=\"none\" stroke=\"#5a3420\" stroke-width=\"2\"/><ellipse cx=\"40\" cy=\"20\" rx=\"34\" ry=\"9\" fill=\"#9a6a44\"/><ellipse cx=\"40\" cy=\"20\" rx=\"27\" ry=\"6\" fill=\"none\" stroke=\"#6b4129\" stroke-width=\"2\"/></svg>" }
+      ],
+      "objects": [
+        { "id": "daybook", "name": "Ned’s daybook", "at": { "kind": "rect", "x": 21, "y": 68, "w": 29, "h": 7.5 }, "ring": [23, 69],
+          "text": "Ned’s daybook, open on the table with a pencil across it. Today’s page says only: Tom home!",
+          "later": [{ "if": [], "text": "Ned’s writing, large and careful." }] },
+        { "id": "chest", "name": "Sea chest", "need": true, "at": { "kind": "rect", "x": 35.5, "y": 83.5, "w": 21, "h": 9 }, "ring": [40, 85],
+          "text": "Ned’s old sea chest, pushed under the table. Its lid is a panel of brass studs joined by grooves, with a small bolt.",
+          "textIf": [{ "if": ["flag:chest-open"], "text": "The sea chest stands open. Inside, under folded oilskins, lies Ned’s old diary." }],
+          "take": "diary", "takeIf": ["flag:chest-open"], "panels": "studs", "moreUntil": ["flag:chest-open"] },
+        { "id": "glasses", "name": "Reading glasses", "at": { "kind": "rect", "x": 58, "y": 68.5, "w": 14, "h": 6 }, "ring": [60, 70],
+          "text": "Ned’s reading glasses, left by the bread.",
+          "later": [{ "if": [], "text": "He can’t read a word without these. No wonder he couldn’t find the place in his own diary." }] },
+        { "id": "photo", "name": "Photograph", "at": { "kind": "rect", "x": 60, "y": 33.5, "w": 18, "h": 10 }, "ring": [61.5, 35],
+          "text": "Two young men in front of a boat. Underneath: Tom & Ned, Gull Rock, 1938." },
+        { "id": "clock", "name": "Clock", "at": { "kind": "circle", "x": 68.5, "y": 25, "r": 10 }, "ring": [68.5, 18.6],
+          "text": "The kitchen clock, ticking loudly in the empty room." },
+        { "id": "bottles", "name": "Bottles", "at": { "kind": "rect", "x": 3, "y": 51, "w": 25, "h": 19 }, "ring": [10, 52],
+          "text": "Sloe 1951, Elderflower, and a small brown one marked Do not drink.",
+          "change": { "text": "Sloe 1915, Elderflower, and a small brown one marked Do not drink.", "egg": "label" } },
+        { "id": "pot", "name": "Pot on the range", "at": { "kind": "rect", "x": 30, "y": 37, "w": 15, "h": 11 }, "ring": [32, 43],
+          "text": "A pot of soup keeping warm on the range. Ned has left me supper." },
+        { "id": "hooks", "name": "Hooks", "at": { "kind": "rect", "x": 29, "y": 20.5, "w": 27.5, "h": 14 }, "ring": [31, 22.5],
+          "text": "A ladle, a frying pan, a sieve and a bunch of dried herbs, each on its own hook." },
+        { "id": "dresser", "name": "Dresser", "at": { "kind": "rect", "x": 80, "y": 17, "w": 20, "h": 21 }, "ring": [84, 18.5],
+          "text": "Blue and white plates and cups, every one in its place." },
+        { "id": "boots", "name": "Sea boots", "at": { "kind": "rect", "x": 2, "y": 82, "w": 32, "h": 15 }, "ring": [12, 83.5],
+          "text": "Ned’s sea boots, one knocked over. He went to meet the ship in his good shoes." },
+        { "id": "cardigan", "name": "Cardigan", "at": { "kind": "rect", "x": 82, "y": 61, "w": 18, "h": 28 }, "ring": [85, 62.5],
+          "text": "Ned’s grey cardigan over the back of the chair." }
+      ]
+    },
+    {
+      "id": "hill", "kind": "sphere", "title": "Barrow Hill", "where": "on Barrow Hill",
+      "pic": "hilltop-sphere.jpg", "picW": 3072, "picH": 1536, "start": 160,
+      "enter": [64, 122],
+      "arrive": "It has got dark on the way up, and I am not sure where on the hill I am.",
+      "sounds": [{ "kind": "night", "pan": 0, "level": 0.7 }],
+      "locate": {
+        "flag": "located", "truth": "stile", "tolerance": 20,
+        "ask": "Am I at the {point}?",
+        "turn": "If so, {landmark} is in that direction. Turn until it is in the middle of the view.",
+        "right": "That lines up. I know where I am now.",
+        "wrong": "That doesn’t line up from the {point}.",
+        "foot": "Somewhere on Barrow Hill, and not sure where. Tap a standing point to try it.",
+        "landmarks": [
+          { "id": "chapel", "name": "Chapel", "short": "Chapel", "say": "the spire", "x": 148, "y": 178, "h": 190, "obj": "chapel", "labelAt": [12, 5, "start"],
+            "glyph": "M-5 6 V-4 L0 -15 L5 -4 V6 Z" },
+          { "id": "barn", "name": "Hollins barn", "short": "Barn", "say": "the long barn", "x": 217, "y": 324, "h": 118, "obj": "barn", "labelAt": [14, 5, "start"],
+            "glyph": "M-11 5 V-2 L-6 -7 H6 L11 -2 V5 Z" },
+          { "id": "farm", "name": "Hollins farm", "short": "Farm", "say": "the house with two chimneys", "x": 40, "y": 329, "h": 138, "obj": "farm", "labelAt": [13, 5, "start"],
+            "glyph": "M-9 6 V-2 L0 -9 L9 -2 V6 Z M-6 -4 V-12 H-3 V-6 M3 -6 V-12 H6 V-4" },
+          { "id": "shelter", "name": "Shelter", "short": "Shelter", "say": "the open shelter", "x": 42, "y": 255, "h": 212, "obj": "shelter", "labelAt": [13, 5, "start"],
+            "glyph": "M-9 -3 L0 -10 L9 -3 Z M-7 -3 V6 M7 -3 V6" }
+        ],
+        "points": [
+          { "id": "stile", "name": "Stile", "x": 120, "y": 300, "h": 168, "face": "chapel", "labelAt": [-11, 5, "end"] },
+          { "id": "cairn", "name": "Cairn", "x": 96, "y": 214, "h": 201, "face": "shelter", "labelAt": [11, 5, "start"] },
+          { "id": "trough", "name": "Trough", "x": 182, "y": 372, "h": 126, "face": "barn", "labelAt": [-11, 5, "end"] },
+          { "id": "gate", "name": "Gate", "x": 104, "y": 412, "h": 104, "face": "farm", "labelAt": [11, 5, "start"] }
+        ]
+      },
+      "marks": [
+        { "id": "stake", "b": 109.5, "e": -3.4, "w": 24, "h": 40, "show": ["flag:ended"], "end": true,
+          "svg": "<svg viewBox=\"0 0 24 40\" width=\"24\" height=\"40\"><path d=\"M11 39 L11 4\" stroke=\"#e9ddc2\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M12 5 L22 9 L12 13 Z\" fill=\"#a3bf7f\" stroke=\"#0c0f1a\" stroke-width=\"1\"/><path d=\"M5 39 Q11 35 17 39\" fill=\"none\" stroke=\"#e9ddc2\" stroke-width=\"1.5\"/></svg>" }
+      ],
+      "objects": [
+        { "id": "chapel", "name": "Spire", "need": true, "b": 13, "e": 2.5, "r": 4.5, "ring": [13, 8.2], "crop": 9,
+          "text": "A white tower with a dark spire, among trees on a ridge. It stands a little higher than I do.",
+          "later": [{ "if": ["flag:located"], "text": "The chapel. Its door was always open on a Sunday." }], "moreUntil": ["flag:located"] },
+        { "id": "barn", "name": "Long barn", "need": true, "b": 104, "e": -2.7, "r": 5.5, "ring": [104, 0.6], "crop": 11,
+          "text": "A long barn with an old tiled roof, down in the valley, well below me.",
+          "later": [{ "if": ["flag:located"], "text": "Hollins barn. When I was small it had no doors at all, just a wide dark opening." }], "moreUntil": ["flag:located"] },
+        { "id": "farm", "name": "House with two chimneys", "need": true, "b": 250, "e": -1.2, "r": 5.5, "ring": [250, 2.6], "crop": 11,
+          "text": "A house with two tall chimneys on the far slope, lower than I am. No smoke from either.",
+          "later": [{ "if": ["flag:located"], "text": "Hollins farm. Mrs Hollins always kept that front door shut against the wind." }], "moreUntil": ["flag:located"] },
+        { "id": "shelter", "name": "Open shelter", "need": true, "b": 300, "e": 1.8, "r": 4, "ring": [300, 5], "crop": 9,
+          "text": "An open shelter on the next hilltop: a roof on four posts, no walls. It is higher than I am.",
+          "later": [{ "if": ["flag:located"], "text": "The lookout shelter. They put it up the year of the Coronation; I helped carry the posts." }], "moreUntil": ["flag:located"] },
+        { "id": "mist", "name": "Valley", "b": 185, "e": -13, "r": 9, "ring": [185, -6], "crop": 20,
+          "text": "Mist lies along the valley below. The lane I came up by is lost in it." },
+        { "id": "canes", "name": "Rows of canes", "b": 70, "e": -24, "r": 9, "ring": [70, -17], "crop": 16,
+          "text": "Rows of fruit canes on their wires, running down the slope." },
+        { "id": "oak", "name": "Oak tree", "b": 261, "e": -26, "r": 7, "ring": [261, -19.5], "crop": 14,
+          "text": "An old oak at the edge of the field, its leaves just turning." },
+        { "id": "grass", "name": "In the grass", "b": 150, "e": -44, "r": 6, "ring": [150, -39], "crop": 12,
+          "text": "Something pale in the grass at my feet: half a torn ticket.",
+          "take": "ticketB", "egg": "ticket#1" }
+      ]
+    },
+    {
+      "id": "station", "kind": "flat", "title": "Tom’s photograph", "where": "in Tom’s photograph",
+      "pic": "station.jpg", "picW": 1248, "picH": 1872, "viaItem": "photo",
+      "sounds": [{ "kind": "cold", "pan": -0.4, "level": 0.5 }],
+      "objects": [
+        { "id": "notice", "name": "Notice", "at": { "kind": "rect", "x": 59.5, "y": 27, "w": 9, "h": 9.5 }, "ring": [60.5, 28],
+          "text": "CLOSED FOR WINTER 2 OCT, pinned to the door. The wind has pushed the door half open.",
+          "spots": [{ "id": "doorway", "at": { "kind": "rect", "x": 55.5, "y": 27.5, "w": 5, "h": 11 }, "egg": "doorway",
+            "text": "In the dark of the doorway, for a moment, someone seems to be standing there. It is only a coat on a hook." }] },
+        { "id": "pane", "name": "Window", "at": { "kind": "rect", "x": 40.5, "y": 27, "w": 11.5, "h": 8 }, "ring": [42.5, 28.5],
+          "text": "One pane is broken, a star of cracks round the hole." },
+        { "id": "mast", "name": "Radio mast", "at": { "kind": "rect", "x": 80, "y": 3, "w": 12, "h": 27 }, "ring": [82, 10],
+          "text": "The radio mast. Its top is bent over like a hook.",
+          "later": [{ "if": [], "text": "Tom kept that radio talking for twenty winters." }] },
+        { "id": "sock", "name": "Wind sock", "at": { "kind": "rect", "x": 86, "y": 20.5, "w": 13, "h": 6 }, "ring": [88, 21.5],
+          "text": "Red and white stripes, blown out straight." },
+        { "id": "shed", "name": "Boat shed", "at": { "kind": "rect", "x": 10, "y": 37, "w": 24, "h": 12 }, "ring": [12, 38.5],
+          "text": "The boat shed, its doors half buried in drifted snow." },
+        { "id": "poles", "name": "Pin poles", "at": { "kind": "rect", "x": 32, "y": 40, "w": 36, "h": 27 }, "ring": [46, 47],
+          "text": "A line of red-topped poles leads up the slope to the door, to follow in a blizzard.",
+          "later": [{ "if": [], "text": "Tom once wrote that he could follow those poles in his sleep." }] },
+        { "id": "drums", "name": "Fuel drums", "at": { "kind": "rect", "x": 0, "y": 63, "w": 33, "h": 17 }, "ring": [10, 64.5],
+          "text": "Rusty fuel drums, stacked where the snow has drifted." },
+        { "id": "sledge", "name": "Sledge", "at": { "kind": "rect", "x": 66, "y": 75, "w": 33, "h": 17 }, "ring": [82, 77.5],
+          "text": "A wooden sledge, tipped up and left by the path." },
+        { "id": "ice", "name": "Ice", "at": { "kind": "rect", "x": 0, "y": 27, "w": 37, "h": 9.5 }, "ring": [14, 29],
+          "text": "The ice comes right down to the water across the bay." }
+      ]
+    }
+  ],
+
+  "items": [
+    { "id": "card", "name": "Ferry card", "kind": "doc",
+      "text": "GULL ROCK FERRY. Winter sailings. Night ship from the mainland: Fridays, 10.30 pm. Morning boat in to Gull Rock: 7.10 am." },
+    { "id": "letter", "name": "Tom’s letter", "kind": "doc",
+      "text": "They’ve shut Station 7 for the winter, and I’m coming home. Ned can’t find where we buried our tin. My old stud lock is on his sea chest: practise on the little board I sent. Dig the tin up for us? T." },
+    { "id": "photo", "name": "Tom’s photograph", "kind": "photo", "place": "station",
+      "text": "Tom’s photograph of Station 7, sent last spring.", "moreUntil": ["been:station"] },
+    { "id": "board", "name": "Tom’s practice board", "kind": "board", "panels": "studs",
+      "text": "A small wooden board Tom made, with brass studs, grooves and a little bolt on each of its panels.",
+      "moreUntil": ["solved:studs/p5"] },
+    { "id": "note", "name": "Ned’s note", "kind": "doc",
+      "text": "Key’s under the boot scraper. Where we buried the tin is written in one of my things, locked in my sea chest. Tom’s stud lock is on it. Gone to fetch Tom off the night ship. N." },
+    { "id": "diary", "name": "Ned’s diary", "kind": "doc",
+      "text": "Tom goes south on Monday. Tonight we buried our tin on Barrow Hill, under the floor of the one building up there with no door. There’s only the chapel, the barn and Hollins farm, and nobody will look." },
+    { "id": "ticketA", "name": "Half a ticket", "kind": "thing",
+      "text": "Half a torn ticket, damp from the nets. What is left reads: ADMIT TWO · GULL R" },
+    { "id": "ticketB", "name": "Half a ticket", "kind": "thing",
+      "text": "Half a torn ticket, damp from the grass. What is left reads: OCK HALL · HARVEST DANCE, 1938" }
+  ],
+
+  "runs": [
+    {
+      "id": "studs", "name": "Tom’s stud lock", "flag": "chest-open",
+      "opened": "The bolt on the chest slides back, and the lid lifts.",
+      "panels": [
+        { "id": "p1", "on": "item/board", "title": "Tom’s board: the first panel",
+          "studs": [{ "id": "a", "x": 50, "y": 50, "start": true }], "grooves": [],
+          "hints": ["There is only one thing to press.", "Press the stud with the ring round it.", "Press the ringed stud in the middle: the bolt slides back."] },
+        { "id": "p2", "on": "item/board", "title": "Tom’s board: the second panel",
+          "studs": [{ "id": "a", "x": 18, "y": 50, "start": true }, { "id": "b", "x": 50, "y": 50 }, { "id": "c", "x": 82, "y": 50 }],
+          "grooves": [["a", "b"], ["b", "c"]],
+          "hints": ["The bolt slides back when every stud is pressed down.", "Start where the ring is, and follow the groove.", "Press the ringed stud, then the middle one, then the last."] },
+        { "id": "p3", "on": "item/board", "title": "Tom’s board: the third panel",
+          "studs": [{ "id": "s", "x": 14, "y": 66, "start": true }, { "id": "a", "x": 32, "y": 20 }, { "id": "b", "x": 48, "y": 66 }, { "id": "c", "x": 84, "y": 66 }],
+          "grooves": [["s", "a"], ["s", "b"], ["a", "b"], ["b", "c"]],
+          "hints": ["Every stud once, each joined by a groove to the one before.", "Go straight along the bottom row and one stud can no longer be reached. Which one must come early?", "Ringed stud, then the high one, then the middle of the bottom row, then the far end."] },
+        { "id": "p4", "on": "item/board", "title": "Tom’s board: the fourth panel",
+          "studs": [{ "id": "s", "x": 14, "y": 66, "start": true }, { "id": "c", "x": 40, "y": 66 }, { "id": "b", "x": 72, "y": 66 }, { "id": "a", "x": 43, "y": 20 }],
+          "grooves": [["s", "a"], ["s", "c"], ["a", "b"], ["b", "c", 1]],
+          "hints": ["One groove is new: it has an arrow on it.", "A groove with an arrow can only be followed the way the arrow points.", "Ringed stud, then the high one, then the far end, then back along the arrow to the stud beside the start."] },
+        { "id": "p5", "on": "item/board", "title": "Tom’s board: the fifth panel",
+          "studs": [{ "id": "s", "x": 12, "y": 50, "start": true }, { "id": "a", "x": 38, "y": 18 }, { "id": "b", "x": 38, "y": 82 }, { "id": "c", "x": 64, "y": 50 }, { "id": "d", "x": 90, "y": 50 }],
+          "grooves": [["s", "a"], ["s", "b"], ["a", "c"], ["b", "c"], ["a", "b", 1], ["c", "d"]],
+          "hints": ["Both things you have learned are here: every stud once, and arrows one way only.", "The far end can only come last. Which way round must the others go before it?", "Ringed stud, the top one, down the arrow to the bottom one, the middle, then the far end."] },
+        { "id": "lid", "on": "kitchen/chest", "title": "The sea chest’s lid",
+          "studs": [{ "id": "s", "x": 16, "y": 30, "start": true }, { "id": "a", "x": 50, "y": 14 }, { "id": "b", "x": 84, "y": 30 }, { "id": "c", "x": 84, "y": 72 }, { "id": "d", "x": 50, "y": 88 }, { "id": "e", "x": 16, "y": 72 }],
+          "grooves": [["s", "a"], ["a", "b"], ["b", "c"], ["c", "d", 1], ["d", "e"], ["e", "s", 1], ["a", "d"]],
+          "hints": ["It works like Tom’s board. If the board’s panels are not all done yet, try them first.", "Which way round can you go, given the arrows? And is the groove across the middle any use?", "Start at the ringed stud and follow the edge all the way round, the way the arrows point. Never the groove across the middle."] }
+      ]
+    }
+  ],
+
+  "map": {
+    "w": 340, "h": 460, "label": "Map: Barrow Hill and the cliff path, north at the top",
+    "shapes": [
+      { "cls": "land", "d": "M0 0 H340 V460 H0 Z" },
+      { "cls": "sea", "d": "M318 0 C310 26 334 44 326 70 C318 96 306 120 312 160 C318 201 326 236 316 276 C308 312 322 350 316 392 C312 420 320 444 318 460 L340 460 L340 0 Z" },
+      { "cls": "c3", "d": "M8 196 C20 140 120 122 196 140 C246 152 250 206 222 246 C196 286 214 332 170 352 C120 374 70 380 30 366 C4 356 0 250 8 196 Z" },
+      { "cls": "c2", "d": "M18 214 C30 176 110 160 176 166 C216 172 220 208 196 236 C172 262 160 300 128 316 C92 332 46 330 24 304 C10 284 10 240 18 214 Z" },
+      { "cls": "c1", "d": "M22 238 C30 214 70 210 92 222 C112 234 106 268 82 280 C58 292 30 284 22 264 Z" },
+      { "cls": "c1", "d": "M110 178 C118 160 172 156 190 170 C204 182 180 196 158 198 C132 201 104 194 110 178 Z" },
+      { "cls": "stream", "d": "M206 222 C214 262 226 296 230 336 C234 376 252 420 262 460" },
+      { "cls": "lane", "d": "M104 412 C110 380 118 340 120 300 C122 262 136 214 148 178" },
+      { "cls": "cliff", "d": "M302 460 C300 430 300 410 300 392 C300 330 294 240 292 150 C291 120 298 96 306 74" },
+      { "cls": "arrow", "d": "M184 258 L164 240 M164 240 L166 251 M164 240 L175 242" },
+      { "cls": "arrow", "d": "M22 52 L22 22 M16 31 L22 20 L28 31" },
+      { "cls": "bld dimbld", "d": "M306 62 h6 v12 h-6 Z M304 62 h10" }
+    ],
+    "labels": [
+      { "x": 188, "y": 272, "text": "uphill", "cls": "small" },
+      { "x": 26, "y": 150, "text": "Barrow Hill", "cls": "area" },
+      { "x": 330, "y": 250, "text": "sea", "cls": "sea-label", "anchor": "middle", "rotate": 90 },
+      { "x": 22, "y": 68, "text": "N", "cls": "small", "anchor": "middle" },
+      { "x": 298, "y": 56, "text": "Lighthouse", "cls": "dim", "anchor": "end" }
+    ]
+  },
+
+  "questions": [
+    { "id": "q1", "text": "Where did Tom and Ned bury their tin?", "right": "hill/barn" },
+    { "id": "q2", "text": "Which of Ned’s things says where the tin is?", "right": "item/diary", "after": ["item:note"] }
+  ],
+
+  "hints": [
+    { "id": "key", "title": "How do I get into Ned’s cottage?", "done": ["item:note"], "needs": ["path/satchel"],
+      "levels": ["You have what you need for this: look in your case file.", "Ned said he would leave a note. Look at what you brought with you.", "Ned’s note is in your satchel, hung on the post on the cliff path. Take it: the key is under the boot scraper."] },
+    { "id": "where", "title": "Where on Barrow Hill am I?", "open": ["been:hill"], "done": ["flag:located"], "needs": ["hill/chapel", "hill/barn", "hill/farm", "hill/shelter"],
+      "levels": ["You have seen all the buildings you need. Open the map: it has the plan of the hill, with spot heights.", "Which buildings stand higher than you, and which lower? Only one standing point on the plan fits.", "You are at the stile: below the shelter and the chapel, above the barn and the farm. Tap the stile on the map, then face the spire."] },
+    { "id": "chest", "title": "How do I open Ned’s sea chest?", "open": ["seen:kitchen/chest"], "done": ["flag:chest-open"], "needs": ["kitchen/chest"],
+      "levels": ["Tom’s practice board, in your case file, teaches the lock. Work through its panels first.", "Whatever the board taught you holds on the chest too: where to start, which way to go, and how often each stud is pressed.", "On the chest: start at the ringed stud and follow the edge all the way round, the way the arrows point. Never the groove across the middle."] },
+    { "id": "q1", "title": "Where did Tom and Ned bury their tin?", "question": "q1", "needs": ["item/diary", "hill/chapel", "hill/barn", "hill/farm", "hill/shelter"],
+      "levels": ["You have found everything this needs. Read Ned’s diary again, then look round the hill once you know where you stand.", "Which building on the hill does the diary leave out? And which of the ones it names had no door back then?", "Hollins barn, the long barn. The shelter came later, and the barn had no doors when you were small."] },
+    { "id": "q2", "title": "Which of Ned’s things says where the tin is?", "question": "q2", "open": ["item:note"], "needs": ["item/diary"],
+      "levels": ["You have found it. Look at the documents in your case file.", "Ned’s note says it is written in one of his things. Which of them was locked away?", "Ned’s diary, from the sea chest."] }
+  ],
+
+  "words": {
+    "more": "There’s more to find here",
+    "done": "You’ve seen everything you need here",
+    "where": "There is something you haven’t looked at {where}.",
+    "whereMore": "There is more to do {where}.",
+    "wrongSet": "Something here doesn’t fit yet.",
+    "rightSet": "That fits.",
+    "newQuestion": "A new question is open.",
+    "panelHint": "Stuck on a panel? Tap Hint."
+  },
+
+  "end": {
+    "line": "By the time the morning boat is in, the tin will be on Ned’s kitchen table, and Tom and Ned can read what they wrote to each other at nineteen.",
+    "sound": "The chapel bell",
+    "established": "What you established",
+    "open": "Still open: nothing. This is a good place to stop for the night.",
+    "place": "kitchen"
+  },
+
+  "eggs": [
+    { "id": "label", "kind": "changed while you looked away",
+      "found": "The sloe bottle’s label said 1951. Looked at again, it says 1915.",
+      "where": "Ned’s kitchen: the year on the sloe bottle changed from 1951 to 1915 once you had looked at it and then at something else." },
+    { "id": "ticket", "kind": "a pair of halves", "parts": 2,
+      "notes": ["Half a torn ticket from the nets: ADMIT TWO · GULL R", "Half a torn ticket from the grass: OCK HALL · HARVEST DANCE, 1938"],
+      "found": "Two halves of one ticket: ADMIT TWO · GULL ROCK HALL · HARVEST DANCE, 1938.",
+      "where": "Half a ticket in the nets on the cliff path’s landing, and the other half in the grass at your feet on the hill." },
+    { "id": "chalk", "kind": "a hidden detail",
+      "found": "Chalked inside the coastguard hut’s door: a little boat, T and N.",
+      "where": "Cliff path: open the coastguard hut, then tap its doorway in the close-up." },
+    { "id": "doorway", "kind": "a hidden observation",
+      "found": "Someone standing in the station’s doorway. Only a coat on a hook.",
+      "where": "Tom’s photograph: open the notice, then tap the dark doorway beside it in the close-up." }
+  ],
+
+  "companion": {
+    "name": "My notebook",
+    "intro": "What I have so far, read back to me.",
+    "lines": [
+      { "if": ["flag:ended"], "text": "It all fits now: the diary, the barn, and what I remembered of it." },
+      { "if": ["item:diary", "flag:located"], "text": "The diary fits what I remember of the hill, all but one building it never names. One door is still the question." },
+      { "if": ["item:diary", "been:hill", "not:flag:located"], "text": "The diary names buildings on the hill. I have seen them, but I can’t yet say which is which from where I stood." },
+      { "if": ["item:diary", "not:been:hill"], "text": "The diary says the tin is under a building with no door. That is a question for Barrow Hill." },
+      { "if": ["flag:located", "not:item:diary"], "text": "I know the hill again, and each building has a memory. Nothing yet says which of them the brothers chose." },
+      { "if": ["seen:kitchen/chest", "not:flag:chest-open"], "text": "Tom’s lock is on the chest, and Tom’s board is in my case. One should explain the other." },
+      { "if": ["item:note", "not:been:kitchen"], "text": "Ned’s note explains the key and the chest. That leaves the cottage." },
+      { "if": ["been:hill", "not:flag:located"], "text": "From up here some buildings stand higher than me and some lower. The map has heights." },
+      { "if": [], "text": "Two brothers, one tin, and as yet nothing to say where." }
+    ],
+    "none": "Nothing new to say just now.",
+    "nextLine": "Still open: {next}"
+  },
+
+  "verdict": {
+    "question": "q1",
+    "name": "Name the place you will send them to dig.",
+    "ask": "Which of your finds show it? Choose as many as you like.",
+    "support": [
+      { "find": "item/diary", "shows": "Ned’s diary says the tin is under the one building with no door, and names only the chapel, the barn and the farm.", "missing": "Nothing in your case says the tin is under a building at all." },
+      { "find": "hill/barn", "shows": "The long barn had no doors at all when you were small.", "missing": "Nothing in your case says the barn ever stood without doors." },
+      { "find": "hill/shelter", "shows": "The open shelter, with no walls at all, went up long after the tin was buried.", "missing": "Nothing in your case rules out the open shelter." },
+      { "find": "hill/chapel", "shows": "The chapel had a door: it stood open every Sunday.", "missing": "Nothing in your case rules out the chapel." },
+      { "find": "hill/farm", "shows": "Hollins farm had a door: it was kept shut against the wind.", "missing": "Nothing in your case rules out Hollins farm." }
+    ],
+    "tiers": [
+      { "min": 0, "title": "A hunch", "text": "You know where to dig, but the case rests on your word. Tom and Ned will dig where you say, and hope." },
+      { "min": 2, "title": "A fair case", "text": "Enough to send a spade to the right place, with a gap or two that Tom will ask about over breakfast." },
+      { "min": 4, "title": "A case that holds", "text": "Every step is there: what the diary says, what the hill shows, and what you remember. Nobody will argue with it." }
+    ],
+    "otherAnswer": "Your case points to somewhere other than where you sent them to dig, so it can show little about the tin.",
+    "noHelp": "These say nothing about where the tin is: {finds}.",
+    "button": "Make your case",
+    "close": "Close the case"
+  }
+}
