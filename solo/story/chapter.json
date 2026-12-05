@@ -298,9 +298,10 @@
       "where": "Tom’s photograph: open the notice, then tap the dark doorway beside it in the close-up." }
   ],
 
+  "aims": [{"text": "Find where Tom and Ned buried their tin on Barrow Hill, before they are back."}, {"text": "The tin is found: look back at what your case shows.", "if": ["flag:ended"]}],
   "companion": {
-    "name": "My notebook",
-    "intro": "What I have so far, read back to me.",
+    "name": "Wren",
+    "intro": "Wren reads back what you have so far.",
     "lines": [
       { "if": ["flag:ended"], "text": "It all fits now: the diary, the barn, and what I remembered of it." },
       { "if": ["item:diary", "flag:located"], "text": "The diary fits what I remember of the hill, all but one building it never names. One door is still the question." },

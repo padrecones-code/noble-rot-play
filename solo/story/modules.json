@@ -620,9 +620,10 @@
    "where": "The clubhouse window."
   }
  ],
+ "aims": [{"text": "Find out what became of the regatta cup before the morning."}, {"text": "The cup is found: look back at what your case shows.", "if": ["flag:ended"]}],
  "companion": {
-  "name": "Your notebook",
-  "intro": "Notes to yourself as you go.",
+  "name": "Wren",
+  "intro": "Wren thinks it through with you as you go.",
   "lines": [
    {
     "if": [

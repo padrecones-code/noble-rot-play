@@ -640,9 +640,10 @@
    "where": "The cardigan in Ines’s kitchen."
   }
  ],
+ "aims": [{"text": "Find the station’s logbook for Oda."}, {"text": "The logbook is found: look back at what your case shows.", "if": ["flag:ended"]}],
  "companion": {
-  "name": "Your notebook",
-  "intro": "Notes to yourself as you go.",
+  "name": "Wren",
+  "intro": "Wren thinks it through with you as you go.",
   "lines": [
    {
     "if": [
