@@ -43,7 +43,6 @@
      },
      "need": true,
      "module": [
-      "sked1",
       "sked2"
      ],
      "plate": {
@@ -68,7 +67,7 @@
       },
       {
        "if": [
-        "done:sked1"
+        "flag:rf"
        ],
        "text": "Far up the dial, away from Stanley: a faint, steady carrier. No call sign."
       }
@@ -84,9 +83,9 @@
       },
       {
        "name": "A faint carrier",
-       "kind": "tone",
+       "kind": "thin",
        "if": [
-        "done:sked1"
+        "flag:rf"
        ]
       }
      ],
@@ -112,27 +111,25 @@
         "flag:sent"
        ],
        "text": "Ready. The report waits on the pad."
+      },
+      {
+       "if": [
+        "flag:rf"
+       ],
+       "text": "Stanley’s QSL, pencilled on the pad."
+      }
+     ],
+     "use": [
+      {
+       "find": "item/report",
+       "flag": "rf",
+       "said": "Not his report. Two words: “Report follows.”",
+       "cue": "key"
       }
      ],
      "ring": [
       56,
       53
-     ]
-    },
-    {
-     "id": "phones",
-     "name": "The headphones",
-     "text": "Still warm from the last schedule.",
-     "at": {
-      "kind": "rect",
-      "x": 40.5,
-      "y": 40,
-      "w": 11,
-      "h": 11
-     },
-     "ring": [
-      46,
-      45.5
      ]
     },
     {
@@ -192,12 +189,12 @@
        {
         "id": "form",
         "at": {
-         "x": 15.6,
+         "x": 19.4,
          "y": 23.4,
-         "w": 64.4,
+         "w": 61.1,
          "h": 62.5
         },
-        "svg": "<svg viewBox=\"0 0 300 310\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"10\" y=\"22\" font-size=\"12.5\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">REPORT. Pelham Bay, 23 June 1958.</text><text x=\"10\" y=\"39.8\" font-size=\"12.5\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">O. Pryor, observer, died night</text><text x=\"10\" y=\"57.5\" font-size=\"12.5\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">21/22 June. Went out to the</text><text x=\"10\" y=\"75.3\" font-size=\"12.5\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">magnetic hut into a rising</text><text x=\"10\" y=\"93\" font-size=\"12.5\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">blizzard, against my express</text><text x=\"10\" y=\"110.8\" font-size=\"12.5\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">order, having taken drink. Left</text><text x=\"10\" y=\"128.5\" font-size=\"12.5\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">the flags. A tragic accident. G.</text><text x=\"10\" y=\"146.3\" font-size=\"12.5\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">Lusk, Leader.</text></svg>"
+        "svg": "<svg viewBox=\"0 0 300 327\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"10\" y=\"17.5\" font-size=\"15\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">REPORT. Pelham Bay, 23 June</text><text x=\"10\" y=\"38.8\" font-size=\"15\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">1958. O. Pryor, observer,</text><text x=\"10\" y=\"60.1\" font-size=\"15\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">died night 21/22 June. Went</text><text x=\"10\" y=\"81.4\" font-size=\"15\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">out to the magnetic hut into</text><text x=\"10\" y=\"102.7\" font-size=\"15\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">a rising blizzard, against</text><text x=\"10\" y=\"124\" font-size=\"15\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">my express order, having</text><text x=\"10\" y=\"145.3\" font-size=\"15\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">taken drink. Left the flags.</text><text x=\"10\" y=\"166.6\" font-size=\"15\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">A tragic accident. G. Lusk,</text><text x=\"10\" y=\"187.9\" font-size=\"15\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">Leader.</text></svg>"
        }
       ]
      },
@@ -360,7 +357,7 @@
     {
      "id": "window",
      "name": "The frosted window",
-     "text": "Frost thick on the inside. A clear circle in it, the size of a face.",
+     "text": "Frost thick on the inside.",
      "at": {
       "kind": "rect",
       "x": 8,
@@ -373,28 +370,12 @@
        "if": [
         "ch:c2"
        ],
-       "text": "A clear circle in the frost, as if someone had stood here looking out. Nobody has."
+       "text": "Frost thick on the inside. A clear circle in it, the size of a face."
       }
      ],
      "ring": [
       18.5,
       30.5
-     ]
-    },
-    {
-     "id": "aerial",
-     "name": "The aerial lead-in",
-     "text": "The aerial feed, through the wall.",
-     "at": {
-      "kind": "rect",
-      "x": 28,
-      "y": 10,
-      "w": 11,
-      "h": 12
-     },
-     "ring": [
-      33.5,
-      16
      ]
     },
     {
@@ -412,54 +393,6 @@
      "ring": [
       53,
       33
-     ]
-    },
-    {
-     "id": "clock",
-     "name": "The wall clock",
-     "text": "The wall clock says eight.",
-     "at": {
-      "kind": "rect",
-      "x": 64,
-      "y": 14,
-      "w": 16,
-      "h": 16
-     },
-     "ring": [
-      72,
-      22
-     ]
-    },
-    {
-     "id": "stool",
-     "name": "The spare stool",
-     "text": "For visitors. There aren’t many.",
-     "at": {
-      "kind": "rect",
-      "x": 4,
-      "y": 68,
-      "w": 24,
-      "h": 22
-     },
-     "ring": [
-      16,
-      79
-     ]
-    },
-    {
-     "id": "valves",
-     "name": "The box of spare valves",
-     "text": "Spares. Counted, and counted again.",
-     "at": {
-      "kind": "rect",
-      "x": 87,
-      "y": 47,
-      "w": 13,
-      "h": 9
-     },
-     "ring": [
-      91,
-      51.5
      ]
     },
     {
@@ -513,8 +446,8 @@
     "hd": 90,
     "label": "Mess",
     "labelAt": [
-     -8,
-     -10,
+     -32,
+     5,
      "end"
     ]
    },
@@ -533,22 +466,6 @@
      "ring": [
       70,
       74
-     ]
-    },
-    {
-     "id": "hooks",
-     "name": "The galley hooks",
-     "text": "The mess mugs on their hooks.",
-     "at": {
-      "kind": "rect",
-      "x": 0,
-      "y": 37,
-      "w": 16,
-      "h": 8
-     },
-     "ring": [
-      9,
-      41
      ]
     },
     {
@@ -619,22 +536,6 @@
      ]
     },
     {
-     "id": "clock",
-     "name": "The mess clock",
-     "text": "Plain numerals. Eight o’clock.",
-     "at": {
-      "kind": "rect",
-      "x": 23,
-      "y": 27,
-      "w": 11,
-      "h": 12
-     },
-     "ring": [
-      28.5,
-      33
-     ]
-    },
-    {
      "id": "notices1",
      "name": "The noticeboard",
      "text": "Notices, and Saturday’s dinner photographs, one pinned over the other.",
@@ -666,25 +567,6 @@
      ]
     },
     {
-     "id": "menu1",
-     "name": "A menu card",
-     "text": "The midwinter menu card.",
-     "at": {
-      "kind": "rect",
-      "x": 45,
-      "y": 55,
-      "w": 11,
-      "h": 12
-     },
-     "show": [
-      "not:ch:c2"
-     ],
-     "ring": [
-      50.5,
-      61
-     ]
-    },
-    {
      "id": "gramo",
      "name": "The gramophone",
      "text": "A dance band record on the turntable.",
@@ -701,38 +583,6 @@
      "ring": [
       89.5,
       42
-     ]
-    },
-    {
-     "id": "crowns",
-     "name": "Paper crowns",
-     "text": "From Saturday’s dinner.",
-     "at": {
-      "kind": "rect",
-      "x": 28,
-      "y": 66,
-      "w": 14,
-      "h": 9
-     },
-     "ring": [
-      35,
-      70.5
-     ]
-    },
-    {
-     "id": "stove",
-     "name": "The galley stove",
-     "text": "The galley stove, roaring.",
-     "at": {
-      "kind": "rect",
-      "x": 89,
-      "y": 53,
-      "w": 11,
-      "h": 22
-     },
-     "ring": [
-      91,
-      64
      ]
     },
     {
@@ -1021,7 +871,11 @@
       "not:ch:c8"
      ]
     }
-   ]
+   ],
+   "needs": [
+    "seen:junction/tally"
+   ],
+   "closed": "Later. See the slate in the tunnel first."
   },
   {
    "id": "metoffice",
@@ -1037,8 +891,8 @@
     "hd": 0,
     "label": "Met office",
     "labelAt": [
-     0,
-     30,
+     -20,
+     -12,
      "middle"
     ]
    },
@@ -1186,38 +1040,6 @@
      ]
     },
     {
-     "id": "chart",
-     "name": "The cloud chart",
-     "text": "Every kind of sky, in rows.",
-     "at": {
-      "kind": "rect",
-      "x": 84,
-      "y": 12,
-      "w": 14,
-      "h": 18
-     },
-     "ring": [
-      91,
-      21
-     ]
-    },
-    {
-     "id": "thermo",
-     "name": "The thermometer box",
-     "text": "For the indoor readings.",
-     "at": {
-      "kind": "rect",
-      "x": 85,
-      "y": 52,
-      "w": 15,
-      "h": 11
-     },
-     "ring": [
-      91,
-      57.5
-     ]
-    },
-    {
      "id": "pencils",
      "name": "Neil’s pencils",
      "text": "All sharpened to the same length.",
@@ -1231,22 +1053,6 @@
      "ring": [
       49.5,
       48
-     ]
-    },
-    {
-     "id": "stool",
-     "name": "Neil’s stool",
-     "text": "Neil’s stool, pushed square to the bench.",
-     "at": {
-      "kind": "rect",
-      "x": 34,
-      "y": 66,
-      "w": 28,
-      "h": 28
-     },
-     "ring": [
-      48,
-      80
      ]
     }
    ],
@@ -1270,16 +1076,16 @@
     "hd": 180,
     "label": "Junction",
     "labelAt": [
-     12,
-     -6,
-     "start"
+     -14,
+     5,
+     "end"
     ]
    },
    "objects": [
     {
      "id": "tally",
      "name": "The tally board and slate",
-     "text": "Every tag hangs under IN, Owen’s among them. The slate’s last line: “O.P. 21.35 MAG”.",
+     "text": "Every tag hangs under IN. The slate’s last line: “O.P. 21.35 MAG”.",
      "at": {
       "kind": "rect",
       "x": 28,
@@ -1303,22 +1109,22 @@
        {
         "id": "tags",
         "at": {
-         "x": 12.5,
+         "x": 10.3,
          "y": 25.9,
-         "w": 21.6,
-         "h": 62.1
+         "w": 25.5,
+         "h": 45.9
         },
-        "svg": "<svg viewBox=\"0 0 300 853\" preserveAspectRatio=\"xMidYMid meet\"><circle cx=\"72\" cy=\"25.0782\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"51.18\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"72\" y=\"146.88660000000002\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">G.L.</text><circle cx=\"228\" cy=\"25.0782\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"51.18\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"228\" y=\"146.88660000000002\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">B.G.</text><circle cx=\"72\" cy=\"234.06319999999997\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"260.16499999999996\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"72\" y=\"355.8716\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">N.F.</text><circle cx=\"228\" cy=\"234.06319999999997\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"260.16499999999996\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"228\" y=\"355.8716\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">D.H.</text><circle cx=\"72\" cy=\"443.04819999999995\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"469.15\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"72\" y=\"564.8566\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">I.M.</text><circle cx=\"228\" cy=\"443.04819999999995\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"469.15\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"228\" y=\"564.8566\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">P.C.</text><circle cx=\"72\" cy=\"652.0332\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"678.135\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"72\" y=\"773.8416\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">O.P.</text><circle cx=\"228\" cy=\"652.0332\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"678.135\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"228\" y=\"773.8416\" font-size=\"30.48387096774194\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">SPARKS</text></svg>"
+        "svg": "<svg viewBox=\"0 0 300 534\" preserveAspectRatio=\"xMidYMid meet\"><g transform=\"translate(116.5 37.3)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">G.L.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 37.3)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">B.G.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 168.7)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">N.F.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 168.7)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">D.H.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 293.1)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">I.M.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 293.1)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">P.C.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 417.6)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">O.P.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 417.6)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"19.3\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">SPARKS</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g></svg>"
        },
        {
         "id": "slate",
         "at": {
-         "x": 69.3,
-         "y": 22.4,
-         "w": 23.9,
-         "h": 51.7
+         "x": 70,
+         "y": 31.2,
+         "w": 23.1,
+         "h": 45
         },
-        "svg": "<svg viewBox=\"0 0 300 643\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"8\" y=\"60\" font-size=\"30\" fill=\"#e8e6dc\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">21.VI</text><text x=\"8\" y=\"103.5\" font-size=\"30\" fill=\"#e8e6dc\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">N.F. B.G.</text><text x=\"8\" y=\"147\" font-size=\"30\" fill=\"#e8e6dc\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">18.05 MET</text><text x=\"8\" y=\"190.5\" font-size=\"30\" fill=\"#e8e6dc\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">O.P. 21.35 MAG</text></svg>"
+        "svg": "<svg viewBox=\"0 0 300 578\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"26.0\" y=\"77.1\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"96.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">21.VI</text><text x=\"26.0\" y=\"126.8\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"173.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">N.F. B.G.</text><text x=\"26.0\" y=\"176.5\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"173.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">18.05 MET</text><text x=\"26.0\" y=\"226.3\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"213.0\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">O.P. 21.35 MAG</text></svg>"
        }
       ]
      },
@@ -1342,32 +1148,32 @@
          {
           "id": "tags",
           "at": {
-           "x": 12.5,
+           "x": 10.3,
            "y": 25.9,
-           "w": 21.6,
-           "h": 62.1
+           "w": 25.5,
+           "h": 45.9
           },
-          "svg": "<svg viewBox=\"0 0 300 853\" preserveAspectRatio=\"xMidYMid meet\"><circle cx=\"72\" cy=\"25.0782\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"51.18\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"72\" y=\"146.88660000000002\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">G.L.</text><circle cx=\"228\" cy=\"25.0782\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"51.18\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"228\" y=\"146.88660000000002\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">B.G.</text><circle cx=\"72\" cy=\"234.06319999999997\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"260.16499999999996\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"72\" y=\"355.8716\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">N.F.</text><circle cx=\"228\" cy=\"234.06319999999997\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"260.16499999999996\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"228\" y=\"355.8716\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">D.H.</text><circle cx=\"72\" cy=\"443.04819999999995\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"469.15\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"72\" y=\"564.8566\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">I.M.</text><circle cx=\"228\" cy=\"443.04819999999995\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"469.15\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"228\" y=\"564.8566\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">P.C.</text><circle cx=\"72\" cy=\"652.0332\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"678.135\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"72\" y=\"773.8416\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">O.P.</text></svg>"
+          "svg": "<svg viewBox=\"0 0 300 534\" preserveAspectRatio=\"xMidYMid meet\"><g transform=\"translate(116.5 37.3)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">G.L.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 37.3)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">B.G.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 168.7)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">N.F.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 168.7)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">D.H.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 293.1)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">I.M.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 293.1)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">P.C.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 417.6)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">O.P.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g></svg>"
          },
          {
           "id": "out",
           "at": {
-           "x": 40.9,
-           "y": 28.4,
-           "w": 9.7,
-           "h": 9.5
+           "x": 42.5,
+           "y": 25.9,
+           "w": 19.8,
+           "h": 13.2
           },
-          "svg": "<svg viewBox=\"0 0 300 291\" preserveAspectRatio=\"xMidYMid meet\"><circle cx=\"150\" cy=\"23.28\" r=\"9\" fill=\"#b8913e\"/><rect x=\"12\" y=\"46.56\" width=\"276\" height=\"232.8\" rx=\"29.1\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"2\"/><text x=\"150\" y=\"203.7\" font-size=\"122.22\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">SPARKS</text></svg>"
+          "svg": "<svg viewBox=\"0 0 300 198\" preserveAspectRatio=\"xMidYMid meet\"><g transform=\"translate(150.1 48.0)\"><g transform=\"rotate(4)\"><polygon points=\"9.6,-20.4 119.6,-20.4 119.6,99.5 9.6,99.5 -16.8,73.1 -16.8,6.0\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"5.4,-26.4 115.4,-26.4 115.4,93.5 5.4,93.5 -21.0,67.1 -21.0,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"1.2,-32.4 111.2,-32.4 111.2,87.5 1.2,87.5 -25.2,61.1 -25.2,-6.0\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.60\" stroke-linejoin=\"round\"/><circle r=\"15.3\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.44\"/><circle r=\"9.0\" fill=\"#2a1c10\"/><text x=\"61.0\" y=\"46.7\" font-size=\"24.8\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">SPARKS</text></g><path d=\"M0 5.4 V-19.8\" stroke=\"#b08a3e\" stroke-width=\"7.19\" stroke-linecap=\"round\"/></g></svg>"
          },
          {
           "id": "slate",
           "at": {
-           "x": 69.3,
-           "y": 22.4,
-           "w": 23.9,
-           "h": 51.7
+           "x": 70,
+           "y": 31.2,
+           "w": 23.1,
+           "h": 45
           },
-          "svg": "<svg viewBox=\"0 0 300 643\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"8\" y=\"60\" font-size=\"30\" fill=\"#e8e6dc\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">21.VI</text><text x=\"8\" y=\"103.5\" font-size=\"30\" fill=\"#e8e6dc\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">N.F. B.G.</text><text x=\"8\" y=\"147\" font-size=\"30\" fill=\"#e8e6dc\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">18.05 MET</text><text x=\"8\" y=\"190.5\" font-size=\"30\" fill=\"#e8e6dc\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">O.P. 21.35 MAG</text><text x=\"8\" y=\"234\" font-size=\"30\" fill=\"#e8e6dc\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">S. 21.30 MAG</text></svg>"
+          "svg": "<svg viewBox=\"0 0 300 578\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"26.0\" y=\"77.1\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"96.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">21.VI</text><text x=\"26.0\" y=\"126.8\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"173.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">N.F. B.G.</text><text x=\"26.0\" y=\"176.5\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"173.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">18.05 MET</text><text x=\"26.0\" y=\"226.3\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"213.0\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">O.P. 21.35 MAG</text><text x=\"26.0\" y=\"276.0\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"213.0\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">S. 21.30 MAG</text></svg>"
          }
         ]
        }
@@ -1390,22 +1196,22 @@
          {
           "id": "tags",
           "at": {
-           "x": 12.5,
+           "x": 10.3,
            "y": 25.9,
-           "w": 21.6,
-           "h": 62.1
+           "w": 25.5,
+           "h": 45.9
           },
-          "svg": "<svg viewBox=\"0 0 300 853\" preserveAspectRatio=\"xMidYMid meet\"><circle cx=\"72\" cy=\"25.0782\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"51.18\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"72\" y=\"146.88660000000002\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">G.L.</text><circle cx=\"228\" cy=\"25.0782\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"51.18\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"228\" y=\"146.88660000000002\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">B.G.</text><circle cx=\"72\" cy=\"234.06319999999997\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"260.16499999999996\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"72\" y=\"355.8716\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">N.F.</text><circle cx=\"228\" cy=\"234.06319999999997\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"260.16499999999996\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"228\" y=\"355.8716\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">D.H.</text><circle cx=\"72\" cy=\"443.04819999999995\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"469.15\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"72\" y=\"564.8566\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">I.M.</text><circle cx=\"228\" cy=\"443.04819999999995\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"469.15\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"228\" y=\"564.8566\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">P.C.</text><circle cx=\"72\" cy=\"652.0332\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"678.135\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"72\" y=\"773.8416\" font-size=\"45.725806451612904\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">O.P.</text><circle cx=\"228\" cy=\"652.0332\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"678.135\" width=\"126\" height=\"145.01000000000002\" rx=\"21.751500000000004\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"1.2\"/><text x=\"228\" y=\"773.8416\" font-size=\"30.48387096774194\" text-anchor=\"middle\" fill=\"#2a2016\" style=\"font-family:Georgia,serif\" font-weight=\"600\">SPARKS</text></svg>"
+          "svg": "<svg viewBox=\"0 0 300 534\" preserveAspectRatio=\"xMidYMid meet\"><g transform=\"translate(116.5 37.3)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">G.L.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 37.3)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">B.G.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 168.7)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">N.F.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 168.7)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">D.H.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 293.1)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">I.M.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 293.1)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">P.C.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 417.6)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">O.P.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 417.6)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"19.3\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">SPARKS</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g></svg>"
          },
          {
           "id": "slate",
           "at": {
-           "x": 69.3,
-           "y": 22.4,
-           "w": 23.9,
-           "h": 51.7
+           "x": 70,
+           "y": 31.2,
+           "w": 23.1,
+           "h": 45
           },
-          "svg": "<svg viewBox=\"0 0 300 643\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"8\" y=\"60\" font-size=\"30\" fill=\"#e8e6dc\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">21.VI</text><text x=\"8\" y=\"103.5\" font-size=\"30\" fill=\"#e8e6dc\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">N.F. B.G.</text><text x=\"8\" y=\"147\" font-size=\"30\" fill=\"#e8e6dc\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">18.05 MET</text><text x=\"8\" y=\"190.5\" font-size=\"30\" fill=\"#e8e6dc\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">O.P. 21.35 MAG</text><text x=\"8\" y=\"234\" font-size=\"30\" fill=\"#e8e6dc\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">S. 21.30 MAG</text></svg>"
+          "svg": "<svg viewBox=\"0 0 300 578\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"26.0\" y=\"77.1\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"96.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">21.VI</text><text x=\"26.0\" y=\"126.8\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"173.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">N.F. B.G.</text><text x=\"26.0\" y=\"176.5\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"173.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">18.05 MET</text><text x=\"26.0\" y=\"226.3\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"213.0\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">O.P. 21.35 MAG</text><text x=\"26.0\" y=\"276.0\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"213.0\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">S. 21.30 MAG</text></svg>"
          }
         ]
        }
@@ -1416,7 +1222,7 @@
        "if": [
         "ch:c4"
        ],
-       "text": "Every tag under IN, Owen’s too. On the slate, “O.P. 21.35 MAG”, and your own line."
+       "text": "Every tag under IN. On the slate, “O.P. 21.35 MAG”, and your own line."
       }
      ],
      "ring": [
@@ -1479,22 +1285,6 @@
      "ring": [
       83.5,
       42.5
-     ]
-    },
-    {
-     "id": "axes",
-     "name": "The ice axes",
-     "text": "Ice axes in their rack.",
-     "at": {
-      "kind": "rect",
-      "x": 76,
-      "y": 49,
-      "w": 15,
-      "h": 12
-     },
-     "ring": [
-      83.5,
-      55
      ]
     },
     {
@@ -1586,22 +1376,6 @@
      ]
     },
     {
-     "id": "rope",
-     "name": "The coiled rope",
-     "text": "The rope Lusk and Bert used at the mouth.",
-     "at": {
-      "kind": "rect",
-      "x": 50.5,
-      "y": 39,
-      "w": 11,
-      "h": 12
-     },
-     "ring": [
-      56,
-      45
-     ]
-    },
-    {
      "id": "snowman2",
      "name": "A carved snowman",
      "text": "Someone has carved a snowman into the wall. It wears a paper crown.",
@@ -1630,31 +1404,31 @@
     {
      "id": "tags",
      "at": {
-      "x": 30,
-      "y": 41.5,
-      "w": 7,
-      "h": 12
+      "x": 28.85,
+      "y": 42.07,
+      "w": 7.58,
+      "h": 8.7
      },
-     "svg": "<svg viewBox=\"0 0 300 771\" preserveAspectRatio=\"xMidYMid meet\"><circle cx=\"72\" cy=\"22.667399999999994\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"46.26\" width=\"126\" height=\"131.07000000000002\" rx=\"19.660500000000003\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"0.6\"/><circle cx=\"228\" cy=\"22.667399999999994\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"46.26\" width=\"126\" height=\"131.07000000000002\" rx=\"19.660500000000003\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"0.6\"/><circle cx=\"72\" cy=\"211.5624\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"235.155\" width=\"126\" height=\"131.07000000000002\" rx=\"19.660500000000003\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"0.6\"/><circle cx=\"228\" cy=\"211.5624\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"235.155\" width=\"126\" height=\"131.07000000000002\" rx=\"19.660500000000003\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"0.6\"/><circle cx=\"72\" cy=\"400.4574\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"424.05\" width=\"126\" height=\"131.07000000000002\" rx=\"19.660500000000003\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"0.6\"/><circle cx=\"228\" cy=\"400.4574\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"424.05\" width=\"126\" height=\"131.07000000000002\" rx=\"19.660500000000003\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"0.6\"/><circle cx=\"72\" cy=\"589.3524\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"612.9449999999999\" width=\"126\" height=\"131.07000000000002\" rx=\"19.660500000000003\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"0.6\"/><circle cx=\"228\" cy=\"589.3524\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"612.9449999999999\" width=\"126\" height=\"131.07000000000002\" rx=\"19.660500000000003\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"0.6\"/></svg>",
+     "svg": "<svg viewBox=\"0 0 300 516\" preserveAspectRatio=\"xMidYMid meet\"><g transform=\"translate(116.4 37.1)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.9,-15.8 -79.9,77.3 5.6,77.3 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.4,-25.1 -86.4,68.0 -0.9,68.0 19.6,47.5 19.6,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.26\" stroke-linejoin=\"round\"/><circle r=\"7.68\" fill=\"#3a2a18\"/></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"6.28\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.6 37.1)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.3 7.4,77.3 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.7,-20.5 89.7,72.6 4.2,72.6 -16.3,52.1 -16.3,0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.4,-25.1 86.4,68.0 0.9,68.0 -19.6,47.5 -19.6,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.26\" stroke-linejoin=\"round\"/><circle r=\"7.68\" fill=\"#3a2a18\"/></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"6.28\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.4 158.1)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.9,-15.8 -79.9,77.3 5.6,77.3 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.4,-25.1 -86.4,68.0 -0.9,68.0 19.6,47.5 19.6,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.26\" stroke-linejoin=\"round\"/><circle r=\"7.68\" fill=\"#3a2a18\"/></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"6.28\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.6 158.1)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.3 7.4,77.3 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.7,-20.5 89.7,72.6 4.2,72.6 -16.3,52.1 -16.3,0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.4,-25.1 86.4,68.0 0.9,68.0 -19.6,47.5 -19.6,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.26\" stroke-linejoin=\"round\"/><circle r=\"7.68\" fill=\"#3a2a18\"/></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"6.28\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.4 279.1)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.9,-15.8 -79.9,77.3 5.6,77.3 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.4,-25.1 -86.4,68.0 -0.9,68.0 19.6,47.5 19.6,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.26\" stroke-linejoin=\"round\"/><circle r=\"7.68\" fill=\"#3a2a18\"/></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"6.28\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.6 279.1)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.3 7.4,77.3 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.7,-20.5 89.7,72.6 4.2,72.6 -16.3,52.1 -16.3,0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.4,-25.1 86.4,68.0 0.9,68.0 -19.6,47.5 -19.6,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.26\" stroke-linejoin=\"round\"/><circle r=\"7.68\" fill=\"#3a2a18\"/></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"6.28\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.4 400.1)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.9,-15.8 -79.9,77.3 5.6,77.3 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.4,-25.1 -86.4,68.0 -0.9,68.0 19.6,47.5 19.6,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.26\" stroke-linejoin=\"round\"/><circle r=\"7.68\" fill=\"#3a2a18\"/></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"6.28\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.6 400.1)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.3 7.4,77.3 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.7,-20.5 89.7,72.6 4.2,72.6 -16.3,52.1 -16.3,0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.4,-25.1 86.4,68.0 0.9,68.0 -19.6,47.5 -19.6,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.26\" stroke-linejoin=\"round\"/><circle r=\"7.68\" fill=\"#3a2a18\"/></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"6.28\" stroke-linecap=\"round\"/></g></svg>",
      "alt": [
       {
        "if": [
         "ch:c4",
         "not:flag:end:c4"
        ],
-       "svg": "<svg viewBox=\"0 0 300 771\" preserveAspectRatio=\"xMidYMid meet\"><circle cx=\"72\" cy=\"22.667399999999994\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"46.26\" width=\"126\" height=\"131.07000000000002\" rx=\"19.660500000000003\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"0.6\"/><circle cx=\"228\" cy=\"22.667399999999994\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"46.26\" width=\"126\" height=\"131.07000000000002\" rx=\"19.660500000000003\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"0.6\"/><circle cx=\"72\" cy=\"211.5624\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"235.155\" width=\"126\" height=\"131.07000000000002\" rx=\"19.660500000000003\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"0.6\"/><circle cx=\"228\" cy=\"211.5624\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"235.155\" width=\"126\" height=\"131.07000000000002\" rx=\"19.660500000000003\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"0.6\"/><circle cx=\"72\" cy=\"400.4574\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"424.05\" width=\"126\" height=\"131.07000000000002\" rx=\"19.660500000000003\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"0.6\"/><circle cx=\"228\" cy=\"400.4574\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"165\" y=\"424.05\" width=\"126\" height=\"131.07000000000002\" rx=\"19.660500000000003\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"0.6\"/><circle cx=\"72\" cy=\"589.3524\" r=\"6.300000000000001\" fill=\"#b8913e\"/><rect x=\"9\" y=\"612.9449999999999\" width=\"126\" height=\"131.07000000000002\" rx=\"19.660500000000003\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"0.6\"/></svg>"
+       "svg": "<svg viewBox=\"0 0 300 516\" preserveAspectRatio=\"xMidYMid meet\"><g transform=\"translate(116.4 37.1)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.9,-15.8 -79.9,77.3 5.6,77.3 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.4,-25.1 -86.4,68.0 -0.9,68.0 19.6,47.5 19.6,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.26\" stroke-linejoin=\"round\"/><circle r=\"7.68\" fill=\"#3a2a18\"/></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"6.28\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.6 37.1)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.3 7.4,77.3 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.7,-20.5 89.7,72.6 4.2,72.6 -16.3,52.1 -16.3,0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.4,-25.1 86.4,68.0 0.9,68.0 -19.6,47.5 -19.6,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.26\" stroke-linejoin=\"round\"/><circle r=\"7.68\" fill=\"#3a2a18\"/></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"6.28\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.4 158.1)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.9,-15.8 -79.9,77.3 5.6,77.3 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.4,-25.1 -86.4,68.0 -0.9,68.0 19.6,47.5 19.6,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.26\" stroke-linejoin=\"round\"/><circle r=\"7.68\" fill=\"#3a2a18\"/></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"6.28\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.6 158.1)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.3 7.4,77.3 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.7,-20.5 89.7,72.6 4.2,72.6 -16.3,52.1 -16.3,0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.4,-25.1 86.4,68.0 0.9,68.0 -19.6,47.5 -19.6,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.26\" stroke-linejoin=\"round\"/><circle r=\"7.68\" fill=\"#3a2a18\"/></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"6.28\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.4 279.1)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.9,-15.8 -79.9,77.3 5.6,77.3 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.4,-25.1 -86.4,68.0 -0.9,68.0 19.6,47.5 19.6,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.26\" stroke-linejoin=\"round\"/><circle r=\"7.68\" fill=\"#3a2a18\"/></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"6.28\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.6 279.1)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.3 7.4,77.3 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.7,-20.5 89.7,72.6 4.2,72.6 -16.3,52.1 -16.3,0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.4,-25.1 86.4,68.0 0.9,68.0 -19.6,47.5 -19.6,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.26\" stroke-linejoin=\"round\"/><circle r=\"7.68\" fill=\"#3a2a18\"/></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"6.28\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.4 400.1)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.9,-15.8 -79.9,77.3 5.6,77.3 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.4,-25.1 -86.4,68.0 -0.9,68.0 19.6,47.5 19.6,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.26\" stroke-linejoin=\"round\"/><circle r=\"7.68\" fill=\"#3a2a18\"/></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"6.28\" stroke-linecap=\"round\"/></g></svg>"
       }
      ]
     },
     {
      "id": "out",
      "at": {
-      "x": 38.5,
-      "y": 41.5,
-      "w": 3.5,
-      "h": 3
+      "x": 38.45,
+      "y": 42.07,
+      "w": 5.89,
+      "h": 2.59
      },
-     "svg": "<svg viewBox=\"0 0 300 386\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"24\" y=\"77.2\" width=\"252\" height=\"270.2\" rx=\"38.6\" fill=\"#e7dcc0\" stroke=\"#5a4528\" stroke-width=\"2\"/></svg>",
+     "svg": "<svg viewBox=\"0 0 300 198\" preserveAspectRatio=\"xMidYMid meet\"><g transform=\"translate(150.1 47.8)\"><g transform=\"rotate(4)\"><polygon points=\"9.6,-20.4 119.6,-20.4 119.6,99.5 9.6,99.5 -16.8,73.1 -16.8,6.0\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"5.4,-26.4 115.4,-26.4 115.4,93.5 5.4,93.5 -21.0,67.1 -21.0,0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"1.2,-32.4 111.2,-32.4 111.2,87.5 1.2,87.5 -25.2,61.1 -25.2,-6.0\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"4.19\" stroke-linejoin=\"round\"/><circle r=\"9.89\" fill=\"#3a2a18\"/></g><path d=\"M0 5.4 V-19.8\" stroke=\"#b08a3e\" stroke-width=\"8.09\" stroke-linecap=\"round\"/></g></svg>",
      "show": [
       "ch:c4",
       "not:flag:end:c4"
@@ -1673,7 +1447,12 @@
       "changed:junction/snowman2"
      ]
     }
-   ]
+   ],
+   "needs": [
+    "seen:radio/log",
+    "asked:lusk/hello"
+   ],
+   "closed": "Not yet. Lusk wants a word, and your log."
   },
   {
    "id": "bunks",
@@ -1689,9 +1468,9 @@
     "hd": 270,
     "label": "Bunks",
     "labelAt": [
-     0,
+     -4,
      30,
-     "middle"
+     "start"
     ]
    },
    "objects": [
@@ -1724,22 +1503,22 @@
        {
         "id": "left",
         "at": {
-         "x": 8.9,
+         "x": 13.3,
          "y": 13.3,
          "w": 40,
          "h": 71.1
         },
-        "svg": "<svg viewBox=\"0 0 300 400\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"8\" y=\"21\" font-size=\"15\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">28.V. Beacon dark</text><text x=\"8\" y=\"39.8\" font-size=\"15\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">again, 20.10 to half</text><text x=\"8\" y=\"58.5\" font-size=\"15\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">past. They say it’s</text><text x=\"8\" y=\"77.3\" font-size=\"15\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">the bulb. Funny bulb.</text><text x=\"8\" y=\"96\" font-size=\"15\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">Gave my tot to B.</text><text x=\"8\" y=\"114.8\" font-size=\"15\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">again; he’s welcome.</text><text x=\"8\" y=\"133.5\" font-size=\"15\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\"></text><text x=\"8\" y=\"152.3\" font-size=\"15\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">6.VI. N. still won’t</text><text x=\"8\" y=\"171\" font-size=\"15\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">go to the screen alone</text><text x=\"8\" y=\"189.8\" font-size=\"15\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">after dark. B. goes</text><text x=\"8\" y=\"208.5\" font-size=\"15\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">with him every time.</text><text x=\"8\" y=\"227.3\" font-size=\"15\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">Kind old devil.</text></svg>"
+        "svg": "<svg viewBox=\"0 0 300 400\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"8\" y=\"24\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">28.V. Beacon dark</text><text x=\"8\" y=\"47.8\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">again, 20.10 to</text><text x=\"8\" y=\"71.5\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">half past. They</text><text x=\"8\" y=\"94.3\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">say it’s the</text><text x=\"8\" y=\"119\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">bulb. Funny bulb.</text><text x=\"8\" y=\"142.8\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">Gave my tot to B.</text><text x=\"8\" y=\"166.5\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">again; he’s</text><text x=\"8\" y=\"190.3\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">welcome.</text><text x=\"8\" y=\"214\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\"></text><text x=\"8\" y=\"237.8\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">6.VI. N. still</text><text x=\"8\" y=\"261.5\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">won’t go to the</text><text x=\"8\" y=\"285.3\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">screen alone</text><text x=\"8\" y=\"309\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">after dark. B.</text><text x=\"8\" y=\"332.8\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">goes with him</text><text x=\"8\" y=\"356.5\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">every time. Kind</text><text x=\"8\" y=\"380.3\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">old devil.</text></svg>"
        },
        {
         "id": "right",
         "at": {
-         "x": 53.3,
+         "x": 56.7,
          "y": 13.3,
          "w": 40,
          "h": 71.1
         },
-        "svg": "<svg viewBox=\"0 0 300 400\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"8\" y=\"21\" font-size=\"15\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">21.VI. Midwinter!</text><text x=\"8\" y=\"39.8\" font-size=\"15\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">Dinner tonight, then</text><text x=\"8\" y=\"58.5\" font-size=\"15\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">the round as usual.</text></svg>"
+        "svg": "<svg viewBox=\"0 0 300 400\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"8\" y=\"24\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">21.VI. Midwinter!</text><text x=\"8\" y=\"47.8\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">Dinner tonight,</text><text x=\"8\" y=\"71.5\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">then the round as</text><text x=\"8\" y=\"94.3\" font-size=\"19\" fill=\"#22304e\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">usual.</text></svg>"
        }
       ]
      },
@@ -1920,9 +1699,9 @@
     "hd": 90,
     "label": "Office",
     "labelAt": [
-     0,
+     8,
      30,
-     "middle"
+     "end"
     ]
    },
    "objects": [
@@ -1959,7 +1738,7 @@
          "w": 25,
          "h": 84.4
         },
-        "svg": "<svg viewBox=\"0 0 300 972\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"6\" y=\"40\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">21 June. Pryor</text><text x=\"6\" y=\"84\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">went out after</text><text x=\"6\" y=\"128\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">dinner into a</text><text x=\"6\" y=\"172.1\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">rising</text><text x=\"6\" y=\"216.1\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">blizzard,</text><text x=\"6\" y=\"260.1\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">against my</text><text x=\"6\" y=\"304.1\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">express order,</text><text x=\"6\" y=\"348.1\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">having taken</text><text x=\"6\" y=\"392.2\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">drink. He left</text><text x=\"6\" y=\"436.2\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">the flags. A</text><text x=\"6\" y=\"480.2\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">tragic</text><text x=\"6\" y=\"524.2\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">accident. G.</text><text x=\"6\" y=\"568.2\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">Lusk.</text><text x=\"6\" y=\"612.3\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">Countersigned,</text><text x=\"6\" y=\"656.3\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">I. Mabey.</text></svg>"
+        "svg": "<svg viewBox=\"0 0 300 972\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"14\" y=\"42\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">21 June.</text><text x=\"14\" y=\"92.4\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">Pryor went</text><text x=\"14\" y=\"142.8\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">out after</text><text x=\"14\" y=\"193.2\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">dinner into a</text><text x=\"14\" y=\"243.6\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">rising</text><text x=\"14\" y=\"294\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">blizzard,</text><text x=\"14\" y=\"344.4\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">against my</text><text x=\"14\" y=\"394.8\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">express</text><text x=\"14\" y=\"445.2\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">order, having</text><text x=\"14\" y=\"495.6\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">taken drink.</text><text x=\"14\" y=\"546\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">He left the</text><text x=\"14\" y=\"596.4\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">flags. A</text><text x=\"14\" y=\"646.8\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">tragic</text><text x=\"14\" y=\"697.2\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">accident. G.</text><text x=\"14\" y=\"747.6\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">Lusk.</text><text x=\"14\" y=\"798\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">Countersigned,</text><text x=\"14\" y=\"848.4\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">I. Mabey.</text></svg>"
        }
       ]
      },
@@ -2141,38 +1920,6 @@
       15,
       50
      ]
-    },
-    {
-     "id": "shelf",
-     "name": "The medicine shelf",
-     "text": "Plain stock bottles.",
-     "at": {
-      "kind": "rect",
-      "x": 31,
-      "y": 20,
-      "w": 22,
-      "h": 9
-     },
-     "ring": [
-      42,
-      24.5
-     ]
-    },
-    {
-     "id": "chair",
-     "name": "Lusk’s chair",
-     "text": "Lusk’s chair, pushed back from the desk.",
-     "at": {
-      "kind": "rect",
-      "x": 70,
-      "y": 68,
-      "w": 25,
-      "h": 25
-     },
-     "ring": [
-      82.5,
-      80.5
-     ]
     }
    ],
    "overlays": [],
@@ -2195,9 +1942,9 @@
     "hd": 0,
     "label": "Generator shed",
     "labelAt": [
-     12,
-     5,
-     "start"
+     98,
+     -30,
+     "end"
     ]
    },
    "objects": [
@@ -2487,7 +2234,7 @@
     "hd": 90,
     "label": "Camera hut",
     "labelAt": [
-     12,
+     15,
      12,
      "start"
     ]
@@ -2506,7 +2253,7 @@
      },
      "sound": {
       "name": "The shutter, once a minute",
-      "kind": "click"
+      "kind": "clack"
      },
      "ring": [
       54,
@@ -2516,7 +2263,7 @@
     {
      "id": "hatch",
      "name": "The hatch glass",
-     "text": "A frost handprint on the outside of the glass. Nobody has been on the roof.",
+     "text": "A frost handprint on the outside of the glass.",
      "at": {
       "kind": "rect",
       "x": 46,
@@ -2556,10 +2303,10 @@
        {
         "id": "chart",
         "at": {
-         "x": 6.7,
-         "y": 17.5,
-         "w": 88.9,
-         "h": 67.5
+         "x": 10,
+         "y": 19.2,
+         "w": 84.4,
+         "h": 64.1
         },
         "svg": "<svg viewBox=\"0 0 300 152\" preserveAspectRatio=\"xMidYMid meet\"><circle cx=\"168.00000000000003\" cy=\"83.60000000000001\" r=\"51.68000000000001\" fill=\"#1a2036\" stroke=\"#2a2030\" stroke-width=\"1.5\"/><circle cx=\"168.00000000000003\" cy=\"43.2896\" r=\"5.684800000000001\" fill=\"none\" stroke=\"#f2e6c4\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/><path d=\"M159.00000000000003 28.92 V22.92 L164.00000000000003 18.92 L169.00000000000003 22.92 V28.92 Z M174.00000000000003 28.92 V14.920000000000002 M171.00000000000003 14.920000000000002 H177.00000000000003\" fill=\"none\" stroke=\"#2a2030\" stroke-width=\"1.2\"/><text x=\"154.00000000000003\" y=\"27.92\" font-size=\"18.24\" text-anchor=\"end\" fill=\"#2a2030\" style=\"font-family:Georgia,serif\" font-weight=\"700\">MAG</text><text x=\"168.00000000000003\" y=\"60.3744\" font-size=\"9.12\" text-anchor=\"middle\" fill=\"#f2e6c4\" style=\"font-family:Georgia,serif\">the beacon</text><path d=\"M162.00000000000003 138.28000000000003 H174.00000000000003 V145.28000000000003 H162.00000000000003 Z M164.00000000000003 145.28000000000003 V150.28000000000003 M172.00000000000003 145.28000000000003 V150.28000000000003\" fill=\"none\" stroke=\"#2a2030\" stroke-width=\"1.2\"/><text x=\"182.00000000000003\" y=\"148.28000000000003\" font-size=\"18.24\" text-anchor=\"start\" fill=\"#2a2030\" style=\"font-family:Georgia,serif\" font-weight=\"700\">MET</text><path d=\"M203.21926366860038 42.01082317961122 L210.21926366860038 31.010823179611222 L214.21926366860038 36.01082317961122 L217.21926366860038 33.01082317961122 L223.21926366860038 42.01082317961122 Z\" fill=\"none\" stroke=\"#2a2030\" stroke-width=\"1.2\"/><text x=\"227.21926366860038\" y=\"40.01082317961122\" font-size=\"18.24\" text-anchor=\"start\" fill=\"#2a2030\" style=\"font-family:Georgia,serif\" font-weight=\"700\">PEAK</text><text x=\"6\" y=\"30.4\" font-size=\"13.68\" fill=\"#2a2030\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">What the</text><text x=\"6\" y=\"48.9\" font-size=\"13.68\" fill=\"#2a2030\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">mirror sees</text></svg>"
        }
@@ -2600,10 +2347,10 @@
        {
         "id": "marks",
         "at": {
-         "x": 6.7,
-         "y": 17.5,
-         "w": 88.9,
-         "h": 67.5
+         "x": 10,
+         "y": 19.2,
+         "w": 84.4,
+         "h": 64.1
         },
         "svg": "<svg viewBox=\"0 0 300 152\" preserveAspectRatio=\"xMidYMid meet\"><circle cx=\"168.00000000000003\" cy=\"83.60000000000001\" r=\"51.68000000000001\" fill=\"#1a2036\" stroke=\"#2a2030\" stroke-width=\"1.5\"/><circle cx=\"168.00000000000003\" cy=\"43.2896\" r=\"5.684800000000001\" fill=\"none\" stroke=\"#f2e6c4\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/><path d=\"M159.00000000000003 28.92 V22.92 L164.00000000000003 18.92 L169.00000000000003 22.92 V28.92 Z M174.00000000000003 28.92 V14.920000000000002 M171.00000000000003 14.920000000000002 H177.00000000000003\" fill=\"none\" stroke=\"#2a2030\" stroke-width=\"1.2\"/><text x=\"154.00000000000003\" y=\"27.92\" font-size=\"18.24\" text-anchor=\"end\" fill=\"#2a2030\" style=\"font-family:Georgia,serif\" font-weight=\"700\">MAG</text><text x=\"168.00000000000003\" y=\"60.3744\" font-size=\"9.12\" text-anchor=\"middle\" fill=\"#f2e6c4\" style=\"font-family:Georgia,serif\">the beacon</text><path d=\"M162.00000000000003 138.28000000000003 H174.00000000000003 V145.28000000000003 H162.00000000000003 Z M164.00000000000003 145.28000000000003 V150.28000000000003 M172.00000000000003 145.28000000000003 V150.28000000000003\" fill=\"none\" stroke=\"#2a2030\" stroke-width=\"1.2\"/><text x=\"182.00000000000003\" y=\"148.28000000000003\" font-size=\"18.24\" text-anchor=\"start\" fill=\"#2a2030\" style=\"font-family:Georgia,serif\" font-weight=\"700\">MET</text><path d=\"M203.21926366860038 42.01082317961122 L210.21926366860038 31.010823179611222 L214.21926366860038 36.01082317961122 L217.21926366860038 33.01082317961122 L223.21926366860038 42.01082317961122 Z\" fill=\"none\" stroke=\"#2a2030\" stroke-width=\"1.2\"/><text x=\"227.21926366860038\" y=\"40.01082317961122\" font-size=\"18.24\" text-anchor=\"start\" fill=\"#2a2030\" style=\"font-family:Georgia,serif\" font-weight=\"700\">PEAK</text><text x=\"6\" y=\"30.4\" font-size=\"13.68\" fill=\"#2a2030\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">What the</text><text x=\"6\" y=\"48.9\" font-size=\"13.68\" fill=\"#2a2030\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">mirror sees</text></svg>"
        }
@@ -2688,22 +2435,6 @@
      "ring": [
       91,
       61
-     ]
-    },
-    {
-     "id": "line",
-     "name": "The drying line",
-     "text": "Nothing on it now.",
-     "at": {
-      "kind": "rect",
-      "x": 72,
-      "y": 26,
-      "w": 26,
-      "h": 8
-     },
-     "ring": [
-      85,
-      30
      ]
     },
     {
@@ -2884,7 +2615,7 @@
    "needs": [
     "ch:c5"
    ],
-   "closed": "Neil takes the readings. Nobody else goes out to the screen."
+   "closed": "Neil takes the readings. Nobody else goes out."
   },
   {
    "id": "flagA",
@@ -3066,7 +2797,7 @@
       "ch:c3",
       "not:ch:c4"
      ],
-     "text": "Lusk won’t have anyone on the line at night till the moon’s up. Tomorrow."
+     "text": "Lusk: no one on the line till moonrise. Tomorrow."
     },
     {
      "if": [
@@ -3251,7 +2982,7 @@
       "ch:c3",
       "not:ch:c4"
      ],
-     "text": "Lusk won’t have anyone on the line at night till the moon’s up. Tomorrow."
+     "text": "Lusk: no one on the line till moonrise. Tomorrow."
     },
     {
      "if": [
@@ -3286,9 +3017,9 @@
     "hd": 270,
     "label": "Magnetic hut",
     "labelAt": [
-     -14,
-     5,
-     "end"
+     -6,
+     24,
+     "middle"
     ]
    },
    "objects": [
@@ -3972,7 +3703,7 @@
        "w": 25,
        "h": 84.4
       },
-      "svg": "<svg viewBox=\"0 0 300 972\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"6\" y=\"40\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">21 June. Pryor</text><text x=\"6\" y=\"84\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">went out after</text><text x=\"6\" y=\"128\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">dinner into a</text><text x=\"6\" y=\"172.1\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">rising</text><text x=\"6\" y=\"216.1\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">blizzard,</text><text x=\"6\" y=\"260.1\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">against my</text><text x=\"6\" y=\"304.1\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">express order,</text><text x=\"6\" y=\"348.1\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">having taken</text><text x=\"6\" y=\"392.2\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">drink. He left</text><text x=\"6\" y=\"436.2\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">the flags. A</text><text x=\"6\" y=\"480.2\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">tragic</text><text x=\"6\" y=\"524.2\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">accident. G.</text><text x=\"6\" y=\"568.2\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">Lusk.</text><text x=\"6\" y=\"612.3\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">Countersigned,</text><text x=\"6\" y=\"656.3\" font-size=\"31\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">I. Mabey.</text></svg>"
+      "svg": "<svg viewBox=\"0 0 300 972\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"14\" y=\"42\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">21 June.</text><text x=\"14\" y=\"92.4\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">Pryor went</text><text x=\"14\" y=\"142.8\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">out after</text><text x=\"14\" y=\"193.2\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">dinner into a</text><text x=\"14\" y=\"243.6\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">rising</text><text x=\"14\" y=\"294\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">blizzard,</text><text x=\"14\" y=\"344.4\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">against my</text><text x=\"14\" y=\"394.8\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">express</text><text x=\"14\" y=\"445.2\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">order, having</text><text x=\"14\" y=\"495.6\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">taken drink.</text><text x=\"14\" y=\"546\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">He left the</text><text x=\"14\" y=\"596.4\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">flags. A</text><text x=\"14\" y=\"646.8\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">tragic</text><text x=\"14\" y=\"697.2\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">accident. G.</text><text x=\"14\" y=\"747.6\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">Lusk.</text><text x=\"14\" y=\"798\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">Countersigned,</text><text x=\"14\" y=\"848.4\" font-size=\"36\" fill=\"#1f6b3a\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">I. Mabey.</text></svg>"
      }
     ]
    }
@@ -4006,21 +3737,6 @@
    "name": "Paddy: “Tea for Owen. Always was.”",
    "kind": "thing",
    "text": "Paddy, of what Owen drank at dinner: “Tea for Owen. Always was.”"
-  },
-  {
-   "id": "timetable",
-   "name": "The timetable (a grid on your case board)",
-   "kind": "thing",
-   "noChip": true,
-   "text": "A grid on the case board: four men against the minutes of Midwinter’s Night. It fills from your own finds.",
-   "module": "timetable"
-  },
-  {
-   "id": "waited",
-   "name": "Owen at ten to ten: at the peg, the last flag",
-   "kind": "thing",
-   "chip": "place",
-   "text": "On the timetable: Owen at the peg, the last of the flags, from 21.44."
   },
   {
    "id": "sparekey",
@@ -4065,10 +3781,10 @@
      {
       "id": "chart",
       "at": {
-       "x": 6.7,
-       "y": 17.5,
-       "w": 88.9,
-       "h": 67.5
+       "x": 10,
+       "y": 19.2,
+       "w": 84.4,
+       "h": 64.1
       },
       "svg": "<svg viewBox=\"0 0 300 152\" preserveAspectRatio=\"xMidYMid meet\"><circle cx=\"168.00000000000003\" cy=\"83.60000000000001\" r=\"51.68000000000001\" fill=\"#1a2036\" stroke=\"#2a2030\" stroke-width=\"1.5\"/><circle cx=\"168.00000000000003\" cy=\"43.2896\" r=\"5.684800000000001\" fill=\"none\" stroke=\"#f2e6c4\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/><path d=\"M159.00000000000003 28.92 V22.92 L164.00000000000003 18.92 L169.00000000000003 22.92 V28.92 Z M174.00000000000003 28.92 V14.920000000000002 M171.00000000000003 14.920000000000002 H177.00000000000003\" fill=\"none\" stroke=\"#2a2030\" stroke-width=\"1.2\"/><text x=\"154.00000000000003\" y=\"27.92\" font-size=\"18.24\" text-anchor=\"end\" fill=\"#2a2030\" style=\"font-family:Georgia,serif\" font-weight=\"700\">MAG</text><text x=\"168.00000000000003\" y=\"60.3744\" font-size=\"9.12\" text-anchor=\"middle\" fill=\"#f2e6c4\" style=\"font-family:Georgia,serif\">the beacon</text><path d=\"M162.00000000000003 138.28000000000003 H174.00000000000003 V145.28000000000003 H162.00000000000003 Z M164.00000000000003 145.28000000000003 V150.28000000000003 M172.00000000000003 145.28000000000003 V150.28000000000003\" fill=\"none\" stroke=\"#2a2030\" stroke-width=\"1.2\"/><text x=\"182.00000000000003\" y=\"148.28000000000003\" font-size=\"18.24\" text-anchor=\"start\" fill=\"#2a2030\" style=\"font-family:Georgia,serif\" font-weight=\"700\">MET</text><path d=\"M203.21926366860038 42.01082317961122 L210.21926366860038 31.010823179611222 L214.21926366860038 36.01082317961122 L217.21926366860038 33.01082317961122 L223.21926366860038 42.01082317961122 Z\" fill=\"none\" stroke=\"#2a2030\" stroke-width=\"1.2\"/><text x=\"227.21926366860038\" y=\"40.01082317961122\" font-size=\"18.24\" text-anchor=\"start\" fill=\"#2a2030\" style=\"font-family:Georgia,serif\" font-weight=\"700\">PEAK</text><text x=\"6\" y=\"30.4\" font-size=\"13.68\" fill=\"#2a2030\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">What the</text><text x=\"6\" y=\"48.9\" font-size=\"13.68\" fill=\"#2a2030\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive\">mirror sees</text></svg>"
      }
@@ -4497,7 +4213,7 @@
    },
    {
     "cls": "arrow",
-    "d": "M300 300 V352 M293 343 L300 352 L307 343"
+    "d": "M290 300 V352 M283 343 L290 352 L297 343"
    },
    {
     "cls": "arrow",
@@ -4531,22 +4247,25 @@
     "cls": "small small-hide"
    },
    {
-    "x": 306,
-    "y": 330,
+    "x": 290,
+    "y": 372,
     "text": "uphill",
-    "cls": "small small-hide"
+    "cls": "small small-hide",
+    "anchor": "middle"
    },
    {
-    "x": 306,
-    "y": 368,
+    "x": 290,
+    "y": 392,
     "text": "(away from",
-    "cls": "small small-hide"
+    "cls": "small small-hide",
+    "anchor": "middle"
    },
    {
-    "x": 306,
-    "y": 386,
+    "x": 290,
+    "y": 412,
     "text": "the sea)",
-    "cls": "small small-hide"
+    "cls": "small small-hide",
+    "anchor": "middle"
    },
    {
     "x": 52,
@@ -4597,52 +4316,44 @@
    "id": "q1",
    "chapter": "c1",
    "text": "When did Owen go out?",
-   "right": "junction/tally"
+   "right": "junction/tally",
+   "kinds": [
+    "time"
+   ],
+   "after": [
+    "seen:junction/tally"
+   ]
   },
   {
    "id": "q2",
    "chapter": "c1",
    "text": "When did the wind get up?",
-   "right": "radio/log"
+   "right": "radio/log",
+   "kinds": [
+    "time"
+   ]
   },
   {
    "id": "q3",
    "chapter": "c2",
-   "text": "What was Owen drinking at dinner?",
-   "right": [
-    "mess/tot",
-    "item/notes",
-    "item/tea",
-    "office/cupboard"
-   ]
-  },
-  {
-   "id": "q4",
-   "chapter": "c2",
-   "text": "Did Owen break an order?",
-   "right": "item/toast",
-   "after": [
-    "item:toast"
-   ]
-  },
-  {
-   "id": "q5",
-   "chapter": "c2",
-   "text": "When was the log’s account of the night written?",
-   "right": [
-    "office/baselog",
-    "item/baselog",
-    "luskafter"
+   "text": "Who put his name to the account, knowing Owen hadn’t been drinking?",
+   "right": "item/mabey",
+   "kinds": [
+    "person"
    ],
    "after": [
-    "seen:office/baselog"
+    "item:baselog",
+    "item:notes"
    ]
   },
   {
    "id": "q6",
    "chapter": "c3",
    "text": "What was Owen going out to do?",
-   "right": "owen/notebook"
+   "right": "owen/notebook",
+   "kinds": [
+    "thing"
+   ]
   },
   {
    "id": "q7",
@@ -4776,7 +4487,6 @@
     [
      "test/result",
      "test/light",
-     "item/waited",
      "cut/c2144",
      "cut/c2145",
      "cut/c2146",
@@ -4793,7 +4503,6 @@
     "item/dennywait",
     "test/result",
     "test/light",
-    "item/waited",
     "cut/c2144",
     "cut/c2145",
     "cut/c2146",
@@ -4880,6 +4589,21 @@
    ]
   },
   {
+   "id": "sked",
+   "title": "The schedule with Stanley",
+   "open": [
+    "seen:junction/tally"
+   ],
+   "done": [
+    "flag:rf"
+   ],
+   "levels": [
+    "Have a look in the radio hut.",
+    "What could you send Stanley in place of Lusk’s whole report?",
+    "Use Lusk’s report on the Morse key: send “Report follows”."
+   ]
+  },
+  {
    "id": "q2",
    "title": "When did the wind get up?",
    "question": "q2",
@@ -4894,41 +4618,16 @@
   },
   {
    "id": "q3",
-   "title": "What was Owen drinking at dinner?",
+   "title": "Who signed the account?",
    "question": "q3",
    "needs": [
-    "mess/tot"
-   ],
-   "levels": [
-    "Look again at what you found in the mess.",
-    "How did the galley mark each man’s tot?",
-    "Tea: a cup by Owen’s name on the tot board, not a glass."
-   ]
-  },
-  {
-   "id": "q4",
-   "title": "Did Owen break an order?",
-   "question": "q4",
-   "needs": [
-    "item/toast"
-   ],
-   "levels": [
-    "Look again at what you found in the mess.",
-    "Who would remember exactly how the order was given? Ask the cook.",
-    "It was a toast: Paddy says Lusk said it with his glass up, and they all laughed."
-   ]
-  },
-  {
-   "id": "q5",
-   "title": "When was the log’s account written?",
-   "question": "q5",
-   "needs": [
-    "office/baselog"
+    "item/baselog",
+    "item/notes"
    ],
    "levels": [
     "Look again at what you found in the office and surgery.",
-    "Where does the ink change, and what comes just before it?",
-    "After the doctor’s examination on the 22nd: the green ink follows the 14.00 entry, after a torn page."
+    "Whose name is under Lusk’s, and what did that man write himself?",
+    "Mabey: he countersigned, though his own notes say no odour of spirits."
    ]
   },
   {
@@ -5361,76 +5060,6 @@
  ],
  "puzzles": [
   {
-   "id": "sked1",
-   "module": "m17",
-   "title": "The schedule with Stanley",
-   "on": "radio/receiver",
-   "where": "in the radio hut",
-   "quietFinds": true,
-   "solved": "“Report follows” has gone. Stanley: “QSL. Report by next sked.”",
-   "pics": {
-    "p01": "P01.webp"
-   },
-   "finds": [
-    {
-     "id": "sked1/result",
-     "kind": "thing",
-     "name": "Stanley: “QSL. Report by next sked.”"
-    }
-   ],
-   "config": {
-    "id": "sked1",
-    "title": "The schedule with Stanley",
-    "device": "Tuning dial",
-    "lid": false,
-    "place": {
-     "id": "radio",
-     "name": "the radio hut",
-     "pic": "p01",
-     "crop": {
-      "x": 0,
-      "y": 24,
-      "w": 100,
-      "h": 56
-     },
-     "caption": "Stanley is weak tonight. Find him by ear."
-    },
-    "stages": [
-     {
-      "at": 33,
-      "width": 3
-     },
-     {
-      "at": 61,
-      "width": 3
-     }
-    ],
-    "near": 20,
-    "start": 0,
-    "sounds": {
-     "tone": "The tone in the headphones",
-     "stage": "Stanley’s carrier",
-     "open": "Stanley’s answer"
-    },
-    "stageText": "Stanley, faint. He fades. Tune on, slowly.",
-    "effect": {
-     "text": "“Report follows” goes. Stanley: “QSL.”",
-     "result": {
-      "title": "Stanley: “QSL. Report by next sked.”",
-      "text": "Stanley has heard that a report will follow, by next week’s schedule."
-     }
-    },
-    "hints": {
-     "place": "radio",
-     "levels": [
-      "In the radio hut: the receiver.",
-      "Turn the dial slowly and watch the needle: where does the tone rise?",
-      "Stop where the glow is brightest and wait: Stanley is there. Then on to the second place, and wait again."
-     ]
-    }
-   }
-  },
-  {
    "id": "luskpress",
    "module": "m8",
    "title": "Lusk’s account",
@@ -5439,8 +5068,7 @@
    "needs": [
     "ch:c2"
    ],
-   "gives": "timetable",
-   "solved": "Lusk has gone quiet. The timetable is on your case board now.",
+   "solved": "Lusk has gone quiet.",
    "finds": [
     {
      "id": "luskafter",
@@ -5559,103 +5187,6 @@
    }
   },
   {
-   "id": "timetable",
-   "module": "m11",
-   "title": "The timetable",
-   "on": "item/timetable",
-   "where": "on your case board",
-   "needs": [
-    "ch:c2"
-   ],
-   "gives": "waited",
-   "solved": "Owen’s ten to ten is filled in.",
-   "config": {
-    "id": "timetable",
-    "title": "Midwinter’s Night",
-    "people": [
-     "item/owen",
-     "item/bert",
-     "item/neil",
-     "item/denny"
-    ],
-    "times": [
-     {
-      "id": "t20",
-      "label": "21.20"
-     },
-     {
-      "id": "t30",
-      "label": "21.30"
-     },
-     {
-      "id": "t40",
-      "label": "21.40"
-     },
-     {
-      "id": "t50",
-      "label": "21.50"
-     }
-    ],
-    "sightings": [
-     {
-      "find": "owen/notebook",
-      "person": "item/owen",
-      "time": "t30",
-      "place": "camera hut"
-     },
-     {
-      "find": "junction/tally",
-      "person": "item/owen",
-      "time": "t40",
-      "place": "flag line"
-     },
-     {
-      "find": "test/result",
-      "person": "item/owen",
-      "time": "t50",
-      "place": "the peg"
-     },
-     {
-      "find": "frames/f2138",
-      "person": "item/neil",
-      "time": "t40",
-      "place": "met screen"
-     },
-     {
-      "find": "bertshed",
-      "person": "item/bert",
-      "time": "t30",
-      "place": "generator shed"
-     }
-    ],
-    "intro": "Choose a find, then its square: the man it speaks of, in the column at its time or just after.",
-    "misplaced": "That find doesn’t speak about {person} at {time}. Have another read of it.",
-    "closing": {
-     "id": "tt",
-     "title": "Ten to ten",
-     "questions": [
-      {
-       "id": "owen50",
-       "text": "Where was Owen at ten to ten?",
-       "kinds": [
-        "thing"
-       ],
-       "right": "test/result"
-      }
-     ],
-     "wrongLine": "Nothing you hold puts him there yet."
-    },
-    "hints": {
-     "place": "your case board",
-     "levels": [
-      "On your case board: place each find you hold; its one question can wait.",
-      "Each find goes in the row of the man it speaks of, in the column at its time or just after.",
-      "Its one question waits for a find made later in the week, one that shows where Owen stood still. Until then the grid only fills."
-     ]
-    }
-   }
-  },
-  {
    "id": "owen",
    "module": "m5",
    "title": "Owen’s things",
@@ -5668,7 +5199,7 @@
     "sparekey",
     "redtorch"
    ],
-   "solved": "The tin opens: a spare key to the magnetic hut, and a small wrapped present.",
+   "solved": "The tin opens: a spare key and a small present.",
    "pics": {
     "p15": "P15.webp"
    },
@@ -5717,6 +5248,11 @@
      "owner": "O. Pryor"
     },
     "fewPhotos": true,
+    "labels": {
+     "notes": "Pages",
+     "photos": "Pinned up"
+    },
+    "stamps": false,
     "intro": "His diary, his notebook, a photograph, a tin.",
     "notes": [
      {
@@ -5770,6 +5306,11 @@
       5
      ],
      "months": "roman",
+     "icon": "wheels",
+     "words": {
+      "shut": "Shut",
+      "open": "Open"
+     },
      "open": {
       "text": "Inside: a key labelled “Mag hut, spare”, and a small present, a torch with red glass: “N.F. For the nine o’clock. O.”"
      },
@@ -5778,7 +5319,7 @@
     "hints": {
      "place": "notes",
      "levels": [
-      "Notes: his tin is there, locked.",
+      "Pages: his tin is there, shut.",
       "What date mattered to him? Look at what he pinned up, and the tin’s lid.",
       "2 May (2.V), his first corona: written on the back of the photograph."
      ]
@@ -7863,18 +7404,20 @@
    "when": "Monday 23 June 1958, evening",
    "question": "The log says Owen went out into a blizzard. Did he?",
    "open": "“Cocoa, Sparks. You’ll be up a while yet, I expect.”",
-   "scene": "Lusk at the door: “Sit down, Sparks. I need you to send something north.” He leaves a form.",
+   "scene": "Lusk leaves a form to send north. Tap anything to see what you find.",
+   "card": {
+    "pic": "RH-A.webp",
+    "cue": "gust"
+   },
    "start": "radio",
-   "pieces": [
-    "sked1"
-   ],
    "checkNeeds": [
-    "done:sked1"
+    "flag:rf"
    ],
-   "checkClosed": "First the schedule: Stanley must hear that a report will follow.",
+   "checkClosed": "Stanley must hear that a report will follow.",
    "end": {
     "place": "radio",
     "sound": "Stanley’s answer",
+    "cue": "reply",
     "lines": [
      "Stanley’s reply lights on the pad: “QSL. Report by next sked.”",
      "Lusk, at the door: “Send it as written, Sparks, when you’re ready.”"
@@ -7898,10 +7441,11 @@
    "checkNeeds": [
     "done:luskpress"
    ],
-   "checkClosed": "Lusk is in his office. Go over his account with him first.",
+   "checkClosed": "First go over his account with Lusk.",
    "end": {
     "place": "radio",
     "sound": "Lusk’s footsteps",
+    "cue": "steps",
     "lines": [
      "Lusk, tired: “Then the dark took him. Sort his things for the ship, would you?”"
     ],
@@ -7925,6 +7469,7 @@
    "end": {
     "place": "radio",
     "sound": "The wind on the roof",
+    "cue": "gust",
     "lines": [
      "Paddy: “Nobody’s changed his paper up at the hut since. Four days.”",
      "Lusk: “Tomorrow, with the moon. Keep to marked ground, or where the beacon shows you plain.”"
@@ -8040,8 +7585,7 @@
    "start": "radio",
    "pieces": [
     "cut",
-    "test",
-    "timetable"
+    "test"
    ],
    "checkSteps": [
     {
@@ -8135,7 +7679,175 @@
   "panelHint": "Stuck? Tap Hint.",
   "useWrong": "That doesn’t go there.",
   "useNone": "Nothing to use it on there.",
-  "useLook": "Have a look at it first."
+  "useLook": "Have a look at it first.",
+  "useHeld": "Now tap the thing to use it on."
+ },
+ "testStop": {
+  "after": "c3",
+  "title": "The test ends here",
+  "text": "This is the end of the test build: chapters 1 to 3. Thank you for playing. Please stop here."
+ },
+ "lessons": [
+  {
+   "id": "look"
+  },
+  {
+   "id": "take"
+  },
+  {
+   "id": "peek"
+  },
+  {
+   "id": "inv"
+  },
+  {
+   "id": "invview"
+  },
+  {
+   "id": "talk",
+   "if": [
+    "item:report"
+   ]
+  },
+  {
+   "id": "ask",
+   "if": [
+    "item:report"
+   ]
+  },
+  {
+   "id": "map"
+  },
+  {
+   "id": "mapgo"
+  },
+  {
+   "id": "case",
+   "if": [
+    "seen:radio/log"
+   ]
+  },
+  {
+   "id": "hint",
+   "if": [
+    "seen:junction/tally"
+   ]
+  }
+ ],
+ "aims": [
+  {
+   "text": "Lusk wants his report sent north. See what this hut has on that night.",
+   "if": [
+    "ch:c1",
+    "not:ch:c2"
+   ]
+  },
+  {
+   "text": "Find out when Owen went out.",
+   "if": [
+    "ch:c1",
+    "not:ch:c2",
+    "seen:radio/log"
+   ]
+  },
+  {
+   "text": "See who is about in the mess.",
+   "if": [
+    "ch:c1",
+    "not:ch:c2",
+    "seen:junction/tally"
+   ]
+  },
+  {
+   "text": "Stanley’s schedule: tell him a report will follow.",
+   "if": [
+    "ch:c1",
+    "not:ch:c2",
+    "seen:junction/tally",
+    "asked:paddy/hello",
+    "not:flag:rf"
+   ]
+  },
+  {
+   "text": "Answer what’s on your case board.",
+   "if": [
+    "ch:c1",
+    "not:ch:c2",
+    "seen:junction/tally",
+    "flag:rf"
+   ]
+  },
+  {
+   "text": "Lusk wants you to read the base log on his desk.",
+   "if": [
+    "ch:c2",
+    "not:ch:c3"
+   ]
+  },
+  {
+   "text": "Go over Lusk’s account with him, claim by claim.",
+   "if": [
+    "ch:c2",
+    "not:ch:c3",
+    "item:baselog"
+   ]
+  },
+  {
+   "text": "Answer what’s on your case board.",
+   "if": [
+    "ch:c2",
+    "not:ch:c3",
+    "done:luskpress"
+   ]
+  },
+  {
+   "text": "Sort Owen’s things for the ship.",
+   "if": [
+    "ch:c3",
+    "not:ch:c4"
+   ]
+  },
+  {
+   "text": "See where Owen worked, and what became of the camera’s roll.",
+   "if": [
+    "ch:c3",
+    "not:ch:c4",
+    "done:owen"
+   ]
+  },
+  {
+   "text": "Answer what’s on your case board.",
+   "if": [
+    "ch:c3",
+    "not:ch:c4",
+    "done:owen",
+    "item:rollnote"
+   ]
+  }
+ ],
+ "guides": {
+  "owen": [
+   {
+    "sel": ".dv-item[data-open=\"note\"]",
+    "text": "These are his things. Each one opens."
+   },
+   {
+    "sel": ".dv-back",
+    "text": "Tap here to put it back."
+   },
+   {
+    "sel": ".dv-tabs",
+    "text": "The tabs hold the rest of what he left."
+   },
+   {
+    "sel": ".dv-lockrow",
+    "text": "One thing is shut. Tap it."
+   },
+   {
+    "sel": ".dv-wheels",
+    "text": "Turn the two wheels with the arrows. It opens by itself when they are right."
+   }
+  ]
  },
  "end": {
   "line": "The report has gone north.",
@@ -8149,13 +7861,6 @@
    "at": [
     {
      "place": "radio",
-     "if": [
-      "ch:c1",
-      "not:ch:c2"
-     ]
-    },
-    {
-     "place": "mess",
      "if": [
       "ch:c1",
       "not:ch:c2"
@@ -8343,6 +8048,9 @@
      ]
     }
    ],
+   "here": [
+    "asked:paddy/hello"
+   ],
    "topics": [
     {
      "id": "hello",
@@ -8371,13 +8079,6 @@
    "id": "neil",
    "portrait": "R4.webp",
    "at": [
-    {
-     "place": "mess",
-     "if": [
-      "ch:c1",
-      "not:ch:c2"
-     ]
-    },
     {
      "place": "metoffice",
      "if": [
@@ -8462,7 +8163,7 @@
     {
      "place": "mess",
      "if": [
-      "ch:c1",
+      "ch:c2",
       "not:ch:c3"
      ]
     },
@@ -8532,13 +8233,6 @@
    "portrait": "R6.webp",
    "at": [
     {
-     "place": "mess",
-     "if": [
-      "ch:c1",
-      "not:ch:c2"
-     ]
-    },
-    {
      "place": "office",
      "if": [
       "ch:c2"
@@ -8588,7 +8282,7 @@
      "ask": "The carrier far up the dial",
      "reply": "“Things carry, this far south. I’d not answer them.”",
      "if": [
-      "done:sked1"
+      "flag:rf"
      ]
     },
     {
@@ -8803,7 +8497,7 @@
      "not:ch:c4",
      "find:owen/d6"
     ],
-    "text": "Bert always walked out with the lad. Every night."
+    "text": "He worried about the lad, Owen did."
    },
    {
     "if": [
@@ -8832,6 +8526,7 @@
     "if": [
      "ch:c2",
      "not:ch:c3",
+     "done:luskpress",
      "seen:mess/tot",
      "item:notes"
     ],
@@ -8841,6 +8536,7 @@
     "if": [
      "ch:c2",
      "not:ch:c3",
+     "done:luskpress",
      "seen:metoffice/drum"
     ],
     "text": "Neil’s drum and your log tell the same time, Sparks."
@@ -8859,7 +8555,7 @@
      "seen:radio/log",
      "seen:junction/tally"
     ],
-    "text": "That’s two things saying the wind came after he went."
+    "text": "Your log and the slate. Two times, Sparks, and both in writing."
    },
    {
     "if": [
@@ -8867,7 +8563,7 @@
      "not:ch:c2",
      "seen:radio/log"
     ],
-    "text": "Your own log has the night in it, Sparks. Nobody else’s does."
+    "text": "Your own log has the night in it, Sparks."
    },
    {
     "if": [
@@ -8971,8 +8667,7 @@
      "item/routecard",
      "cut/c2144",
      "test/result",
-     "item/dennywait",
-     "item/waited"
+     "item/dennywait"
     ],
     "refuse": "That doesn’t show where he stopped.",
     "missing": "that he waited at the last flag"
