@@ -1,15 +1,105 @@
 {
  "schema": 1,
- "title": "Winter-Over",
+ "title": "Winter Over",
  "premise": "Antarctica, 1958. A man died on the ice. The base log calls it an accident. Was it?",
- "intro": "You are Sparks, radio operator at Pelham Bay, a British survey station on the Antarctic coast, 1958. On Midwinter’s Night, 21 June, Owen Pryor died out on the ice. You were at the radio, 21.05 to 22.00.",
+ "intro": "Antarctica, Thursday 19 June 1958. You are Sparks, a radio operator, sledged along the coast to Pelham Bay, a British station that needs one.",
  "start": {
-  "place": "radio",
-  "items": [
-   "owen"
-  ]
+  "place": "arrival",
+  "items": []
  },
  "places": [
+  {
+   "id": "arrival",
+   "kind": "flat",
+   "title": "The arrival",
+   "where": "by the sledge",
+   "pic": "ARR.webp",
+   "picW": 1024,
+   "picH": 1536,
+   "objects": [
+    {
+     "id": "valves",
+     "name": "The box on the sledge",
+     "text": "A box of new valves for the radio hut’s transmitter.",
+     "at": {
+      "kind": "rect",
+      "x": 72.5,
+      "y": 59,
+      "w": 14,
+      "h": 11
+     },
+     "need": true,
+     "needTake": true,
+     "take": "valves",
+     "takeGives": [
+      "denny"
+     ],
+     "textIf": [
+      {
+       "if": [
+        "item:valves"
+       ],
+       "text": "Denny: That’s the precious cargo. In you go: the radio hut, under the aerial."
+      }
+     ],
+     "ring": [
+      79.5,
+      64.5
+     ]
+    },
+    {
+     "id": "dogs",
+     "name": "The dogs",
+     "text": "Denny: They’ve earned their supper. Curled up nose to tail already, look.",
+     "at": {
+      "kind": "rect",
+      "x": 9,
+      "y": 48,
+      "w": 42,
+      "h": 19
+     },
+     "repeat": "Denny: Still curled up, and snoring now.",
+     "useWrongIf": [
+      {
+       "find": "item/valves",
+       "text": "Denny: Not for them. In with the set."
+      }
+     ],
+     "ring": [
+      30,
+      57.5
+     ]
+    },
+    {
+     "id": "door",
+     "name": "The radio hut door",
+     "text": "The radio hut, under the aerial.",
+     "at": {
+      "kind": "rect",
+      "x": 36.5,
+      "y": 29,
+      "w": 14,
+      "h": 17
+     },
+     "go": "radio",
+     "useWrongIf": [
+      {
+       "find": "item/valves",
+       "text": "Denny: Take them in. The set’s inside."
+      }
+     ],
+     "ring": [
+      43.5,
+      37.5
+     ]
+    }
+   ],
+   "overlays": [],
+   "needs": [
+    "not:asked:denny/arrive"
+   ],
+   "closed": "The sledge is unloaded."
+  },
   {
    "id": "radio",
    "kind": "flat",
@@ -36,10 +126,10 @@
      "text": "The receiver and its tuning dial. Stanley is somewhere on it.",
      "at": {
       "kind": "rect",
-      "x": 52,
-      "y": 38,
-      "w": 22,
-      "h": 12
+      "x": 43,
+      "y": 38.5,
+      "w": 29,
+      "h": 11
      },
      "need": true,
      "module": [
@@ -70,6 +160,32 @@
         "flag:rf"
        ],
        "text": "Far up the dial, away from Stanley: a faint, steady carrier. No call sign."
+      },
+      {
+       "if": [
+        "done:corrie",
+        "not:flag:jumped"
+       ],
+       "text": "Far up the dial: the faint, steady carrier. No call sign."
+      },
+      {
+       "if": [
+        "flag:valvesin",
+        "not:flag:jumped"
+       ],
+       "text": "Warm and humming."
+      },
+      {
+       "if": [
+        "not:flag:jumped"
+       ],
+       "text": "Your set. It’s been limping on one tired valve."
+      },
+      {
+       "if": [
+        "not:ch:c2"
+       ],
+       "text": "The receiver, already set to Stanley’s wavelength."
       }
      ],
      "sound": [
@@ -87,11 +203,152 @@
        "if": [
         "flag:rf"
        ]
+      },
+      {
+       "name": "A faint carrier",
+       "kind": "thin",
+       "if": [
+        "done:corrie",
+        "not:flag:jumped"
+       ]
+      }
+     ],
+     "repeatIf": [
+      {
+       "if": [
+        "done:corrie",
+        "not:flag:jumped"
+       ],
+       "text": "The faint carrier is still there, far up the dial."
+      },
+      {
+       "if": [
+        "flag:valvesin",
+        "not:flag:jumped"
+       ],
+       "text": "Warm, and humming steadily."
+      },
+      {
+       "if": [
+        "not:flag:jumped"
+       ],
+       "text": "Still limping on the one tired valve."
+      }
+     ],
+     "use": [
+      {
+       "find": "item/valves",
+       "flag": "valvesin",
+       "said": "The new valves go in. The set hums awake."
+      }
+     ],
+     "useWrongIf": [
+      {
+       "find": "item/report",
+       "text": "The set only listens. Sending is the key’s work."
       }
      ],
      "ring": [
-      63,
+      57.5,
       44
+     ]
+    },
+    {
+     "id": "sked",
+     "name": "The schedule card",
+     "text": "The station’s schedules, on a card above the set.",
+     "at": {
+      "kind": "rect",
+      "x": 46,
+      "y": 28.5,
+      "w": 14,
+      "h": 9.5
+     },
+     "need": true,
+     "module": [
+      "corrie"
+     ],
+     "show": [
+      "not:flag:jumped"
+     ],
+     "repeat": "Corrie Point daily at 15.00; Stanley in the evenings.",
+     "plate": {
+      "pic": "SC.webp",
+      "picW": 1024,
+      "picH": 1536,
+      "crop": [
+       19,
+       29,
+       64,
+       39
+      ],
+      "overlays": [
+       {
+        "id": "lines",
+        "at": {
+         "x": 11.7,
+         "y": 21.8,
+         "w": 77.3,
+         "h": 59
+        },
+        "svg": "<svg viewBox=\"0 0 300 209\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"8\" y=\"30\" font-size=\"16\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"700\" style=\"font-family:'Courier New',Courier,monospace\">SCHEDULES</text><text x=\"8\" y=\"75\" font-size=\"16\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"700\" style=\"font-family:'Courier New',Courier,monospace\">STANLEY.</text><text x=\"8\" y=\"108\" font-size=\"16\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">Watch, evenings 20.00 to 22.00.</text><text x=\"8\" y=\"141\" font-size=\"16\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"400\" style=\"font-family:'Courier New',Courier,monospace\">Traffic Saturdays 21.15.</text><text x=\"8\" y=\"190\" font-size=\"16\" fill=\"#1f2a44\" text-anchor=\"start\" font-weight=\"700\" style=\"font-family:'Courier New',Courier,monospace\">CORRIE POINT. Daily, 15.00.</text></svg>"
+       }
+      ]
+     },
+     "spots": [
+      {
+       "id": "stanley",
+       "at": {
+        "kind": "rect",
+        "x": 11.7,
+        "y": 38.5,
+        "w": 77.3,
+        "h": 24.9
+       },
+       "text": "STANLEY. Watch, evenings 20.00 to 22.00. Traffic Saturdays 21.15.",
+       "take": "stanley"
+      },
+      {
+       "id": "corrie",
+       "at": {
+        "kind": "rect",
+        "x": 11.7,
+        "y": 65.4,
+        "w": 77.3,
+        "h": 16.7
+       },
+       "text": "CORRIE POINT. Daily, 15.00.",
+       "take": "corrie"
+      }
+     ],
+     "useWrongIf": [
+      {
+       "find": "item/valves",
+       "text": "Denny: Not the card. The valves go in the set."
+      }
+     ],
+     "ring": [
+      53,
+      33.3
+     ]
+    },
+    {
+     "id": "schedules",
+     "name": "The schedule card",
+     "text": "The schedules, in your hand now.",
+     "at": {
+      "kind": "rect",
+      "x": 46,
+      "y": 28.5,
+      "w": 14,
+      "h": 9.5
+     },
+     "show": [
+      "ch:c2"
+     ],
+     "ring": [
+      53,
+      33.3
      ]
     },
     {
@@ -100,11 +357,14 @@
      "text": "Nothing to send yet.",
      "at": {
       "kind": "rect",
-      "x": 50.5,
-      "y": 49.3,
-      "w": 11,
-      "h": 7.3
+      "x": 49,
+      "y": 50,
+      "w": 14,
+      "h": 9.5
      },
+     "show": [
+      "flag:jumped"
+     ],
      "textIf": [
       {
        "if": [
@@ -116,7 +376,14 @@
        "if": [
         "flag:rf"
        ],
-       "text": "Stanley’s QSL, pencilled on the pad."
+       "text": "Sent. Stanley has answered: QSL, received."
+      },
+      {
+       "if": [
+        "item:report",
+        "not:ch:c2"
+       ],
+       "text": "Ready to send."
       }
      ],
      "use": [
@@ -129,7 +396,7 @@
      ],
      "ring": [
       56,
-      53
+      54.8
      ]
     },
     {
@@ -138,13 +405,22 @@
      "text": "“21.15 Stanley worked, sigs good. 21.50 heavy drift static. 21.52 sked closed, unworkable.”",
      "at": {
       "kind": "rect",
-      "x": 18,
-      "y": 50.8,
-      "w": 23,
-      "h": 7.3
+      "x": 17,
+      "y": 50,
+      "w": 25,
+      "h": 9.5
      },
      "need": true,
      "chip": "time",
+     "show": [
+      "flag:jumped"
+     ],
+     "repeatIf": [
+      {
+       "if": [],
+       "text": "The whole page is your find: the times are on it."
+      }
+     ],
      "plate": {
       "pic": "P02.webp",
       "picW": 1024,
@@ -157,9 +433,15 @@
       ],
       "overlays": []
      },
+     "useWrongIf": [
+      {
+       "find": "item/report",
+       "text": "Your log stays here. The report goes by the key."
+      }
+     ],
      "ring": [
       29.5,
-      54.5
+      54.8
      ]
     },
     {
@@ -175,6 +457,9 @@
      },
      "need": true,
      "take": "report",
+     "show": [
+      "ch:c2"
+     ],
      "plate": {
       "pic": "P03.webp",
       "picW": 1024,
@@ -306,6 +591,9 @@
       "w": 11,
       "h": 7.3
      },
+     "show": [
+      "ch:c2"
+     ],
      "textIf": [
       {
        "if": [
@@ -333,6 +621,9 @@
      "module": [
       "night"
      ],
+     "show": [
+      "ch:c2"
+     ],
      "ring": [
       91,
       31
@@ -349,6 +640,9 @@
       "w": 16,
       "h": 22
      },
+     "show": [
+      "ch:c2"
+     ],
      "ring": [
       9,
       57
@@ -365,6 +659,9 @@
       "w": 21,
       "h": 17
      },
+     "show": [
+      "ch:c2"
+     ],
      "textIf": [
       {
        "if": [
@@ -381,18 +678,21 @@
     {
      "id": "card",
      "name": "A postcard",
-     "text": "A radio amateur’s card: “73 from Wellington, see you on 40 metres.”",
+     "text": "",
      "at": {
       "kind": "rect",
-      "x": 47.5,
-      "y": 29.3,
+      "x": 88,
+      "y": 35.8,
       "w": 11,
       "h": 7.3
      },
      "egg": "E2",
+     "show": [
+      "ch:c2"
+     ],
      "ring": [
-      53,
-      33
+      91,
+      39.5
      ]
     },
     {
@@ -430,6 +730,40 @@
       "ch:c7"
      ]
     }
+   ],
+   "needs": [
+    "item:valves"
+   ],
+   "needsAny": [
+    [
+     "not:done:corrie"
+    ],
+    [
+     "flag:jumped"
+    ]
+   ],
+   "closed": "Later. Your tag first.",
+   "closedIf": [
+    {
+     "if": [
+      "not:item:valves"
+     ],
+     "text": "Denny: Valves first, then in out of the cold."
+    }
+   ],
+   "picIf": [
+    {
+     "if": [
+      "not:flag:jumped"
+     ],
+     "pic": "RH-19.webp"
+    },
+    {
+     "if": [
+      "not:ch:c2"
+     ],
+     "pic": "RH-23.webp"
+    }
    ]
   },
   {
@@ -463,65 +797,25 @@
       "w": 16,
       "h": 10
      },
+     "show": [
+      "flag:jumped"
+     ],
+     "repeat": "His place, still laid.",
+     "useWrongIf": [
+      {
+       "find": "item/report",
+       "text": "Not here. It goes from the radio hut."
+      }
+     ],
      "ring": [
       70,
       74
      ]
     },
     {
-     "id": "tot1",
-     "name": "The galley slate",
-     "text": "A slate of names in chalk.",
-     "at": {
-      "kind": "rect",
-      "x": 1,
-      "y": 21,
-      "w": 14,
-      "h": 15
-     },
-     "show": [
-      "not:ch:c2"
-     ],
-     "plate": {
-      "pic": "P07.webp",
-      "picW": 1024,
-      "picH": 1536,
-      "crop": [
-       10,
-       14,
-       80,
-       72
-      ],
-      "overlays": []
-     },
-     "ring": [
-      9,
-      28.5
-     ]
-    },
-    {
-     "id": "mug1",
-     "name": "A tin mug",
-     "text": "A tin mug on its own hook.",
-     "at": {
-      "kind": "rect",
-      "x": 16.5,
-      "y": 38.8,
-      "w": 11,
-      "h": 7.3
-     },
-     "show": [
-      "not:ch:c2"
-     ],
-     "ring": [
-      22,
-      42.5
-     ]
-    },
-    {
      "id": "calendar",
      "name": "The calendar",
-     "text": "Every day crossed off in a different colour up to midwinter; a small sun drawn in late July.",
+     "text": "",
      "at": {
       "kind": "rect",
       "x": 13.5,
@@ -530,6 +824,9 @@
       "h": 12
      },
      "egg": "E1",
+     "show": [
+      "ch:c2"
+     ],
      "ring": [
       19,
       33
@@ -547,6 +844,7 @@
       "h": 15
      },
      "show": [
+      "ch:c2",
       "not:ch:c6"
      ],
      "plate": {
@@ -567,25 +865,6 @@
      ]
     },
     {
-     "id": "gramo",
-     "name": "The gramophone",
-     "text": "A dance band record on the turntable.",
-     "at": {
-      "kind": "rect",
-      "x": 82,
-      "y": 34,
-      "w": 15,
-      "h": 16
-     },
-     "show": [
-      "not:ch:c2"
-     ],
-     "ring": [
-      89.5,
-      42
-     ]
-    },
-    {
      "id": "rum",
      "name": "The rum bottle and glasses",
      "text": "The midwinter tot. Most of it gone.",
@@ -596,6 +875,9 @@
       "w": 12,
       "h": 10
      },
+     "show": [
+      "ch:c2"
+     ],
      "ring": [
       55,
       50
@@ -613,6 +895,9 @@
       "h": 22
      },
      "go": "metoffice",
+     "show": [
+      "ch:c2"
+     ],
      "ring": [
       70.5,
       41
@@ -814,7 +1099,7 @@
     {
      "id": "motto",
      "name": "A cracker motto",
-     "text": "Half a cracker motto, by Denny’s place: “What did the stove say to the kettle?”",
+     "text": "",
      "at": {
       "kind": "rect",
       "x": 37,
@@ -873,9 +1158,31 @@
     }
    ],
    "needs": [
-    "seen:junction/tally"
+    "item:orders"
    ],
-   "closed": "Later. See the slate in the tunnel first."
+   "needsAny": [
+    [
+     "not:flag:jumped"
+    ],
+    [
+     "asked:lusk/hello"
+    ]
+   ],
+   "closed": "Later.",
+   "closedIf": [
+    {
+     "if": [
+      "flag:jumped"
+     ],
+     "text": "Lusk wants a word first."
+    },
+    {
+     "if": [
+      "item:owen"
+     ],
+     "text": "Take a copy of the orders first."
+    }
+   ]
   },
   {
    "id": "metoffice",
@@ -1083,9 +1390,91 @@
    },
    "objects": [
     {
+     "id": "tags",
+     "name": "The tally board",
+     "text": "Every tag under IN, yours the newest: “SPARKS”, in fresh paint. The slate is wiped clean.",
+     "at": {
+      "kind": "rect",
+      "x": 28,
+      "y": 38,
+      "w": 27,
+      "h": 17
+     },
+     "show": [
+      "asked:owen/hello",
+      "not:flag:jumped"
+     ],
+     "textIf": [
+      {
+       "if": [
+        "flag:tag_ro"
+       ],
+       "text": "Every tag under IN, yours the newest: “R.O.”, in fresh paint. The slate is wiped clean."
+      }
+     ],
+     "repeat": "Your new tag under IN, and the slate wiped clean.",
+     "plate": {
+      "pic": "P05.webp",
+      "picW": 1024,
+      "picH": 1536,
+      "crop": [
+       8,
+       14,
+       88,
+       58
+      ],
+      "overlays": [
+       {
+        "id": "tags",
+        "at": {
+         "x": 10.3,
+         "y": 25.9,
+         "w": 25.5,
+         "h": 45.9
+        },
+        "svg": "<svg viewBox=\"0 0 300 534\" preserveAspectRatio=\"xMidYMid meet\"><g transform=\"translate(116.5 37.3)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">G.L.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 37.3)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">B.G.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 168.7)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">N.F.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 168.7)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">D.H.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 293.1)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">I.M.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 293.1)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">P.C.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 417.6)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">O.P.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 417.6)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"19.3\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">SPARKS</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g></svg>"
+       }
+      ]
+     },
+     "plateIf": [
+      {
+       "if": [
+        "flag:tag_ro"
+       ],
+       "plate": {
+        "pic": "P05.webp",
+        "picW": 1024,
+        "picH": 1536,
+        "crop": [
+         8,
+         14,
+         88,
+         58
+        ],
+        "overlays": [
+         {
+          "id": "tags",
+          "at": {
+           "x": 10.3,
+           "y": 25.9,
+           "w": 25.5,
+           "h": 45.9
+          },
+          "svg": "<svg viewBox=\"0 0 300 534\" preserveAspectRatio=\"xMidYMid meet\"><g transform=\"translate(116.5 37.3)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">G.L.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 37.3)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">B.G.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 168.7)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">N.F.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 168.7)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">D.H.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 293.1)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">I.M.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 293.1)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">P.C.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 417.6)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">O.P.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 417.6)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">R.O.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g></svg>"
+         }
+        ]
+       }
+      }
+     ],
+     "ring": [
+      41.5,
+      46.5
+     ]
+    },
+    {
      "id": "tally",
      "name": "The tally board and slate",
-     "text": "Every tag hangs under IN. The slate’s last line: “O.P. 21.35 MAG”.",
+     "text": "Every tag under IN, yours in Owen’s lettering. The slate’s last line: “O.P. 21.35 MAG”.",
      "at": {
       "kind": "rect",
       "x": 28,
@@ -1095,6 +1484,10 @@
      },
      "need": true,
      "chip": "time",
+     "show": [
+      "flag:jumped"
+     ],
+     "repeat": "Every tag under IN. On the slate: O.P. 21.35 MAG.",
      "plate": {
       "pic": "P05.webp",
       "picW": 1024,
@@ -1129,6 +1522,56 @@
       ]
      },
      "plateIf": [
+      {
+       "if": [
+        "ch:c4",
+        "not:flag:end:c4",
+        "flag:tag_ro"
+       ],
+       "plate": {
+        "pic": "P05.webp",
+        "picW": 1024,
+        "picH": 1536,
+        "crop": [
+         8,
+         14,
+         88,
+         58
+        ],
+        "overlays": [
+         {
+          "id": "tags",
+          "at": {
+           "x": 10.3,
+           "y": 25.9,
+           "w": 25.5,
+           "h": 45.9
+          },
+          "svg": "<svg viewBox=\"0 0 300 534\" preserveAspectRatio=\"xMidYMid meet\"><g transform=\"translate(116.5 37.3)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">G.L.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 37.3)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">B.G.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 168.7)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">N.F.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 168.7)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">D.H.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 293.1)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">I.M.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 293.1)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">P.C.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 417.6)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">O.P.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g></svg>"
+         },
+         {
+          "id": "out",
+          "at": {
+           "x": 42.5,
+           "y": 25.9,
+           "w": 19.8,
+           "h": 13.2
+          },
+          "svg": "<svg viewBox=\"0 0 300 198\" preserveAspectRatio=\"xMidYMid meet\"><g transform=\"translate(150.1 48.0)\"><g transform=\"rotate(4)\"><polygon points=\"9.6,-20.4 119.6,-20.4 119.6,99.5 9.6,99.5 -16.8,73.1 -16.8,6.0\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"5.4,-26.4 115.4,-26.4 115.4,93.5 5.4,93.5 -21.0,67.1 -21.0,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"1.2,-32.4 111.2,-32.4 111.2,87.5 1.2,87.5 -25.2,61.1 -25.2,-6.0\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"3.60\" stroke-linejoin=\"round\"/><circle r=\"15.3\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.44\"/><circle r=\"9.0\" fill=\"#2a1c10\"/><text x=\"61.0\" y=\"46.7\" font-size=\"37.3\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">R.O.</text></g><path d=\"M0 5.4 V-19.8\" stroke=\"#b08a3e\" stroke-width=\"7.19\" stroke-linecap=\"round\"/></g></svg>"
+         },
+         {
+          "id": "slate",
+          "at": {
+           "x": 70,
+           "y": 31.2,
+           "w": 23.1,
+           "h": 45
+          },
+          "svg": "<svg viewBox=\"0 0 300 578\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"26.0\" y=\"77.1\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"96.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">21.VI</text><text x=\"26.0\" y=\"126.8\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"173.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">N.F. B.G.</text><text x=\"26.0\" y=\"176.5\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"173.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">18.05 MET</text><text x=\"26.0\" y=\"226.3\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"213.0\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">O.P. 21.35 MAG</text><text x=\"26.0\" y=\"276.0\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"213.0\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">S. 21.30 MAG</text></svg>"
+         }
+        ]
+       }
+      },
       {
        "if": [
         "ch:c4",
@@ -1180,6 +1623,45 @@
       },
       {
        "if": [
+        "ch:c4",
+        "flag:tag_ro"
+       ],
+       "plate": {
+        "pic": "P05.webp",
+        "picW": 1024,
+        "picH": 1536,
+        "crop": [
+         8,
+         14,
+         88,
+         58
+        ],
+        "overlays": [
+         {
+          "id": "tags",
+          "at": {
+           "x": 10.3,
+           "y": 25.9,
+           "w": 25.5,
+           "h": 45.9
+          },
+          "svg": "<svg viewBox=\"0 0 300 534\" preserveAspectRatio=\"xMidYMid meet\"><g transform=\"translate(116.5 37.3)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">G.L.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 37.3)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">B.G.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 168.7)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">N.F.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 168.7)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">D.H.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 293.1)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">I.M.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 293.1)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">P.C.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 417.6)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">O.P.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 417.6)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">R.O.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g></svg>"
+         },
+         {
+          "id": "slate",
+          "at": {
+           "x": 70,
+           "y": 31.2,
+           "w": 23.1,
+           "h": 45
+          },
+          "svg": "<svg viewBox=\"0 0 300 578\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"26.0\" y=\"77.1\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"96.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">21.VI</text><text x=\"26.0\" y=\"126.8\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"173.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">N.F. B.G.</text><text x=\"26.0\" y=\"176.5\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"173.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">18.05 MET</text><text x=\"26.0\" y=\"226.3\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"213.0\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">O.P. 21.35 MAG</text><text x=\"26.0\" y=\"276.0\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"213.0\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">S. 21.30 MAG</text></svg>"
+         }
+        ]
+       }
+      },
+      {
+       "if": [
         "ch:c4"
        ],
        "plate": {
@@ -1215,6 +1697,44 @@
          }
         ]
        }
+      },
+      {
+       "if": [
+        "flag:tag_ro"
+       ],
+       "plate": {
+        "pic": "P05.webp",
+        "picW": 1024,
+        "picH": 1536,
+        "crop": [
+         8,
+         14,
+         88,
+         58
+        ],
+        "overlays": [
+         {
+          "id": "tags",
+          "at": {
+           "x": 10.3,
+           "y": 25.9,
+           "w": 25.5,
+           "h": 45.9
+          },
+          "svg": "<svg viewBox=\"0 0 300 534\" preserveAspectRatio=\"xMidYMid meet\"><g transform=\"translate(116.5 37.3)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">G.L.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 37.3)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">B.G.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 168.7)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">N.F.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 168.7)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">D.H.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 293.1)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">I.M.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 293.1)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">P.C.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(116.5 417.6)\"><g transform=\"rotate(-4)\"><polygon points=\"5.6,-15.8 -79.8,-15.8 -79.8,77.2 5.6,77.2 26.1,56.8 26.1,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"2.3,-20.5 -83.1,-20.5 -83.1,72.6 2.3,72.6 22.8,52.1 22.8,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"-0.9,-25.1 -86.3,-25.1 -86.3,67.9 -0.9,67.9 19.5,47.5 19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"-47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">O.P.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g><g transform=\"translate(183.5 417.6)\"><g transform=\"rotate(4)\"><polygon points=\"7.4,-15.8 92.9,-15.8 92.9,77.2 7.4,77.2 -13.0,56.8 -13.0,4.7\" fill=\"#000\" opacity=\"0.16\"/><polygon points=\"4.2,-20.5 89.6,-20.5 89.6,72.6 4.2,72.6 -16.3,52.1 -16.3,-0.0\" fill=\"#000\" opacity=\"0.22\"/><polygon points=\"0.9,-25.1 86.3,-25.1 86.3,67.9 0.9,67.9 -19.5,47.5 -19.5,-4.7\" fill=\"#d6c59c\" stroke=\"#5c4429\" stroke-width=\"2.79\" stroke-linejoin=\"round\"/><circle r=\"11.9\" fill=\"#c2ad82\" stroke=\"#8a7350\" stroke-width=\"1.12\"/><circle r=\"7.0\" fill=\"#2a1c10\"/><text x=\"47.4\" y=\"36.3\" font-size=\"28.9\" text-anchor=\"middle\" fill=\"#3a2612\" style=\"font-family:Georgia,serif\" font-weight=\"700\">R.O.</text></g><path d=\"M0 4.2 V-15.4\" stroke=\"#b08a3e\" stroke-width=\"5.58\" stroke-linecap=\"round\"/></g></svg>"
+         },
+         {
+          "id": "slate",
+          "at": {
+           "x": 70,
+           "y": 31.2,
+           "w": 23.1,
+           "h": 45
+          },
+          "svg": "<svg viewBox=\"0 0 300 578\" preserveAspectRatio=\"xMidYMid meet\"><text x=\"26.0\" y=\"77.1\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"96.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">21.VI</text><text x=\"26.0\" y=\"126.8\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"173.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">N.F. B.G.</text><text x=\"26.0\" y=\"176.5\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"173.1\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">18.05 MET</text><text x=\"26.0\" y=\"226.3\" font-size=\"33.2\" fill=\"#e4e0d2\" opacity=\"0.9\" textLength=\"213.0\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-family:'Chalkboard SE','Comic Sans MS',cursive\">O.P. 21.35 MAG</text></svg>"
+         }
+        ]
+       }
       }
      ],
      "textIf": [
@@ -1225,6 +1745,12 @@
        "text": "Every tag under IN. On the slate, “O.P. 21.35 MAG”, and your own line."
       }
      ],
+     "useWrongIf": [
+      {
+       "find": "item/report",
+       "text": "The board is for tags, not reports."
+      }
+     ],
      "ring": [
       41.5,
       46.5
@@ -1233,7 +1759,7 @@
     {
      "id": "orders",
      "name": "The standing orders, under glass",
-     "text": "The standing orders, typed and signed “G.L.”, under glass.",
+     "text": "Typed, and signed “G.L.”.",
      "at": {
       "kind": "rect",
       "x": 33,
@@ -1242,6 +1768,7 @@
       "h": 8
      },
      "need": true,
+     "needTake": true,
      "take": "orders",
      "plate": {
       "pic": "P06.webp",
@@ -1266,6 +1793,12 @@
        }
       ]
      },
+     "useWrongIf": [
+      {
+       "find": "item/report",
+       "text": "The orders stay pinned. The report goes north."
+      }
+     ],
      "ring": [
       39.5,
       35
@@ -1282,6 +1815,9 @@
       "w": 15,
       "h": 11
      },
+     "show": [
+      "ch:c2"
+     ],
      "ring": [
       83.5,
       42.5
@@ -1299,6 +1835,9 @@
       "h": 25
      },
      "go": "flagA",
+     "show": [
+      "ch:c2"
+     ],
      "ring": [
       66,
       52.5
@@ -1316,6 +1855,9 @@
       "h": 7.3
      },
      "go": "shed",
+     "show": [
+      "ch:c2"
+     ],
      "ring": [
       9,
       31
@@ -1333,6 +1875,9 @@
       "h": 7.3
      },
      "go": "camera",
+     "show": [
+      "ch:c2"
+     ],
      "ring": [
       20,
       36
@@ -1350,6 +1895,9 @@
       "h": 7.3
      },
      "go": "bunks",
+     "show": [
+      "ch:c2"
+     ],
      "ring": [
       91,
       32
@@ -1358,7 +1906,7 @@
     {
      "id": "snowman",
      "name": "A carved snowman",
-     "text": "Someone has carved a snowman into the wall. It wears a paper crown.",
+     "text": "",
      "at": {
       "kind": "rect",
       "x": 88,
@@ -1368,6 +1916,7 @@
      },
      "egg": "E3",
      "show": [
+      "ch:c2",
       "not:ch:c4"
      ],
      "ring": [
@@ -1378,7 +1927,7 @@
     {
      "id": "snowman2",
      "name": "A carved snowman",
-     "text": "Someone has carved a snowman into the wall. It wears a paper crown.",
+     "text": "",
      "at": {
       "kind": "rect",
       "x": 88,
@@ -1449,10 +1998,25 @@
     }
    ],
    "needs": [
-    "seen:radio/log",
-    "asked:lusk/hello"
+    "done:corrie"
    ],
-   "closed": "Not yet. Lusk wants a word, and your log."
+   "needsAny": [
+    [
+     "not:flag:jumped"
+    ],
+    [
+     "asked:lusk/hello"
+    ]
+   ],
+   "closed": "Later. The radio hut first.",
+   "closedIf": [
+    {
+     "if": [
+      "flag:jumped"
+     ],
+     "text": "Lusk wants a word first."
+    }
+   ]
   },
   {
    "id": "bunks",
@@ -2135,7 +2699,7 @@
     {
      "id": "exhaust",
      "name": "The exhaust pipe",
-     "text": "Warm. Someone has been drying socks on it.",
+     "text": "",
      "at": {
       "kind": "rect",
       "x": 83,
@@ -2579,7 +3143,7 @@
     {
      "id": "sky",
      "name": "The sky",
-     "text": "The Southern Cross, lying on its side tonight.",
+     "text": "",
      "at": {
       "kind": "rect",
       "x": 62,
@@ -3504,7 +4068,7 @@
    "name": "Owen Pryor",
    "kind": "thing",
    "chip": "person",
-   "text": "Auroral and magnetic observer, 29. Bottle-green jumper, fair hair, short fair beard; a tin mug with “O.P.” painted on it.",
+   "text": "Looks after the sky here. Lettered your tag.",
    "plate": {
     "pic": "R1.webp",
     "picW": 1024,
@@ -3515,14 +4079,57 @@
      80,
      60
     ]
-   }
+   },
+   "later": [
+    {
+     "if": [],
+     "text": "Auroral and magnetic observer, 29. Bottle-green jumper, fair hair, short fair beard."
+    },
+    {
+     "if": [],
+     "text": "A tin mug with “O.P.” painted on it."
+    }
+   ]
+  },
+  {
+   "id": "denny",
+   "name": "Denny Hale",
+   "kind": "thing",
+   "chip": "person",
+   "text": "Drove the dog sledge that fetched you to Pelham Bay.",
+   "later": [
+    {
+     "if": [],
+     "text": "The surveyor, 31. A red knitted hat he never takes off; black beard; a camera on a strap."
+    }
+   ],
+   "plate": {
+    "pic": "R5.webp",
+    "picW": 1024,
+    "picH": 1536,
+    "crop": [
+     10,
+     6,
+     80,
+     60
+    ]
+   },
+   "module": [
+    "corrie"
+   ]
   },
   {
    "id": "lusk",
    "name": "Graham Lusk",
    "kind": "thing",
    "chip": "person",
-   "text": "The leader, 44. A full beard going grey; a brown tweed jacket, shirt and tie; a briar pipe.",
+   "text": "Leads the station. Wants his report sent north.",
+   "later": [
+    {
+     "if": [],
+     "text": "The leader, 44. A full beard going grey; a brown tweed jacket, shirt and tie; a briar pipe."
+    }
+   ],
    "plate": {
     "pic": "R2.webp",
     "picW": 1024,
@@ -3575,24 +4182,6 @@
    "module": "neilpress"
   },
   {
-   "id": "denny",
-   "name": "Denny Hale",
-   "kind": "thing",
-   "chip": "person",
-   "text": "The surveyor, 31. A red knitted hat he never takes off; black beard; a camera on a strap.",
-   "plate": {
-    "pic": "R5.webp",
-    "picW": 1024,
-    "picH": 1536,
-    "crop": [
-     10,
-     6,
-     80,
-     60
-    ]
-   }
-  },
-  {
    "id": "mabey",
    "name": "Dr Ian Mabey",
    "kind": "thing",
@@ -3615,7 +4204,13 @@
    "name": "Paddy Crane",
    "kind": "thing",
    "chip": "person",
-   "text": "The cook, 45. Bald, sleeves rolled, a white apron; a tray of mugs.",
+   "text": "The cook. Brings a mug to your desk at every schedule.",
+   "later": [
+    {
+     "if": [],
+     "text": "The cook, 45. Bald, sleeves rolled, a white apron; a tray of mugs."
+    }
+   ],
    "plate": {
     "pic": "R7.webp",
     "picW": 1024,
@@ -3627,6 +4222,32 @@
      60
     ]
    }
+  },
+  {
+   "id": "valves",
+   "name": "The box of valves",
+   "kind": "thing",
+   "text": "A box of new valves for the radio hut’s transmitter."
+  },
+  {
+   "id": "stanley",
+   "name": "Stanley: evenings, 20.00 to 22.00",
+   "kind": "thing",
+   "chip": "place",
+   "text": "STANLEY. Watch, evenings 20.00 to 22.00. Traffic Saturdays 21.15.",
+   "module": [
+    "corrie"
+   ]
+  },
+  {
+   "id": "corrie",
+   "name": "Corrie Point: daily, 15.00",
+   "kind": "thing",
+   "chip": "place",
+   "text": "CORRIE POINT. Daily, 15.00.",
+   "module": [
+    "corrie"
+   ]
   },
   {
    "id": "report",
@@ -4315,22 +4936,26 @@
   {
    "id": "q1",
    "chapter": "c1",
-   "text": "When did Owen go out?",
+   "text": "What shows when Owen went out?",
    "right": "junction/tally",
    "kinds": [
     "time"
    ],
    "after": [
+    "flag:jumped",
     "seen:junction/tally"
    ]
   },
   {
    "id": "q2",
    "chapter": "c1",
-   "text": "When did the wind get up?",
+   "text": "What shows when the wind got up?",
    "right": "radio/log",
    "kinds": [
     "time"
+   ],
+   "after": [
+    "flag:jumped"
    ]
   },
   {
@@ -4577,7 +5202,7 @@
  "hints": [
   {
    "id": "q1",
-   "title": "When did Owen go out?",
+   "title": "What shows when Owen went out?",
    "question": "q1",
    "needs": [
     "junction/tally"
@@ -4592,20 +5217,20 @@
    "id": "sked",
    "title": "The schedule with Stanley",
    "open": [
-    "seen:junction/tally"
+    "item:report"
    ],
    "done": [
     "flag:rf"
    ],
    "levels": [
     "Have a look in the radio hut.",
-    "What could you send Stanley in place of Lusk’s whole report?",
-    "Use Lusk’s report on the Morse key: send “Report follows”."
+    "Stanley’s watch is in the evening: what could you send them tonight?",
+    "Use Lusk’s report on the Morse key: two words, “Report follows.”"
    ]
   },
   {
    "id": "q2",
-   "title": "When did the wind get up?",
+   "title": "What shows when the wind got up?",
    "question": "q2",
    "needs": [
     "radio/log"
@@ -4988,77 +5613,90 @@
  "eggs": [
   {
    "id": "E1",
-   "kind": "a second look",
-   "found": "The mess calendar: a small sun drawn in late July.",
-   "where": "The calendar in the mess."
+   "kind": "a second look"
   },
   {
    "id": "E2",
-   "kind": "a second look",
-   "found": "A card from Wellington: “see you on 40 metres”.",
-   "where": "The postcard above the receiver."
+   "kind": "a second look"
   },
   {
    "id": "E3",
-   "kind": "a second look",
-   "found": "A snowman carved in the tunnel wall, in a paper crown.",
-   "where": "Low on the wall of the tunnel junction."
+   "kind": "a second look"
   },
   {
    "id": "E4",
-   "kind": "changed while you looked away",
-   "found": "Owen’s mug turned to face the room.",
-   "where": "Owen’s mug on its hook in the mess, after you looked at something else."
+   "kind": "changed while you looked away"
   },
   {
    "id": "E5",
-   "kind": "changed while you looked away",
-   "found": "The record on the gramophone changed to a brass band.",
-   "where": "The gramophone in the mess, after you looked at something else."
+   "kind": "changed while you looked away"
   },
   {
    "id": "E10",
-   "kind": "a joke when shown something odd",
-   "found": "Bert, of the gramophone record: “every Sunday since April.”",
-   "where": "Show Bert the gramophone in the mess."
+   "kind": "a joke when shown something odd"
   },
   {
    "id": "E11",
    "kind": "a pair of halves",
-   "parts": 2,
-   "notes": [
-    "Half a cracker motto: “What did the stove say to the kettle?”",
-    "Half a cracker motto: “Stop whistling, I’m working.”"
-   ],
-   "found": "A cracker motto, both halves: “What did the stove say to the kettle?” “Stop whistling, I’m working.”",
-   "where": "By Denny’s place in the mess, and in the cover of the changing book in the magnetic hut."
+   "parts": 2
   },
   {
    "id": "E6",
-   "kind": "changed while you looked away",
-   "found": "The tunnel snowman’s crown changed colour.",
-   "where": "The carved snowman at the tunnel junction, from the walk on."
+   "kind": "changed while you looked away"
   },
   {
    "id": "E8",
-   "kind": "an unlikely tap",
-   "found": "The Southern Cross, lying on its side.",
-   "where": "The sky over the met screen."
+   "kind": "an unlikely tap"
   },
   {
    "id": "E7",
-   "kind": "an unlikely tap",
-   "found": "Socks drying on the generator’s exhaust.",
-   "where": "The exhaust pipe in the generator shed."
+   "kind": "an unlikely tap"
   },
   {
    "id": "E9",
-   "kind": "a joke when shown something odd",
-   "found": "Paddy, of Bert’s sardines: “emergency rations. Since March.”",
-   "where": "Show Paddy the bench in the generator shed."
+   "kind": "a joke when shown something odd"
   }
  ],
  "puzzles": [
+  {
+   "id": "corrie",
+   "module": "chips",
+   "title": "Who is listening?",
+   "on": "radio/sked",
+   "needs": [
+    "flag:valvesin",
+    "flag:cardshown"
+   ],
+   "where": "in the radio hut",
+   "task": "Who is listening for you now?",
+   "button": "Answer",
+   "noGuide": true,
+   "flag": "carrier",
+   "config": {
+    "id": "corrie",
+    "title": "Who is listening?",
+    "questions": [
+     {
+      "id": "who",
+      "text": "Who is listening for you now?",
+      "kinds": [
+       "place"
+      ],
+      "right": "item/corrie"
+     }
+    ],
+    "wrongLine": "Stanley won’t be listening till this evening.",
+    "rightLine": "You send: arrived safe. Corrie Point answers at once: glad you’re in.",
+    "hints": {
+     "place": "the radio hut",
+     "levels": [
+      "Have a look in the radio hut: the card above the set.",
+      "Denny says it’s just on three. Whose time on the card is three o’clock?",
+      "Corrie Point: daily at 15.00, which is three o’clock. Stanley listens only in the evenings."
+     ]
+    }
+   }
+  },
   {
    "id": "luskpress",
    "module": "m8",
@@ -7401,26 +8039,60 @@
   {
    "id": "c1",
    "title": "Report Follows",
-   "when": "Monday 23 June 1958, evening",
-   "question": "The log says Owen went out into a blizzard. Did he?",
-   "open": "“Cocoa, Sparks. You’ll be up a while yet, I expect.”",
-   "scene": "Lusk leaves a form to send north. Tap anything to see what you find.",
-   "card": {
-    "pic": "RH-A.webp",
-    "cue": "gust"
-   },
-   "start": "radio",
+   "start": "arrival",
    "checkNeeds": [
     "flag:rf"
    ],
    "checkClosed": "Stanley must hear that a report will follow.",
+   "interlude": {
+    "if": [
+     "asked:paddy/hello"
+    ],
+    "scene": [
+     "Saturday 21 June, Midwinter’s Night.",
+     "After dinner you were in the radio hut, 21.05 to 22.00.",
+     "That night Owen went out, and did not come back. He died out on the ice."
+    ],
+    "when": "Monday 23 June, evening.",
+    "question": "The log says Owen went out into a blizzard. Did he?",
+    "card": {
+     "pic": "RH-A.webp",
+     "cue": "gust"
+    },
+    "beginLabel": "Go on",
+    "place": "radio",
+    "flag": "jumped",
+    "passes": {
+     "card": "Four days later"
+    }
+   },
    "end": {
     "place": "radio",
     "sound": "Stanley’s answer",
     "cue": "reply",
     "lines": [
-     "Stanley’s reply lights on the pad: “QSL. Report by next sked.”",
-     "Lusk, at the door: “Send it as written, Sparks, when you’re ready.”"
+     "Later, Stanley adds a line on the pad: “Report by next sked.”",
+     "Lusk, at the door: “It’s all in there, Sparks. Send it as written, when you’re ready.”"
+    ],
+    "linesIf": [
+     {
+      "if": [
+       "flag:lusk_tonight"
+      ],
+      "lines": [
+       "Later, Stanley adds a line on the pad: “Report by next sked.”",
+       "Lusk, at the door: “Two words will do for tonight. Send it as written, when you’re ready.”"
+      ]
+     },
+     {
+      "if": [
+       "flag:lusk_read"
+      ],
+      "lines": [
+       "Later, Stanley adds a line on the pad: “Report by next sked.”",
+       "Lusk, at the door: “You’ve read it now. Send it as written, when you’re ready.”"
+      ]
+     }
     ],
     "caption": "A week, then. Three more claims to test.",
     "established": "Monday 23 June: what you established",
@@ -7669,9 +8341,9 @@
   }
  ],
  "words": {
-  "more": "There’s more to find here",
-  "done": "You’ve seen everything you need here",
-  "where": "There is something you haven’t looked at {where}.",
+  "more": "There’s more to find here.",
+  "done": "You’ve seen everything you need here.",
+  "where": "There is still something to see {where}.",
   "whereMore": "There is more to do {where}.",
   "wrongSet": "Something here doesn’t fit yet.",
   "rightSet": "That fits.",
@@ -7683,96 +8355,206 @@
   "useHeld": "Now tap the thing to use it on."
  },
  "testStop": {
-  "after": "c3",
+  "after": "c1",
   "title": "The test ends here",
-  "text": "This is the end of the test build: chapters 1 to 3. Thank you for playing. Please stop here."
+  "text": "This test build ends after chapter 1. Thank you for playing."
  },
  "lessons": [
   {
-   "id": "look"
-  },
-  {
-   "id": "take"
-  },
-  {
-   "id": "peek"
-  },
-  {
-   "id": "inv"
-  },
-  {
-   "id": "invview"
-  },
-  {
-   "id": "talk",
+   "id": "take",
    "if": [
-    "item:report"
+    "not:item:valves"
+   ],
+   "until": [
+    "item:valves"
    ]
   },
   {
-   "id": "ask",
+   "id": "reply",
    "if": [
-    "item:report"
+    "been:radio",
+    "not:flag:jumped",
+    "not:asked:denny/arrive"
+   ],
+   "until": [
+    "asked:denny/arrive"
    ]
   },
   {
-   "id": "map"
-  },
-  {
-   "id": "mapgo"
-  },
-  {
-   "id": "case",
+   "id": "use",
    "if": [
-    "seen:radio/log"
+    "asked:denny/arrive",
+    "not:flag:valvesin"
+   ],
+   "until": [
+    "flag:valvesin"
+   ]
+  },
+  {
+   "id": "cardline1",
+   "if": [
+    "flag:valvesin",
+    "flag:cardshown",
+    "not:item:stanley",
+    "not:done:corrie"
+   ],
+   "until": [
+    "item:stanley"
+   ]
+  },
+  {
+   "id": "cardline2",
+   "if": [
+    "flag:valvesin",
+    "flag:cardshown",
+    "item:stanley",
+    "not:item:corrie",
+    "not:done:corrie"
+   ],
+   "until": [
+    "item:corrie"
+   ]
+  },
+  {
+   "id": "card",
+   "if": [
+    "item:stanley",
+    "item:corrie",
+    "not:done:corrie"
+   ],
+   "until": [
+    "done:corrie"
+   ]
+  },
+  {
+   "id": "map",
+   "if": [
+    "done:corrie",
+    "not:been:junction"
+   ],
+   "until": [
+    "been:junction"
    ]
   },
   {
    "id": "hint",
    "if": [
-    "seen:junction/tally"
+    "asked:paddy/hello",
+    "not:flag:jumped"
+   ]
+  },
+  {
+   "id": "questions",
+   "if": [
+    "seen:radio/log",
+    "seen:junction/tally",
+    "not:flag:end:c1"
    ]
   }
  ],
  "aims": [
   {
-   "text": "Lusk wants his report sent north. See what this hut has on that night.",
+   "text": "Hand me down that box of valves, would you?",
    "if": [
     "ch:c1",
     "not:ch:c2"
    ]
   },
   {
-   "text": "Find out when Owen went out.",
+   "text": "In you go: the radio hut, under the aerial.",
    "if": [
     "ch:c1",
     "not:ch:c2",
+    "item:valves"
+   ]
+  },
+  {
+   "text": "What brought you south, Sparks?",
+   "if": [
+    "ch:c1",
+    "not:ch:c2",
+    "been:radio"
+   ]
+  },
+  {
+   "text": "Those new valves, in they go.",
+   "if": [
+    "ch:c1",
+    "not:ch:c2",
+    "asked:denny/arrive"
+   ]
+  },
+  {
+   "text": "Somebody will be listening for word we’re in.",
+   "if": [
+    "ch:c1",
+    "not:ch:c2",
+    "flag:valvesin"
+   ]
+  },
+  {
+   "text": "Your tag goes on the board in the tunnel.",
+   "if": [
+    "ch:c1",
+    "not:ch:c2",
+    "done:corrie"
+   ]
+  },
+  {
+   "text": "Take a copy of the orders before you go.",
+   "if": [
+    "ch:c1",
+    "not:ch:c2",
+    "asked:owen/hello"
+   ]
+  },
+  {
+   "text": "Find the cook in the mess.",
+   "if": [
+    "ch:c1",
+    "not:ch:c2",
+    "item:orders"
+   ]
+  },
+  {
+   "text": "And how are you, after two days on the ice?",
+   "if": [
+    "ch:c1",
+    "not:ch:c2",
+    "been:mess"
+   ]
+  },
+  {
+   "text": "Lusk, who leads the station, wants a word.",
+   "if": [
+    "ch:c1",
+    "not:ch:c2",
+    "flag:jumped"
+   ]
+  },
+  {
+   "text": "Lusk wants his report sent north.",
+   "if": [
+    "ch:c1",
+    "not:ch:c2",
+    "item:report"
+   ]
+  },
+  {
+   "text": "The log gives the wind. Find out when Owen went out.",
+   "if": [
+    "ch:c1",
+    "not:ch:c2",
+    "item:report",
     "seen:radio/log"
    ]
   },
   {
-   "text": "See who is about in the mess.",
+   "text": "Tap Questions, and answer what’s there.",
    "if": [
     "ch:c1",
     "not:ch:c2",
-    "seen:junction/tally"
-   ]
-  },
-  {
-   "text": "Stanley’s schedule: tell him a report will follow.",
-   "if": [
-    "ch:c1",
-    "not:ch:c2",
-    "seen:junction/tally",
-    "asked:paddy/hello",
-    "not:flag:rf"
-   ]
-  },
-  {
-   "text": "Answer what’s on your case board.",
-   "if": [
-    "ch:c1",
-    "not:ch:c2",
+    "item:report",
     "seen:junction/tally",
     "flag:rf"
    ]
@@ -7793,7 +8575,7 @@
    ]
   },
   {
-   "text": "Answer what’s on your case board.",
+   "text": "Tap Questions, and answer what’s there.",
    "if": [
     "ch:c2",
     "not:ch:c3",
@@ -7816,7 +8598,7 @@
    ]
   },
   {
-   "text": "Answer what’s on your case board.",
+   "text": "Tap Questions, and answer what’s there.",
    "if": [
     "ch:c3",
     "not:ch:c4",
@@ -7826,6 +8608,100 @@
   }
  ],
  "guides": {
+  "take": [
+   {
+    "sel": ".sheet [data-act=\"take\"]:not([disabled])",
+    "text": "Tap the box, then Take to keep it."
+   },
+   {
+    "sel": "[data-sheet=\"none\"] .hs[data-obj=\"valves\"]",
+    "text": "Tap the box, then Take to keep it."
+   }
+  ],
+  "reply": [
+   {
+    "sel": ".sheet .replies",
+    "text": "Choose a reply. There is no wrong answer."
+   }
+  ],
+  "use": [
+   {
+    "sel": ".holding[data-sheet=\"none\"] .hs[data-obj=\"receiver\"]",
+    "text": "Inventory, then the valves, then Use. Then tap the set."
+   },
+   {
+    "sel": ".sheet [data-act=\"invuse\"]",
+    "text": "Inventory, then the valves, then Use. Then tap the set."
+   },
+   {
+    "sel": ".sheet [data-invsel]",
+    "text": "Inventory, then the valves, then Use. Then tap the set."
+   },
+   {
+    "sel": "[data-sheet=\"none\"] .invbtn",
+    "text": "Inventory, then the valves, then Use. Then tap the set."
+   }
+  ],
+  "cardline1": [
+   {
+    "sel": ".sheet .spot[data-spot=\"stanley\"]",
+    "text": "Tap each line on the card, then Answer, and choose."
+   }
+  ],
+  "cardline2": [
+   {
+    "sel": ".sheet .spot[data-spot=\"corrie\"]",
+    "text": "Tap each line on the card, then Answer, and choose."
+   }
+  ],
+  "card": [
+   {
+    "sel": ".mod-layer [data-act=\"confirm\"]:not([disabled])",
+    "text": "Tap each line on the card, then Answer, and choose."
+   },
+   {
+    "sel": ".mod-layer .sm-sheet-in",
+    "text": "Tap each line on the card, then Answer, and choose."
+   },
+   {
+    "sel": ".mod-layer .sm-slot:not(.sm-filled)",
+    "text": "Tap each line on the card, then Answer, and choose."
+   },
+   {
+    "sel": ".sheet [data-module]",
+    "text": "Tap each line on the card, then Answer, and choose."
+   }
+  ],
+  "map": [
+   {
+    "sel": ".map-layer .m-go",
+    "text": "Tap the small map, then the tunnel junction."
+   },
+   {
+    "sel": "[data-sheet=\"none\"] .minimap",
+    "text": "Tap the small map, then the tunnel junction."
+   }
+  ],
+  "hint": [
+   {
+    "sel": ".hintbtn",
+    "text": "Stuck? Tap Hint, at the top, for Paddy’s advice."
+   }
+  ],
+  "questions": [
+   {
+    "sel": ".sheet .chooser.qpick",
+    "text": "Choose the find that answers the question."
+   },
+   {
+    "sel": ".sheet .qblock.unanswered [data-pick]",
+    "text": "Tap a question, then choose a find that answers it."
+   },
+   {
+    "sel": "[data-sheet=\"none\"] .qbtn",
+    "text": "Tap Questions, then answer with something you’ve found."
+   }
+  ],
   "owen": [
    {
     "sel": ".dv-item[data-open=\"note\"]",
@@ -7856,13 +8732,258 @@
  },
  "people": [
   {
+   "id": "denny",
+   "portrait": "R5.webp",
+   "at": [
+    {
+     "place": "arrival",
+     "if": [
+      "not:flag:jumped"
+     ]
+    },
+    {
+     "place": "radio",
+     "if": [
+      "not:flag:jumped"
+     ]
+    },
+    {
+     "place": "mess",
+     "if": [
+      "ch:c2",
+      "not:ch:c3"
+     ]
+    },
+    {
+     "place": "bunks",
+     "if": [
+      "ch:c3"
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "id": "hello",
+     "ask": "Good evening",
+     "reply": "“Grim business. Owen was the best of us.”",
+     "if": [
+      "ch:c2"
+     ]
+    },
+    {
+     "id": "work",
+     "ask": "Your survey work",
+     "reply": "“The Old Man won’t let me start my traverse till spring. I’ve set out my first peg, that’s all.”",
+     "if": [
+      "ch:c3"
+     ],
+     "gives": "dennypeg"
+    },
+    {
+     "id": "owen",
+     "ask": "About Owen",
+     "reply": "“Grim business. Owen was the best of us.” He looks away.",
+     "if": [
+      "ch:c3"
+     ]
+    }
+   ],
+   "shows": [
+    {
+     "find": "item/valves",
+     "reply": "“That’s them. Mind the box, they’re precious.”",
+     "if": [
+      "not:flag:jumped"
+     ]
+    },
+    {
+     "find": [
+      "peg/hole",
+      "bunks/kit"
+     ],
+     "if": [
+      "seen:peg/hole"
+     ],
+     "reply": "“I pulled it. I couldn’t look at it.”"
+    },
+    {
+     "find": [
+      "item/routecard",
+      "test/result",
+      "cut/c2144"
+     ],
+     "if": [
+      "ch:c7"
+     ],
+     "gives": [
+      "fieldbook",
+      "tornpage",
+      "dennywait"
+     ],
+     "reply": "“I meant to put them back. I told him: beacon out, wait at the last flag.”"
+    }
+   ],
+   "showNone": [
+    "“Not one for me, Sparks.”",
+    "“That one’s beyond me, I’m afraid.”",
+    "“You’d do better asking indoors.”"
+   ],
+   "face": [
+    14.6,
+    11.1,
+    70.3,
+    46.9
+   ],
+   "named": [
+    "flag:dennynamed"
+   ],
+   "leads": [
+    {
+     "id": "arrive",
+     "if": [
+      "been:radio"
+     ],
+     "says": [
+      "“Two days on the ice and I’ve done all the talking. What brought you south, Sparks?”"
+     ],
+     "replies": [
+      {
+       "id": "far",
+       "say": "The far stations. I like hearing the world.",
+       "reply": "“Then you’ll be happy here. At night half the world comes in on that set.”",
+       "flag": "why_far"
+      },
+      {
+       "id": "quiet",
+       "say": "Somewhere quiet, a long way off.",
+       "reply": "“You’ve come to the proper shop. Nothing quieter, most nights.”",
+       "flag": "why_quiet"
+      },
+      {
+       "id": "work",
+       "say": "The work. Someone had to.",
+       "reply": "“Somebody always has to. Glad it’s you.”",
+       "flag": "why_work"
+      }
+     ],
+     "then": [
+      "“Now, let’s hear your set properly. Those new valves, in they go.”"
+     ]
+    }
+   ],
+   "idle": [
+    {
+     "if": [
+      "done:corrie",
+      "not:flag:jumped"
+     ],
+     "text": "Denny: The tunnel. Your tag."
+    },
+    {
+     "if": [
+      "flag:valvesin",
+      "not:flag:jumped"
+     ],
+     "text": "Denny: Have a look at the card above the set."
+    },
+    {
+     "if": [
+      "asked:denny/arrive",
+      "not:flag:jumped"
+     ],
+     "text": "Denny: Valves in, and we’ll hear it."
+    },
+    {
+     "if": [
+      "not:item:valves"
+     ],
+     "text": "Denny: The valves first. Then in out of the cold."
+    }
+   ],
+   "called": "Denny"
+  },
+  {
+   "id": "owen",
+   "portrait": "R1.webp",
+   "face": [
+    14.6,
+    13.7,
+    70.3,
+    46.9
+   ],
+   "at": [
+    {
+     "place": "junction",
+     "if": [
+      "not:flag:jumped"
+     ]
+    }
+   ],
+   "named": [
+    "asked:owen/hello"
+   ],
+   "topics": [],
+   "leads": [
+    {
+     "id": "hello",
+     "says": [
+      "“You’ll be our new Sparks. Owen Pryor. I look after the sky here.”",
+      "“Your tag for the board. What shall I letter on it?”"
+     ],
+     "replies": [
+      {
+       "id": "sparks",
+       "say": "Sparks. Everyone says it anyway.",
+       "reply": "“Sparks it is.”",
+       "flag": "tag_sparks"
+      },
+      {
+       "id": "ro",
+       "say": "R.O., for radio operator.",
+       "reply": "“R.O. Proper. I like that.”",
+       "flag": "tag_ro"
+      },
+      {
+       "id": "yours",
+       "say": "Whatever you’d put.",
+       "reply": "“Then Sparks. You’ll answer to nothing else by Sunday.”",
+       "flag": "tag_owen"
+      }
+     ],
+     "then": [
+      "“Going out, move your tag across and chalk where you’re going. Back in, move it back.”",
+      "“Take a copy of the orders before you go. They’re short, and they matter.”"
+     ]
+    }
+   ],
+   "idle": [
+    {
+     "if": [
+      "asked:owen/hello"
+     ],
+     "text": "Owen nods, and goes back to his mug."
+    }
+   ],
+   "shows": [
+    {
+     "find": "item/orders",
+     "reply": "“Good. Read them tonight; they’re short.”"
+    }
+   ],
+   "showNone": [
+    "“I’m afraid I don’t know it.”",
+    "“I’ve nothing to tell you on that.”",
+    "“Not mine to say, I think.”"
+   ]
+  },
+  {
    "id": "lusk",
    "portrait": "R2.webp",
    "at": [
     {
      "place": "radio",
      "if": [
-      "ch:c1",
+      "flag:jumped",
       "not:ch:c2"
      ]
     },
@@ -7896,14 +9017,30 @@
    ],
    "topics": [
     {
-     "id": "hello",
-     "ask": "Good evening",
-     "reply": "“Sit down, Sparks. I need you to send something north.”"
+     "id": "myreport",
+     "ask": "Your report",
+     "reply": "“It goes as written, Sparks.”",
+     "repeat": "“As written, Sparks.”",
+     "if": [
+      "item:report",
+      "not:ch:c2"
+     ]
+    },
+    {
+     "id": "thatnight",
+     "ask": "That night",
+     "reply": "“A bad night. A bad night, Sparks.”",
+     "repeat": "“A bad night.”",
+     "if": [
+      "item:report",
+      "not:ch:c2"
+     ]
     },
     {
      "id": "slate",
      "ask": "The slate in the tunnel",
      "reply": "“Leave the slate. It’s the record.”",
+     "repeat": "“Leave it. It’s the record.”",
      "if": [
       "seen:junction/tally"
      ]
@@ -8012,6 +9149,13 @@
      "reply": "A long breath. “No. He didn’t. He did what he should.”"
     },
     {
+     "find": "item/report",
+     "reply": "“Send it as written, Sparks.”",
+     "if": [
+      "not:ch:c2"
+     ]
+    },
+    {
      "find": [
       "item/magsheet",
       "item/stepdown",
@@ -8027,7 +9171,51 @@
      "reply": "He takes a film tin from his box. “Then you’d better see it. I’ve seen enough.”"
     }
    ],
-   "showNone": "A look at it, and back at you. Nothing to say about that.",
+   "showNone": [
+    "“I can’t tell you anything about that.”",
+    "“Not something I know, Sparks.”",
+    "“I’d not know about that.”"
+   ],
+   "face": [
+    14.6,
+    12.4,
+    70.3,
+    46.9
+   ],
+   "named": [
+    "flag:jumped"
+   ],
+   "leads": [
+    {
+     "id": "hello",
+     "says": [
+      "“Sit down, Sparks. Four days here, and it comes to this. I’m sorry.”",
+      "“I need this sent north. Can Stanley have it tonight?”"
+     ],
+     "replies": [
+      {
+       "id": "tonight",
+       "say": "Yes. On tonight’s watch.",
+       "reply": "“Good. The sooner it’s gone, the better for everyone.”",
+       "flag": "lusk_tonight"
+      },
+      {
+       "id": "read",
+       "say": "May I read it first?",
+       "reply": "“Of course. It says what happened.”",
+       "flag": "lusk_read"
+      },
+      {
+       "id": "what",
+       "say": "What happened to him?",
+       "reply": "“It’s all there. Read it, Sparks.”",
+       "flag": "lusk_what"
+      }
+     ],
+     "gives": "report"
+    }
+   ],
+   "called": "Lusk",
    "where": "with Lusk"
   },
   {
@@ -8037,7 +9225,7 @@
     {
      "place": "mess",
      "if": [
-      "ch:c1",
+      "ch:c2",
       "not:ch:c6"
      ]
     },
@@ -8047,9 +9235,6 @@
       "ch:c6"
      ]
     }
-   ],
-   "here": [
-    "asked:paddy/hello"
    ],
    "topics": [
     {
@@ -8073,7 +9258,11 @@
      "egg": "E10"
     }
    ],
-   "showNone": "A look at it, and back at you. Nothing to say about that."
+   "showNone": "A look at it, and back at you. Nothing to say about that.",
+   "called": "Bert",
+   "here": [
+    "asked:paddy/hello"
+   ]
   },
   {
    "id": "neil",
@@ -8154,79 +9343,8 @@
      "reply": "Neil, holding it: “For the nine o’clock.”"
     }
    ],
-   "showNone": "A look at it, and back at you. Nothing to say about that."
-  },
-  {
-   "id": "denny",
-   "portrait": "R5.webp",
-   "at": [
-    {
-     "place": "mess",
-     "if": [
-      "ch:c2",
-      "not:ch:c3"
-     ]
-    },
-    {
-     "place": "bunks",
-     "if": [
-      "ch:c3"
-     ]
-    }
-   ],
-   "topics": [
-    {
-     "id": "hello",
-     "ask": "Good evening",
-     "reply": "“Grim business. Owen was the best of us.”"
-    },
-    {
-     "id": "work",
-     "ask": "Your survey work",
-     "reply": "“The Old Man won’t let me start my traverse till spring. I’ve set out my first peg, that’s all.”",
-     "if": [
-      "ch:c3"
-     ],
-     "gives": "dennypeg"
-    },
-    {
-     "id": "owen",
-     "ask": "About Owen",
-     "reply": "“Grim business. Owen was the best of us.” He looks away.",
-     "if": [
-      "ch:c3"
-     ]
-    }
-   ],
-   "shows": [
-    {
-     "find": [
-      "peg/hole",
-      "bunks/kit"
-     ],
-     "if": [
-      "seen:peg/hole"
-     ],
-     "reply": "“I pulled it. I couldn’t look at it.”"
-    },
-    {
-     "find": [
-      "item/routecard",
-      "test/result",
-      "cut/c2144"
-     ],
-     "if": [
-      "ch:c7"
-     ],
-     "gives": [
-      "fieldbook",
-      "tornpage",
-      "dennywait"
-     ],
-     "reply": "“I meant to put them back. I told him: beacon out, wait at the last flag.”"
-    }
-   ],
-   "showNone": "A look at it, and back at you. Nothing to say about that."
+   "showNone": "A look at it, and back at you. Nothing to say about that.",
+   "called": "Neil"
   },
   {
    "id": "mabey",
@@ -8263,7 +9381,8 @@
     }
    ],
    "shows": [],
-   "showNone": "A look at it, and back at you. Nothing to say about that."
+   "showNone": "A look at it, and back at you. Nothing to say about that.",
+   "called": "Dr Mabey"
   },
   {
    "id": "paddy",
@@ -8273,16 +9392,45 @@
    ],
    "topics": [
     {
-     "id": "hello",
-     "ask": "Good evening",
-     "reply": "“Cocoa, Sparks. You’ll be up a while yet, I expect.”"
+     "id": "owen1",
+     "ask": "Owen",
+     "reply": "“He lettered your tag himself, first thing. That was Owen.”",
+     "repeat": "“He lettered your tag, Owen did.”",
+     "if": [
+      "flag:jumped",
+      "not:ch:c2",
+      "not:flag:tag_ro"
+     ]
+    },
+    {
+     "id": "owen1ro",
+     "ask": "Owen",
+     "reply": "“R.O., he put. He liked things proper, Owen.”",
+     "repeat": "“He lettered your tag, Owen did.”",
+     "if": [
+      "flag:jumped",
+      "not:ch:c2",
+      "flag:tag_ro"
+     ]
     },
     {
      "id": "carrier",
-     "ask": "The carrier far up the dial",
+     "ask": "The faint carrier",
      "reply": "“Things carry, this far south. I’d not answer them.”",
+     "repeat": "“I’d leave it be, Sparks.”",
      "if": [
-      "flag:rf"
+      "flag:carrier",
+      "flag:jumped"
+     ]
+    },
+    {
+     "id": "report1",
+     "ask": "Lusk’s report",
+     "reply": "“He wrote that this morning. He’s not slept, I think.”",
+     "repeat": "“He’s not slept since, I’d say.”",
+     "if": [
+      "item:report",
+      "not:ch:c2"
      ]
     },
     {
@@ -8325,15 +9473,94 @@
    ],
    "shows": [
     {
+     "find": "item/report",
+     "reply": "“He wrote that this morning, at this table.”",
+     "if": [
+      "flag:jumped",
+      "not:ch:c2"
+     ]
+    },
+    {
      "find": "shed/bench",
      "reply": "“Bert’s emergency rations. Since March. Leave them be.”",
      "egg": "E9"
     }
    ],
-   "showNone": "A look at it, and back at you. Nothing to say about that."
+   "showNone": [
+    "“That’s past me, Sparks.”",
+    "“Means nothing to me, I’m sorry.”",
+    "“Ask someone cleverer than the cook.”"
+   ],
+   "face": [
+    14.6,
+    14.3,
+    70.3,
+    46.9
+   ],
+   "named": [
+    "asked:paddy/hello"
+   ],
+   "leads": [
+    {
+     "id": "hello",
+     "if": [
+      "not:flag:jumped"
+     ],
+     "says": [
+      "“Paddy Crane. I cook. Denny says you came for the far stations.”",
+      "“And how are you, after two days on the ice?”"
+     ],
+     "saysIf": [
+      {
+       "if": [
+        "flag:why_quiet"
+       ],
+       "says": [
+        "“Paddy Crane. I cook. Denny says you came for the quiet. You’ll get plenty.”",
+        "“And how are you, after two days on the ice?”"
+       ]
+      },
+      {
+       "if": [
+        "flag:why_work"
+       ],
+       "says": [
+        "“Paddy Crane. I cook. Denny says you came for the work. There’s plenty of that.”",
+        "“And how are you, after two days on the ice?”"
+       ]
+      }
+     ],
+     "replies": [
+      {
+       "id": "frozen",
+       "say": "Frozen, and glad to be in.",
+       "reply": "“Sit by the stove, then. Cocoa’s coming.”",
+       "flag": "feel_frozen"
+      },
+      {
+       "id": "ready",
+       "say": "Ready for anything.",
+       "reply": "“That’s the spirit. Supper’s at six.”",
+       "flag": "feel_ready"
+      },
+      {
+       "id": "tired",
+       "say": "Tired, if I’m honest.",
+       "reply": "“Course you are. Cocoa, supper, bed.”",
+       "flag": "feel_tired"
+      }
+     ],
+     "then": [
+      "“From tonight there’s a mug on your desk at every schedule. If you’re ever stuck, ask me.”"
+     ]
+    }
+   ]
   }
  ],
  "companion": {
+  "when": [
+   "item:paddy"
+  ],
   "name": "Paddy",
   "intro": "Paddy Crane, the cook, and his mug of cocoa on your desk.",
   "portrait": "R7.webp",
@@ -8552,6 +9779,14 @@
     "if": [
      "ch:c1",
      "not:ch:c2",
+     "flag:rf"
+    ],
+    "text": "Stanley knows a report is coming. Now the questions."
+   },
+   {
+    "if": [
+     "ch:c1",
+     "not:ch:c2",
      "seen:radio/log",
      "seen:junction/tally"
     ],
@@ -8569,14 +9804,110 @@
     "if": [
      "ch:c1",
      "not:ch:c2",
-     "item:report"
+     "flag:jumped"
     ],
     "text": "He wrote that this morning. He’s not slept, I think."
+   },
+   {
+    "if": [
+     "ch:c1",
+     "not:ch:c2"
+    ],
+    "text": "From tonight there’s a mug on your desk at every schedule."
    }
   ],
   "none": "Drink that while it’s hot. It’ll keep.",
   "nextLine": "Still open: {next}"
  },
+ "says": [
+  {
+   "id": "c1first",
+   "place": "arrival",
+   "flag": "c1tap",
+   "lines": [
+    "Tap anything to see what you find."
+   ]
+  },
+  {
+   "id": "c1denny",
+   "place": "arrival",
+   "if": [
+    "flag:c1tap"
+   ],
+   "flag": "dennynamed",
+   "lines": [
+    "Denny: Pelham Bay, Sparks, and two days of Denny’s",
+    "driving beat the dark by a whisker.",
+    "Hand me down that box of valves, would you?"
+   ]
+  },
+  {
+   "id": "c1took",
+   "place": "arrival",
+   "if": [
+    "item:valves"
+   ],
+   "lines": [
+    "Denny: That’s the precious cargo.",
+    "In you go: the radio hut, under the aerial.",
+    "The doctor’s gone ahead to light the stoves."
+   ]
+  },
+  {
+   "id": "c1valvesin",
+   "place": "radio",
+   "if": [
+    "flag:valvesin",
+    "not:flag:jumped"
+   ],
+   "flag": "cardshown",
+   "lines": [
+    "Denny: Somebody will be listening for word we’re in.",
+    "It’s just on three.",
+    "If they hear nothing, they’ll fret all night.",
+    "Have a look at the card above the set."
+   ]
+  },
+  {
+   "id": "c1hook",
+   "place": "radio",
+   "if": [
+    "done:corrie",
+    "not:flag:jumped"
+   ],
+   "cue": "thin",
+   "lines": [
+    "Far up the dial: a faint, steady carrier.",
+    "A signal, no voice. No call sign.",
+    "Denny: That’s them told. Thank you, Sparks.",
+    "Your tag goes on the board in the tunnel.",
+    "I’ll see to the dogs’ supper."
+   ]
+  },
+  {
+   "id": "c1orders",
+   "place": "junction",
+   "if": [
+    "item:orders",
+    "not:flag:jumped"
+   ],
+   "lines": [
+    "Owen: Supper’s at six.",
+    "Find the cook in the mess; he’ll want to feed you."
+   ]
+  },
+  {
+   "id": "c1paddy23",
+   "place": "mess",
+   "if": [
+    "flag:jumped",
+    "not:ch:c2"
+   ],
+   "lines": [
+    "Paddy: Sit a minute, Sparks, if you want to talk."
+   ]
+  }
+ ],
  "report": {
   "title": "The report north",
   "intro": "A statement goes in once you attach what shows it. Leave out what you choose.",
