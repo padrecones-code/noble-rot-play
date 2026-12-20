@@ -1203,16 +1203,8 @@ function sfxSwitch(){
   osc.start(now); osc.stop(now + 0.06);
 }
 
-/* ===== R2 1PX GLASS RAIN, ATMOSPHERE & LIVE DIAL CANVAS ENGINE ===== */
-function mulberry32(seed){
-  let a = seed >>> 0;
-  return function(){
-    a |= 0; a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+/* ===== OPTION 1: 2D CANVAS IMPACT SPATTER -> LENS BEAD -> MERGE/STREAK ENGINE ===== */
+const RAIN_CFG = { rate: 0.7, vis: 0.60, streak: 1.1 };
 
 function pointInPoly(x, y, poly){
   let inside = false;
@@ -1225,11 +1217,17 @@ function pointInPoly(x, y, poly){
   return inside;
 }
 
+function polyArea(poly){
+  let a = 0;
+  for(let i = 0, j = poly.length - 1; i < poly.length; j = i++){
+    a += (poly[j][0] * poly[i][1] - poly[i][0] * poly[j][1]);
+  }
+  return Math.abs(a) * 0.5;
+}
+
 const Atmo = {
-  streaksR1: [],
-  streaksR2: [],
-  beadsR1: [],
-  beadsR2: [],
+  rainR1: null,
+  rainR2: null,
   steam: [],
   seep: [],
   dialDeg: -162,
@@ -1238,227 +1236,361 @@ const Atmo = {
   lastTs: 0,
   drawAccum: 0,
   FPS_STEP: 1 / 28,
-  makeBeads(panes, perPane, seed){
-    const rng = mulberry32(seed);
-    const out = [];
-    panes.forEach((p, pi) => {
-      const [x0,y0,x1,y1] = p.bbox;
-      let added = 0, tries = 0;
-      while(added < perPane && tries < perPane * 6){
-        tries++;
-        const x = x0 + 5 + rng() * (x1 - x0 - 10);
-        const y = y0 + 5 + rng() * (y1 - y0 - 10);
-        if(!pointInPoly(x, y, p.poly)) continue;
-        out.push({
-          pi, warm: p.warm,
-          x: Math.round(x), y: Math.round(y),
-          h: rng() < 0.42 ? 2 : 1,
-          baseAlpha: 0.14 + rng() * 0.22,
-          phase: rng() * Math.PI * 2,
-          flash: 0
-        });
-        added++;
-      }
-    });
-    return out;
+  SW: 256,
+  SH: 384,
+
+  createRoomRain(roomId, panes, u, areaScale){
+    // Area-weighted pane picker so glass density is uniform across full & occluder-clipped panes
+    const areas = panes.map(p => polyArea(p.poly));
+    const totalArea = areas.reduce((a, b) => a + b, 0) || 1;
+    const cumArea = [];
+    let acc = 0;
+    for(const ar of areas){ acc += ar / totalArea; cumArea.push(acc); }
+    const rr = {
+      roomId, panes, u, areaScale, cumArea,
+      pixels: null,
+      samplerReady: false,
+      impacts: [],
+      beads: [],
+      streaks: [],
+      spawnAcc: 0,
+      maxBeads: Math.round(150 * areaScale),
+      maxStreaks: Math.round(28 * RAIN_CFG.streak * areaScale)
+    };
+    this.loadPixelSampler(rr);
+    return rr;
   },
-  spawnStreak(s, panes, initial){
-    const p = panes[s.pi];
-    const [x0,y0,x1,y1] = p.bbox;
-    const h = y1 - y0;
-    let sx = x0 + 6 + Math.random() * (x1 - x0 - 12);
-    let sy = y0 + 2 + Math.random() * (h * 0.34);
-    for(let k=0; k<8 && !pointInPoly(sx, sy, p.poly); k++){
-      sx = x0 + 6 + Math.random() * (x1 - x0 - 12);
-      sy = y0 + 2 + Math.random() * (h * 0.28);
+
+  loadPixelSampler(rr){
+    const src = ASSETS[rr.roomId];
+    if(!src) return;
+    const img = new Image();
+    img.onload = () => {
+      const sc = document.createElement("canvas");
+      sc.width = this.SW; sc.height = this.SH;
+      const sctx = sc.getContext("2d");
+      sctx.drawImage(img, 0, 0, this.SW, this.SH);
+      rr.pixels = sctx.getImageData(0, 0, this.SW, this.SH).data;
+      rr.samplerReady = true;
+      // Re-tint pre-warmed beads & streak points with actual base WebP pixel colors
+      for(const b of rr.beads) b.col = this.sampleHighlight(rr, b.x, b.y, rr.panes[b.paneIdx].warm);
+      for(const s of rr.streaks){
+        for(const pt of s.points) pt.col = this.sampleHighlight(rr, pt.x, pt.y, rr.panes[s.paneIdx].warm);
+      }
+      for(const im of rr.impacts) im.col = this.sampleHighlight(rr, im.x, im.y, rr.panes[im.paneIdx].warm);
+    };
+    img.src = src;
+  },
+
+  sampleHighlight(rr, x, y, fallbackWarm){
+    if(rr.pixels){
+      const ix = Math.max(0, Math.min(this.SW - 1, (x * (this.SW / 1024)) | 0));
+      const iy = Math.max(0, Math.min(this.SH - 1, (y * (this.SH / 1536)) | 0));
+      const idx = (iy * this.SW + ix) * 4;
+      const r = rr.pixels[idx], g = rr.pixels[idx + 1], b = rr.pixels[idx + 2];
+      // Exact Option 1 color boost: warm lantern catch-lights vs cool pine/sky slate-silver
+      const warm = Math.max(0, r - b);
+      if(warm > 18){
+        return {
+          hi: `rgb(${Math.min(255, r + 95)}, ${Math.min(242, g + 78)}, ${Math.min(200, b + 48)})`,
+          tr: `rgb(${Math.min(255, r + 52)}, ${Math.min(230, g + 44)}, ${Math.min(185, b + 28)})`
+        };
+      }
+      return {
+        hi: `rgb(${Math.min(235, r + 110)}, ${Math.min(242, g + 118)}, ${Math.min(255, b + 125)})`,
+        tr: `rgb(${Math.min(205, r + 62)}, ${Math.min(218, g + 72)}, ${Math.min(240, b + 82)})`
+      };
     }
-    s.state = initial && Math.random() < 0.25 ? "cooldown" : "running";
-    s.x = sx;
-    s.y = sy;
-    s.pts = [[sx, sy]];
-    s.vy = 0;
-    s.stall = Math.random() * 1.4;
-    s.slip = 0;
-    s.wander = 0;
-    s.maxY = Math.min(y1 - 3, sy + h * (0.38 + Math.random() * 0.62));
-    s.alpha = 0.42 + Math.random() * 0.34;
-    s.fade = 0;
-    s.fadeDur = 6.5 + Math.random() * 5.5; // 6.5–12.0s gradual trail fade
-    s.cooldown = 0.5 + Math.random() * 2.8;
-    s.thick = Math.random() < 0.35 ? 1.5 : 1.1;
+    return fallbackWarm
+      ? { hi: "rgb(252, 220, 152)", tr: "rgb(236, 192, 118)" }
+      : { hi: "rgb(174, 196, 232)", tr: "rgb(132, 156, 200)" };
   },
-  makeStreaks(panes, counts){
-    const out = [];
-    panes.forEach((p, pi) => {
-      const n = counts[pi] || 2;
-      for(let i=0;i<n;i++){
-        const s = { pi, warm: p.warm };
-        this.spawnStreak(s, panes, true);
-        out.push(s);
-      }
-    });
-    return out;
-  },
-  stepRain(streaks, beads, panes, dt){
-    for(const b of beads){
-      if(b.flash > 0) b.flash = Math.max(0, b.flash - dt * 0.72);
+
+  pickPaneIdx(rr){
+    const r = Math.random();
+    for(let i = 0; i < rr.cumArea.length; i++){
+      if(r <= rr.cumArea[i]) return i;
     }
-    for(const s of streaks){
-      const p = panes[s.pi];
-      const [x0,y0,x1,y1] = p.bbox;
-      if(s.state === "cooldown"){
-        s.cooldown -= dt;
-        if(s.cooldown <= 0) this.spawnStreak(s, panes, false);
-        continue;
+    return rr.cumArea.length - 1;
+  },
+
+  randomPointInPane(rr, paneIdx){
+    const p = rr.panes[paneIdx];
+    const [x0, y0, x1, y1] = p.bbox;
+    for(let k = 0; k < 24; k++){
+      const rx = x0 + 2 + Math.random() * (x1 - x0 - 4);
+      const ry = y0 + 2 + Math.random() * (y1 - y0 - 4);
+      if(pointInPoly(rx, ry, p.poly)) return { x: rx, y: ry, paneIdx, maxY: y1 };
+    }
+    return { x: (x0 + x1) * 0.5, y: y0 + (y1 - y0) * 0.25, paneIdx, maxY: y1 };
+  },
+
+  spawnImpact(rr, forceStreak){
+    const u = rr.u;
+    const paneIdx = this.pickPaneIdx(rr);
+    const pt = this.randomPointInPane(rr, paneIdx);
+    const col = this.sampleHighlight(rr, pt.x, pt.y, rr.panes[paneIdx].warm);
+    const heavy = !!forceStreak || Math.random() < (0.24 * RAIN_CFG.streak);
+
+    // 2–4 crisp radial micro-spatter flecks scaled cleanly to room canvas resolution
+    const flecks = [];
+    const nFlecks = heavy ? (3 + ((Math.random() * 2) | 0)) : (2 + ((Math.random() * 2) | 0));
+    for(let i = 0; i < nFlecks; i++){
+      const ang = (Math.PI * 2 * i) / nFlecks + (Math.random() - 0.5) * 0.9;
+      const dist = (2.0 + Math.random() * (heavy ? 4.2 : 2.8)) * u;
+      flecks.push({ dx: Math.cos(ang) * dist, dy: Math.sin(ang) * dist });
+    }
+
+    rr.impacts.push({
+      paneIdx, x: pt.x, y: pt.y, age: 0,
+      dur: heavy ? 0.11 : 0.085,
+      maxR: (heavy ? 5.6 : 3.8) * u,
+      heavy, col, flecks
+    });
+
+    // Check merge with nearby clinging bead (8.5 * u capture radius)
+    let merged = null;
+    const mergeDist = 8.5 * u;
+    for(let i = rr.beads.length - 1; i >= 0; i--){
+      const b = rr.beads[i];
+      if(b.paneIdx === paneIdx && Math.hypot(b.x - pt.x, b.y - pt.y) < mergeDist){
+        merged = rr.beads.splice(i, 1)[0];
+        break;
       }
-      if(s.state === "fading"){
-        s.fade += dt / s.fadeDur;
-        if(s.fade >= 1){
-          s.state = "cooldown";
-          s.cooldown = 0.5 + Math.random() * 3.0;
-          s.pts = [];
-        }
-        continue;
-      }
-      // Running state: organic stop-start micro-runs with surface-tension stalls
-      if(s.stall > 0){
-        s.stall -= dt;
-        if(s.stall <= 0){
-          s.slip = 0.14 + Math.random() * 0.62;
-          s.vy = 18 + Math.random() * 38;
-          s.wander = (Math.random() - 0.5) * 4.2;
-        }
-      } else {
-        s.slip -= dt;
-        const nx = Math.max(x0 + 5, Math.min(x1 - 5, s.x + (s.wander + 0.28) * dt));
-        const ny = s.y + s.vy * dt;
-        if(!pointInPoly(nx, ny, p.poly) || ny >= s.maxY || ny >= y1 - 2){
-          s.state = "fading";
-          s.fade = 0;
-          continue;
-        }
-        s.x = nx;
-        s.y = ny;
-        const last = s.pts[s.pts.length - 1];
-        if(!last || (s.y - last[1]) >= 3.2 || Math.abs(s.x - last[0]) >= 0.8){
-          s.pts.push([s.x, s.y]);
-          if(s.pts.length > 72) s.pts.shift();
-        }
-        // Subtle light-catching boost to nearby stationary beads when streak passes
-        for(const b of beads){
-          if(b.pi !== s.pi) continue;
-          const dx = b.x - s.x, dy = b.y - s.y;
-          if(dx*dx + dy*dy < 169){
-            b.flash = Math.min(1, b.flash + 0.85);
+    }
+
+    if((heavy || merged) && rr.streaks.length < rr.maxStreaks){
+      const sx = merged ? merged.x : pt.x;
+      const sy = merged ? merged.y : pt.y;
+      rr.streaks.push({
+        paneIdx, x: sx, y: sy, maxY: pt.maxY,
+        r: (merged ? 1.55 : (1.15 + Math.random() * 0.5)) * u,
+        vy: (14 + Math.random() * 26) * u,
+        stall: 0.04 + Math.random() * 0.12,
+        slip: 0.25 + Math.random() * 0.45,
+        active: true,
+        points: [{ x: sx, y: sy, age: 0, life: 7.0 + Math.random() * 5.0, col }]
+      });
+    } else {
+      if(rr.beads.length > rr.maxBeads) rr.beads.shift();
+      rr.beads.push({
+        paneIdx, x: pt.x, y: pt.y,
+        r: (0.95 + Math.random() * 0.75) * u,
+        age: 0,
+        life: 4.5 + Math.random() * 7.5,
+        col
+      });
+    }
+  },
+
+  stepRoomRain(rr, dt){
+    const u = rr.u;
+    // Organic Poisson-like impact arrival scaled by glass area at exact rate=0.7
+    rr.spawnAcc += dt * (14.5 * RAIN_CFG.rate * rr.areaScale);
+    while(rr.spawnAcc >= 1){
+      rr.spawnAcc -= 0.55 + Math.random() * 0.9;
+      this.spawnImpact(rr, false);
+    }
+
+    // Update snappy 85–110 ms impact strikes
+    for(let i = rr.impacts.length - 1; i >= 0; i--){
+      rr.impacts[i].age += dt;
+      if(rr.impacts[i].age >= rr.impacts[i].dur) rr.impacts.splice(i, 1);
+    }
+
+    // Update clinging lens beads
+    for(let i = rr.beads.length - 1; i >= 0; i--){
+      rr.beads[i].age += dt;
+      if(rr.beads[i].age >= rr.beads[i].life) rr.beads.splice(i, 1);
+    }
+
+    // Update streaks (frame-rate independent stop-start motion + gobbling nearby beads)
+    const tickScale = Math.min(2.2, dt * 60);
+    const ptStep = 1.8 * u;
+    const gobbleR = 3.4 * u;
+    for(let i = rr.streaks.length - 1; i >= 0; i--){
+      const s = rr.streaks[i];
+      if(s.active){
+        if(s.stall > 0){
+          s.stall -= dt;
+        } else {
+          const p = rr.panes[s.paneIdx];
+          const [x0, , x1] = p.bbox;
+          const dy = s.vy * dt;
+          const dx = (Math.random() - 0.48) * 0.55 * u * tickScale;
+          const nx = Math.max(x0 + 2, Math.min(x1 - 2, s.x + dx));
+          const ny = s.y + dy;
+          if(!pointInPoly(nx, ny, p.poly) || ny >= s.maxY - 2 * u || s.points.length > 75 || Math.random() < 0.24 * dt){
+            s.active = false;
+          } else {
+            s.x = nx;
+            s.y = ny;
+            s.slip -= dt;
+            if(s.slip <= 0){
+              s.stall = 0.08 + Math.random() * 0.28;
+              s.slip = 0.22 + Math.random() * 0.52;
+              s.vy = (11 + Math.random() * 24) * u;
+            }
+            const lastPt = s.points[s.points.length - 1];
+            if(!lastPt || Math.hypot(s.x - lastPt.x, s.y - lastPt.y) >= ptStep){
+              s.points.push({
+                x: s.x, y: s.y, age: 0,
+                life: 6.8 + Math.random() * 5.0,
+                col: this.sampleHighlight(rr, s.x, s.y, p.warm)
+              });
+            }
+            // Gobble nearby clinging beads for a subtle gravity surge
+            for(let j = rr.beads.length - 1; j >= 0; j--){
+              const b = rr.beads[j];
+              if(b.paneIdx === s.paneIdx && Math.abs(b.x - s.x) < gobbleR && Math.abs(b.y - s.y) < gobbleR){
+                rr.beads.splice(j, 1);
+                s.vy = Math.min(48 * u, s.vy + 7 * u);
+                s.r = Math.min(2.0 * u, s.r + 0.12 * u);
+              }
+            }
           }
         }
-        if(s.slip <= 0){
-          s.stall = 0.22 + Math.random() * 1.65;
-          s.vy = 0;
-        }
       }
+      for(let k = s.points.length - 1; k >= 0; k--){
+        s.points[k].age += dt;
+        if(s.points[k].age >= s.points[k].life) s.points.splice(k, 1);
+      }
+      if(!s.active && s.points.length === 0) rr.streaks.splice(i, 1);
     }
   },
-  drawRain(ctx, streaks, beads, panes){
-    panes.forEach((p, pi) => {
-      ctx.save();
-      ctx.beginPath();
-      p.poly.forEach(([px,py], idx) => idx === 0 ? ctx.moveTo(px,py) : ctx.lineTo(px,py));
+
+  drawRoomRain(ctx, rr){
+    const u = rr.u;
+    const vis = RAIN_CFG.vis;
+    const dotUnit = Math.max(1, Math.round(u));
+
+    ctx.save();
+    ctx.beginPath();
+    for(const p of rr.panes){
+      p.poly.forEach(([px, py], idx) => idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py));
       ctx.closePath();
-      ctx.clip();
-
-      // 1. Subtle stationary light-catching micro-beads
-      for(const b of beads){
-        if(b.pi !== pi) continue;
-        const shimmer = Math.sin(this.t * 0.45 + b.phase) * 0.04;
-        const a = Math.min(0.85, Math.max(0.06, b.baseAlpha + shimmer + b.flash * 0.48));
-        ctx.fillStyle = b.warm
-          ? `rgba(255, 224, 152, ${a.toFixed(3)})`
-          : `rgba(186, 208, 245, ${a.toFixed(3)})`;
-        ctx.fillRect(b.x, b.y, 1, b.h);
-        if(b.flash > 0.25){
-          ctx.fillStyle = b.warm
-            ? `rgba(255, 246, 214, ${(b.flash * 0.55).toFixed(3)})`
-            : `rgba(232, 242, 255, ${(b.flash * 0.50).toFixed(3)})`;
-          ctx.fillRect(b.x, b.y + b.h - 1, 1, 1);
-        }
-      }
-
-      // 2. Forming & fading organic glass streaks
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      for(const s of streaks){
-        if(s.pi !== pi || s.state === "cooldown" || s.pts.length < 2) continue;
-        const fadeMul = s.state === "fading" ? Math.max(0, 1 - s.fade) : 1;
-        const baseA = s.alpha * fadeMul;
-        if(baseA < 0.015) continue;
-
-        const n = s.pts.length;
-        // Draw refractive trail in 3 subtle longitudinal bands so upper older tail fades softly
-        const bands = 3;
-        for(let bi = 0; bi < bands; bi++){
-          const i0 = Math.floor((bi / bands) * (n - 1));
-          const i1 = Math.min(n - 1, Math.ceil(((bi + 1) / bands) * (n - 1)));
-          if(i1 <= i0) continue;
-          const frac = (bi + 1) / bands; // 0.33 (top/oldest) -> 1.0 (bottom/newest)
-          const segA = baseA * (0.20 + 0.34 * frac);
-
-          // Subtle 1px dark refractive edge (+1px X)
-          ctx.strokeStyle = `rgba(10, 14, 28, ${(segA * 0.42).toFixed(3)})`;
-          ctx.lineWidth = s.thick;
-          ctx.beginPath();
-          for(let i = i0; i <= i1; i++){
-            const pt = s.pts[i];
-            if(i === i0) ctx.moveTo(pt[0] + 1, pt[1]);
-            else ctx.lineTo(pt[0] + 1, pt[1]);
-          }
-          ctx.stroke();
-
-          // Cool slate-periwinkle or warm lamp-tinted refractive wet streak
-          ctx.strokeStyle = s.warm
-            ? `rgba(246, 198, 114, ${segA.toFixed(3)})`
-            : `rgba(160, 190, 238, ${segA.toFixed(3)})`;
-          ctx.lineWidth = bi === bands - 1 ? s.thick : 1;
-          ctx.beginPath();
-          for(let i = i0; i <= i1; i++){
-            const pt = s.pts[i];
-            if(i === i0) ctx.moveTo(pt[0], pt[1]);
-            else ctx.lineTo(pt[0], pt[1]);
-          }
-          ctx.stroke();
-        }
-
-        // Leading head droplet highlight on active or just-stopped streaks
-        const headFade = s.state === "running" ? 1 : Math.max(0, 1 - s.fade * 4.5);
-        if(headFade > 0.04){
-          const hx = Math.round(s.x);
-          const hy = Math.round(s.y);
-          const ha = s.alpha * headFade;
-          ctx.fillStyle = s.warm
-            ? `rgba(255, 218, 136, ${(ha * 0.88).toFixed(3)})`
-            : `rgba(198, 218, 250, ${(ha * 0.80).toFixed(3)})`;
-          ctx.fillRect(hx, hy - 1, 2, 3);
-          ctx.fillStyle = s.warm
-            ? `rgba(255, 246, 212, ${(ha * 0.96).toFixed(3)})`
-            : `rgba(232, 242, 255, ${(ha * 0.90).toFixed(3)})`;
-          ctx.fillRect(hx, hy + 1, 1, 1);
-        }
-      }
-      ctx.restore();
-    });
-  },
-  init(){
-    // Room 1: 12 panes -> 23 area-balanced streaks (pane index 2 is lamp-clipped -> 1, others -> 2)
-    this.streaksR1 = this.makeStreaks(R1_PANES, [2,2,1, 2,2,2, 2,2,2, 2,2,2]);
-    // Room 2: 6 panes -> 16 area-balanced streaks
-    this.streaksR2 = this.makeStreaks(R2_PANES, [3,2, 3,3, 3,2]);
-    this.beadsR1 = this.makeBeads(R1_PANES, 15, 4041);
-    this.beadsR2 = this.makeBeads(R2_PANES, 16, 8082);
-    // Pre-warm 16 seconds so opening frame already has staggered forming + creeping + fading trails
-    for(let i = 0; i < 80; i++){
-      this.stepRain(this.streaksR1, this.beadsR1, R1_PANES, 0.2);
-      this.stepRain(this.streaksR2, this.beadsR2, R2_PANES, 0.2);
     }
+    ctx.clip();
+
+    // 1) Forming & fading vertical wet trails
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    for(const s of rr.streaks){
+      for(let k = 1; k < s.points.length; k++){
+        const p0 = s.points[k - 1], p1 = s.points[k];
+        const fade = Math.max(0, 1 - p1.age / p1.life);
+        const alpha = Math.min(0.62, fade * fade * 0.34 * vis);
+        if(alpha < 0.02) continue;
+        // Subtle dark refraction edge
+        ctx.strokeStyle = `rgba(6, 9, 18, ${(alpha * 0.65).toFixed(3)})`;
+        ctx.lineWidth = 1.6 * u;
+        ctx.beginPath();
+        ctx.moveTo(p0.x - 0.7 * u, p0.y);
+        ctx.lineTo(p1.x - 0.7 * u, p1.y);
+        ctx.stroke();
+        // Cool/warm wet highlight center
+        ctx.strokeStyle = p1.col.tr;
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = 1.05 * u;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      // Active leading droplet head (dark refraction bottom rim + crisp specular dot)
+      if(s.active){
+        const headCol = this.sampleHighlight(rr, s.x, s.y, rr.panes[s.paneIdx].warm);
+        ctx.fillStyle = `rgba(5, 8, 16, ${Math.min(0.85, 0.55 * vis).toFixed(3)})`;
+        ctx.fillRect(Math.round(s.x - u), Math.round(s.y), Math.round(s.r * 1.6) + 1, Math.round(s.r * 1.8) + 1);
+        ctx.fillStyle = headCol.hi;
+        ctx.globalAlpha = Math.min(0.95, 0.72 * vis);
+        const hr = Math.max(dotUnit, Math.round(s.r));
+        ctx.fillRect(Math.round(s.x), Math.round(s.y - u), hr, hr);
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    // 2) Clinging lens beads (dark bottom rim + crisp specular catch-light)
+    for(const b of rr.beads){
+      const fade = b.age > b.life - 2.0 ? Math.max(0, (b.life - b.age) / 2.0) : 1.0;
+      const a = Math.min(0.85, fade * 0.50 * vis);
+      if(a < 0.03) continue;
+      const rx = Math.round(b.x), ry = Math.round(b.y);
+      ctx.fillStyle = `rgba(6, 9, 18, ${(a * 0.85).toFixed(3)})`;
+      ctx.fillRect(rx, ry + dotUnit, Math.max(dotUnit, Math.round(b.r + 0.3 * u)), dotUnit);
+      ctx.fillStyle = b.col.hi;
+      ctx.globalAlpha = a;
+      const br = Math.max(dotUnit, Math.round(b.r));
+      ctx.fillRect(rx, ry, br, br);
+      ctx.globalAlpha = 1;
+    }
+
+    // 3) Snappy impact spatter hits (instant strike + 2–4 radial flecks + faint tension ring)
+    for(const im of rr.impacts){
+      const p = im.age / im.dur;
+      const env = (1 - p) * (1 - p);
+      const a = Math.min(1.0, env * (im.heavy ? 0.92 : 0.72) * vis);
+      if(a < 0.02) continue;
+      const ix = Math.round(im.x), iy = Math.round(im.y);
+
+      // Crisp expanding glass-tension micro-ring
+      ctx.strokeStyle = im.col.hi;
+      ctx.globalAlpha = a * 0.42;
+      ctx.lineWidth = Math.max(1, 0.95 * u);
+      ctx.beginPath();
+      ctx.arc(im.x, im.y, 1.2 * u + p * im.maxR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Instant bright impact pinpoint
+      ctx.fillStyle = im.col.hi;
+      ctx.globalAlpha = a;
+      const pinSz = im.heavy ? Math.round(2 * u) : dotUnit;
+      ctx.fillRect(ix, iy, pinSz, pinSz);
+
+      // 2–4 tiny radial satellite spatter flecks popping outward on strike
+      ctx.globalAlpha = a * 0.8;
+      const spread = 0.45 + p * 0.65;
+      for(const f of im.flecks){
+        ctx.fillRect(
+          Math.round(im.x + f.dx * spread),
+          Math.round(im.y + f.dy * spread),
+          dotUnit, dotUnit
+        );
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    ctx.restore();
+  },
+
+  prewarmRain(rr){
+    const initBeads = Math.round(65 * rr.areaScale);
+    for(let i = 0; i < initBeads; i++){
+      const paneIdx = this.pickPaneIdx(rr);
+      const pt = this.randomPointInPane(rr, paneIdx);
+      rr.beads.push({
+        paneIdx, x: pt.x, y: pt.y,
+        r: (0.9 + Math.random() * 0.7) * rr.u,
+        age: Math.random() * 5,
+        life: 6 + Math.random() * 6,
+        col: this.sampleHighlight(rr, pt.x, pt.y, rr.panes[paneIdx].warm)
+      });
+    }
+    const initStreaks = Math.max(4, Math.round(8 * rr.areaScale));
+    for(let i = 0; i < initStreaks; i++) this.spawnImpact(rr, true);
+    // Pre-simulate 3.6 seconds so trails & impacts are organically staggered on frame 1
+    for(let i = 0; i < 90; i++) this.stepRoomRain(rr, 0.04);
+  },
+
+  init(){
+    // Room 1 (12 panes, 4x3 window): U = 1.67 canvas px / mockup px, glass area = 1.55x mockup
+    this.rainR1 = this.createRoomRain("room1", R1_PANES, 1.67, 1.55);
+    // Room 2 (6 panes, 3x2 gable window): U = 1.48 canvas px / mockup px, glass area = 0.75x mockup
+    this.rainR2 = this.createRoomRain("room2", R2_PANES, 1.48, 0.75);
+    this.prewarmRain(this.rainR1);
+    this.prewarmRain(this.rainR2);
+
     for(let i=0;i<14;i++){
       this.steam.push({
         x: 918 + (Math.random()-0.5)*28,
@@ -1479,6 +1611,7 @@ const Atmo = {
     }
     requestAnimationFrame(ts => this.loop(ts));
   },
+
   drawSteam(ctx, dt){
     for(const p of this.steam){
       p.y -= p.vy * dt;
@@ -1496,6 +1629,7 @@ const Atmo = {
       ctx.fillRect(Math.round(p.x + 1), Math.round(p.y - 2), 1, 2);
     }
   },
+
   drawDialNeedle(ctx, dt){
     // Exact perspective needle geometry measured on room2.webp + sprite_r2_2.webp at 300% zoom
     if(S.consoleMode === "idle"){
@@ -1553,6 +1687,7 @@ const Atmo = {
       }
     }
   },
+
   drawSeep(ctx, dt){
     for(const s of this.seep){
       if(s.pause > 0) s.pause -= dt;
@@ -1565,29 +1700,35 @@ const Atmo = {
       ctx.fillRect(Math.round(s.x), Math.round(s.y), 1, 2);
     }
   },
+
   loop(ts){
     if(!this.lastTs) this.lastTs = ts;
-    const rawDt = Math.min(0.1, (ts - this.lastTs) / 1000);
+    const rawDt = Math.min(0.05, (ts - this.lastTs) / 1000);
     this.lastTs = ts;
-    this.drawAccum += rawDt;
-    if(this.drawAccum >= this.FPS_STEP){
-      const dt = Math.min(0.1, this.drawAccum);
-      this.drawAccum = 0;
-      this.t += dt;
-      const canvas = document.getElementById("atmo-canvas");
-      if(canvas && S.started){
-        const ctx = canvas.getContext("2d");
-        ctx.clearRect(0, 0, 1024, 1536);
-        if(S.room === "room1"){
-          this.stepRain(this.streaksR1, this.beadsR1, R1_PANES, dt);
-          this.drawRain(ctx, this.streaksR1, this.beadsR1, R1_PANES);
-          this.drawSteam(ctx, dt);
-        } else if(S.room === "room2"){
-          this.stepRain(this.streaksR2, this.beadsR2, R2_PANES, dt);
-          this.drawRain(ctx, this.streaksR2, this.beadsR2, R2_PANES);
-          this.drawDialNeedle(ctx, dt);
-        } else if(S.room === "room3"){
-          this.drawSeep(ctx, dt);
+
+    // Step active room physics cleanly while scene is visible (paused behind full-screen Talk)
+    if(S.started && !activeTalkCid){
+      if(S.room === "room1") this.stepRoomRain(this.rainR1, rawDt);
+      else if(S.room === "room2") this.stepRoomRain(this.rainR2, rawDt);
+
+      this.drawAccum += rawDt;
+      if(this.drawAccum >= this.FPS_STEP){
+        const drawDt = Math.min(0.1, this.drawAccum);
+        this.drawAccum = 0;
+        this.t += drawDt;
+        const canvas = document.getElementById("atmo-canvas");
+        if(canvas){
+          const ctx = canvas.getContext("2d");
+          ctx.clearRect(0, 0, 1024, 1536);
+          if(S.room === "room1"){
+            this.drawRoomRain(ctx, this.rainR1);
+            this.drawSteam(ctx, drawDt);
+          } else if(S.room === "room2"){
+            this.drawRoomRain(ctx, this.rainR2);
+            this.drawDialNeedle(ctx, drawDt);
+          } else if(S.room === "room3"){
+            this.drawSeep(ctx, drawDt);
+          }
         }
       }
     }
@@ -3467,10 +3608,15 @@ window.__DEMO4 = {
   getAudio: () => ({ decoded: AudioEngine.decoded, hasLoopBuf: !!AudioEngine.loopBuf, loopDuration: AudioEngine.loopBuf ? AudioEngine.loopBuf.duration : 0, state: AudioEngine.ctx ? AudioEngine.ctx.state : "uninit" }),
   getAtmo: () => ({
     dialDeg: Atmo.dialDeg,
-    r1Streaks: Atmo.streaksR1.length,
-    r1Beads: Atmo.beadsR1.length,
-    r2Streaks: Atmo.streaksR2.length,
-    r2Beads: Atmo.beadsR2.length,
+    cfg: RAIN_CFG,
+    r1Sampler: !!(Atmo.rainR1 && Atmo.rainR1.samplerReady),
+    r2Sampler: !!(Atmo.rainR2 && Atmo.rainR2.samplerReady),
+    r1Streaks: Atmo.rainR1 ? Atmo.rainR1.streaks.length : 0,
+    r1Beads: Atmo.rainR1 ? Atmo.rainR1.beads.length : 0,
+    r1Impacts: Atmo.rainR1 ? Atmo.rainR1.impacts.length : 0,
+    r2Streaks: Atmo.rainR2 ? Atmo.rainR2.streaks.length : 0,
+    r2Beads: Atmo.rainR2 ? Atmo.rainR2.beads.length : 0,
+    r2Impacts: Atmo.rainR2 ? Atmo.rainR2.impacts.length : 0,
     fpsTarget: Math.round(1 / Atmo.FPS_STEP)
   })
 };
