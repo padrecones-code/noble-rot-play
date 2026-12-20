@@ -1376,6 +1376,9 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
 #held-cancel{white-space:nowrap;min-height:32px;}
 .c1-talk.put-mode .c1-chips{max-height:58vh;}
 .put-actions{position:sticky;bottom:0;background:#0b0f1b;padding:6px 0 2px;z-index:2;}
+/* Put drawer: lift the scroll cue and its fade above the sticky Cancel / Put row (56 px tall, 12 px off the bottom), so the cue is never covered */
+.c1-talk.put-mode .c1-chips-wrap .c1-scroll-cue{bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:3;}
+.c1-talk.put-mode .c1-chips-wrap .c1-scroll-fade{bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:3;}
 
 </style>
 </head>
@@ -3400,7 +3403,9 @@ function buildChips(cid) {
       add("s_tonight", !!S.asked.s_ladder);
       add("s_moira", S.met.moira); add("s_geton", !!S.asked.s_moira);
       add("s_paint", !!S.looked["paint tin"]);
-      add("s_then", S.stanBack2); add("s_who", S.stanBack2);
+      add("s_then", S.stanBack2);
+      // shown only once the painting has been met (the bare patch touched, or Moira's own word), so the chip names nothing unmet
+      add("s_who", S.stanBack2 && (S.patchTouched || S.moiraBack2));
       add("s_mended", S.stanBack2 && S.moiraBack2);
       add("s_why", S.stanBack2);
     }
@@ -3413,7 +3418,7 @@ function buildChips(cid) {
       add("m_key", !!S.looked["spare key"]);
       add("m_painting", !!S.looked["paint tin"]);
       add("m_matter", S.moiraBack1);
-      add("m_nine", S.moiraBack2); add("m_how", S.moiraBack2); add("m_why", S.moiraBack2); add("m_lamp", S.moiraBack2);
+      add("m_nine", S.moiraBack2); add("m_how", S.moiraBack2); add("m_why", S.moiraBack2); add("m_lamp", S.moiraBack2 && !!S.asked.m_nine); // the lamp is first named in her answer about ten to nine
     }
   }
   const opened = cid === "stan" ? S.stanOpen : S.moiraOpen;
