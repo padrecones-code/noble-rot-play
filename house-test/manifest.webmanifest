@@ -1,0 +1,17 @@
+{
+  "name": "Evenings",
+  "short_name": "Evenings",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#040409",
+  "theme_color": "#040409",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
